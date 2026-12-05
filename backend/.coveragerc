@@ -1,0 +1,9 @@
+[run]
+source = apps
+omit =
+    */migrations/*
+    */tests/*
+    apps/problems/data/*
+    apps/projects/management/commands/*
+    apps/problems/management/commands/*
+
