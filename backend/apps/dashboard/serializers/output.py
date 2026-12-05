@@ -2,6 +2,7 @@
 Output serializers for the aggregated dashboard payload.
 """
 from rest_framework import serializers
+
 from apps.progress.serializers.output import UserProgressSummaryOutputSerializer
 
 

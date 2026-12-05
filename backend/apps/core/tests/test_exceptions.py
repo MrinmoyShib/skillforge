@@ -1,5 +1,5 @@
-import pytest
-from rest_framework.exceptions import ValidationError, APIException
+from rest_framework.exceptions import ValidationError
+
 from apps.core.exceptions import custom_exception_handler
 
 

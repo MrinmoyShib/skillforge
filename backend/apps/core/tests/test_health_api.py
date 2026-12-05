@@ -1,8 +1,9 @@
+from unittest.mock import MagicMock, patch
+
 import pytest
-from unittest.mock import patch, MagicMock
-from rest_framework.test import APIClient
-from rest_framework import status
 import redis
+from rest_framework import status
+from rest_framework.test import APIClient
 
 
 @pytest.mark.django_db

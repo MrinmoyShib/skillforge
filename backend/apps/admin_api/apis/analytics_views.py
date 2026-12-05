@@ -2,18 +2,21 @@
 Admin Analytics & Telemetry API View.
 """
 from datetime import timedelta
+
 from django.db import connection
-from django.db.models import Q, Count, F, Func, IntegerField, Sum
+from django.db.models import Count, F, Func, IntegerField, Q, Sum
 from django.utils import timezone
-from rest_framework.views import APIView
-from rest_framework.response import Response
 from rest_framework.permissions import IsAdminUser
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
 from apps.accounts.models import User
 from apps.problems.models import Problem, TestCase
-from apps.projects.models import Project, UserProjectProgress
-from apps.submissions.models import Submission, SubmissionStatus
-from apps.submissions.engine.judge0 import Judge0Engine
 from apps.progress.models import UserProgress
+from apps.projects.models import Project, UserProjectProgress
+from apps.submissions.engine.judge0 import Judge0Engine
+from apps.submissions.models import Submission, SubmissionStatus
+
 from ..serializers.analytics import AdminAnalyticsOutputSerializer
 
 

@@ -2,9 +2,10 @@
 Input serializers for creating and filtering code submissions.
 """
 from rest_framework import serializers
-from apps.problems.models import Problem
-from ..models import SubmissionStatus
 
+from apps.problems.models import Problem
+
+from ..models import SubmissionStatus
 
 LANGUAGE_CHOICES = ['python', 'javascript', 'cpp']
 

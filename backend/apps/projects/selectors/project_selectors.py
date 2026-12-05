@@ -1,8 +1,10 @@
 """
 Query selectors for Guided Projects and User Project Progress.
 """
-from typing import Optional, Dict, Any, List
+from typing import Any, Dict, List, Optional
+
 from django.db.models import Q
+
 from ..models import Project, UserProjectProgress
 
 

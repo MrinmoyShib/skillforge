@@ -4,8 +4,9 @@ API and unit tests for coding problems, filtering, test cases, and admin control
 import pytest
 from django.urls import reverse
 from rest_framework.test import APIClient
-from apps.accounts.services.auth_services import user_register, user_generate_tokens
-from apps.problems.models import Category, Tag, Problem, TestCase
+
+from apps.accounts.services.auth_services import user_generate_tokens, user_register
+from apps.problems.models import Category, Problem, Tag, TestCase
 
 
 @pytest.fixture

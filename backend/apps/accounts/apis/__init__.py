@@ -1,10 +1,10 @@
 from .views import (
+    CookieTokenRefreshAPI,
     CSRFTokenAPI,
-    RegisterAPI,
     LoginAPI,
     LogoutAPI,
-    CookieTokenRefreshAPI,
     MeAPI,
+    RegisterAPI,
 )
 
 __all__ = [

@@ -3,10 +3,12 @@ Celery asynchronous task for evaluating guided project milestone verifications.
 """
 import logging
 from datetime import timedelta
+
 from celery import shared_task
 from celery.exceptions import MaxRetriesExceededError, Retry
 from django.db import transaction
 from django.utils import timezone
+
 from .models import MilestoneVerification
 from .services.project_services import verify_milestone
 

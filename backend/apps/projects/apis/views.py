@@ -1,24 +1,24 @@
 """
 REST API endpoints for Guided Projects and Milestone Verification.
 """
-from rest_framework import status
-from rest_framework.views import APIView
-from rest_framework.response import Response
-from rest_framework.permissions import AllowAny, IsAuthenticated
-from rest_framework.exceptions import NotFound, ValidationError
-from rest_framework.throttling import ScopedRateThrottle
 from drf_spectacular.utils import extend_schema
+from rest_framework import status
+from rest_framework.exceptions import NotFound
+from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.response import Response
+from rest_framework.throttling import ScopedRateThrottle
+from rest_framework.views import APIView
 
-from ..models import Project, ProjectMilestone, MilestoneVerification
-from ..serializers.input import ProjectFilterInputSerializer, MilestoneVerifyInputSerializer
+from ..models import MilestoneVerification, Project, ProjectMilestone
+from ..selectors.project_selectors import project_get_by_slug, project_list
+from ..serializers.input import MilestoneVerifyInputSerializer, ProjectFilterInputSerializer
 from ..serializers.output import (
-    ProjectListOutputSerializer,
-    ProjectDetailOutputSerializer,
-    UserProjectProgressOutputSerializer,
     MilestoneVerificationResultSerializer,
+    ProjectDetailOutputSerializer,
+    ProjectListOutputSerializer,
+    UserProjectProgressOutputSerializer,
 )
-from ..selectors.project_selectors import project_list, project_get_by_slug
-from ..services.project_services import start_project, enqueue_milestone_verification
+from ..services.project_services import enqueue_milestone_verification, start_project
 
 
 class ProjectListAPI(APIView):

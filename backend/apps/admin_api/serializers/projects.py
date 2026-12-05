@@ -3,6 +3,7 @@ Serializers for Admin Guided Projects & Milestones Management.
 """
 from django.db import transaction
 from rest_framework import serializers
+
 from apps.projects.models import Project, ProjectMilestone
 
 

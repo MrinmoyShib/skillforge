@@ -3,6 +3,7 @@ Management command to seed 6 production guided engineering projects across Pytho
 """
 from django.core.management.base import BaseCommand
 from django.db import transaction
+
 from apps.projects.models import Project, ProjectMilestone
 
 

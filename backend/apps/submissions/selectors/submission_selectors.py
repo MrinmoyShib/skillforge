@@ -1,8 +1,10 @@
 """
 Selectors (queries) for submissions and results.
 """
-from typing import Optional, Dict, Any
+from typing import Any, Dict, Optional
+
 from django.db.models import QuerySet
+
 from ..models import Submission
 
 

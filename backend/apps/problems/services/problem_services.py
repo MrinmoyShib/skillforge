@@ -1,9 +1,11 @@
 """
 Services (writes & mutations) for Problem and TestCase management.
 """
-from typing import Optional, List, Dict, Any
+from typing import Any, Dict, List, Optional
+
 from django.db import transaction
-from ..models import Problem, Category, Tag, TestCase, DifficultyXPConfig
+
+from ..models import Category, DifficultyXPConfig, Problem, TestCase
 
 DEFAULT_XP_REWARDS = {
     Problem.DIFFICULTY_EASY: 50,

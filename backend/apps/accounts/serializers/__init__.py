@@ -1,14 +1,14 @@
 from .input import (
-    RegisterInputSerializer,
-    LoginInputSerializer,
     CookieTokenRefreshSerializer,
+    LoginInputSerializer,
     ProfileUpdateInputSerializer,
+    RegisterInputSerializer,
 )
 from .output import (
-    UserOutputSerializer,
-    UserProfileOutputSerializer,
     AuthMessageOutputSerializer,
     CSRFOutputSerializer,
+    UserOutputSerializer,
+    UserProfileOutputSerializer,
 )
 
 __all__ = [

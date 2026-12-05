@@ -2,11 +2,13 @@
 URL routing for problems, categories, and tags.
 """
 from django.urls import path
+
 from apps.admin_api.apis.problem_views import AdminProblemViewSet
+
 from .apis.views import (
-    ProblemListAPI,
-    ProblemDetailAPI,
     CategoryListAPI,
+    ProblemDetailAPI,
+    ProblemListAPI,
     TagListAPI,
 )
 

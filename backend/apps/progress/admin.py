@@ -1,5 +1,6 @@
 from django.contrib import admin
-from .models import LevelRequirement, UserProgress, ActivityLog
+
+from .models import ActivityLog, LevelRequirement, UserProgress
 
 
 @admin.register(LevelRequirement)

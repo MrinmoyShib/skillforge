@@ -3,18 +3,20 @@ Admin User Management ViewSet with Student Telemetry and Manual XP Adjustment.
 """
 from django.db import transaction
 from django.db.models import Count, Q
-from rest_framework import viewsets, status
+from rest_framework import status, viewsets
 from rest_framework.decorators import action
-from rest_framework.response import Response
 from rest_framework.permissions import IsAdminUser
+from rest_framework.response import Response
+
 from apps.accounts.models import User
 from apps.progress.models import ActivityLog
 from apps.progress.services.leveling import calculate_level
+
 from ..serializers.users import (
-    AdminUserListSerializer,
-    AdminUserDetailSerializer,
-    AdminUserUpdateSerializer,
     AdminAdjustXPInputSerializer,
+    AdminUserDetailSerializer,
+    AdminUserListSerializer,
+    AdminUserUpdateSerializer,
 )
 
 

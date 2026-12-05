@@ -1,5 +1,6 @@
 from django.contrib import admin
-from .models import Category, Tag, DifficultyXPConfig, Problem, TestCase
+
+from .models import Category, DifficultyXPConfig, Problem, Tag, TestCase
 
 
 class TestCaseInline(admin.TabularInline):

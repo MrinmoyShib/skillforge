@@ -1,8 +1,9 @@
 """
 Management command to create initial development users (Admin and Student).
 """
-from django.core.management.base import BaseCommand
 from django.contrib.auth import get_user_model
+from django.core.management.base import BaseCommand
+
 from apps.accounts.services.auth_services import user_register
 
 User = get_user_model()

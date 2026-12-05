@@ -61,7 +61,7 @@ jobs:
           pip install -r backend/requirements/dev.txt
 
       - name: Run Ruff Linter
-        run: pip install ruff && ruff check backend/apps/
+        run: ruff check backend/apps
 
       - name: Run Dependency Audit
         run: pip install pip-audit && pip-audit -r backend/requirements/base.txt

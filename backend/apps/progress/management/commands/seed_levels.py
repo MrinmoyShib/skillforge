@@ -2,6 +2,7 @@
 Seed command to populate initial LevelRequirement progression thresholds.
 """
 from django.core.management.base import BaseCommand
+
 from apps.progress.models import LevelRequirement
 from apps.progress.services.leveling import DEFAULT_LEVELS
 

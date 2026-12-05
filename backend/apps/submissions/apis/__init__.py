@@ -1,4 +1,4 @@
-from .views import SubmissionListCreateAPI, SubmissionDetailAPI
+from .views import SubmissionDetailAPI, SubmissionListCreateAPI
 
 __all__ = ['SubmissionListCreateAPI', 'SubmissionDetailAPI']
 

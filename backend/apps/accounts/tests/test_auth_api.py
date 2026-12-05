@@ -4,7 +4,8 @@ Integration and API tests for accounts & authentication endpoints.
 import pytest
 from django.urls import reverse
 from rest_framework.test import APIClient
-from apps.accounts.services.auth_services import user_register, user_generate_tokens
+
+from apps.accounts.services.auth_services import user_generate_tokens, user_register
 
 
 @pytest.fixture

@@ -2,6 +2,7 @@
 Output serializers for user progress and activity logs.
 """
 from rest_framework import serializers
+
 from ..models import ActivityLog
 
 

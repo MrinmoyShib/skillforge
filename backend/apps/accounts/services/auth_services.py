@@ -4,17 +4,19 @@ Business logic and mutations for authentication and user management.
 import secrets
 from datetime import timedelta
 from typing import Optional, Tuple
-from django.contrib.auth import get_user_model, authenticate
-from django.db import transaction, IntegrityError
+
+from django.contrib.auth import authenticate, get_user_model
+from django.db import IntegrityError, transaction
 from django.utils import timezone
 from rest_framework.exceptions import ValidationError
+from rest_framework_simplejwt.token_blacklist.models import BlacklistedToken, OutstandingToken
 from rest_framework_simplejwt.tokens import RefreshToken
-from rest_framework_simplejwt.token_blacklist.models import OutstandingToken, BlacklistedToken
-from ..models import UserProfile, EmailVerificationOTP
+
+from ..models import EmailVerificationOTP, UserProfile
 from ..tasks import (
-    send_otp_email_task,
     send_email_change_otp_task,
     send_email_changed_security_alert_task,
+    send_otp_email_task,
 )
 
 User = get_user_model()

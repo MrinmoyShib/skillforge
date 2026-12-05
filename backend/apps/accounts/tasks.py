@@ -3,10 +3,11 @@ Celery asynchronous tasks for user account operations (e.g., OTP email delivery)
 """
 import logging
 from datetime import timedelta
+
 from celery import shared_task
+from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core.mail import send_mail
-from django.conf import settings
 from django.utils import timezone
 
 logger = logging.getLogger(__name__)

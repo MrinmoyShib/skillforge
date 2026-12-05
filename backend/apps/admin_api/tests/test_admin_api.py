@@ -3,10 +3,10 @@ Unit tests for the Admin Backoffice REST API.
 """
 import pytest
 from rest_framework.test import APIClient
+
 from apps.accounts.models import User, UserProfile
-from apps.problems.models import Problem, Category, TestCase
+from apps.problems.models import Category, Problem, TestCase
 from apps.submissions.models import Submission, SubmissionStatus
-from apps.projects.models import Project, ProjectMilestone
 
 
 @pytest.fixture

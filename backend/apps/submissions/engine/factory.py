@@ -3,9 +3,10 @@ Execution engine factory.
 Selects Judge0 or the local dev engine via the explicit EXECUTION_ENGINE setting.
 """
 from django.conf import settings
+
 from .base import AbstractExecutionEngine
-from .judge0 import Judge0Engine
 from .dev_engine import DevFallbackEngine
+from .judge0 import Judge0Engine
 
 
 def get_execution_engine() -> AbstractExecutionEngine:

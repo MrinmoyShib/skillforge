@@ -2,12 +2,13 @@
 URL routing for Guided Projects and Milestones.
 """
 from django.urls import path
+
 from .apis.views import (
-    ProjectListAPI,
-    ProjectDetailAPI,
-    ProjectStartAPI,
-    MilestoneVerifyAPI,
     MilestoneVerificationDetailAPI,
+    MilestoneVerifyAPI,
+    ProjectDetailAPI,
+    ProjectListAPI,
+    ProjectStartAPI,
 )
 
 urlpatterns = [

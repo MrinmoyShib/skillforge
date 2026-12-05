@@ -1,8 +1,8 @@
 from .views import (
-    ProjectListAPI,
-    ProjectDetailAPI,
-    ProjectStartAPI,
     MilestoneVerifyAPI,
+    ProjectDetailAPI,
+    ProjectListAPI,
+    ProjectStartAPI,
 )
 
 __all__ = [

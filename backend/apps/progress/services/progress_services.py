@@ -2,10 +2,13 @@
 Transactional services for problem completion, anti-farming enforcement, and activity logging.
 """
 import logging
+
 from django.db import transaction
 from django.utils import timezone
+
 from apps.accounts.models import UserProfile
-from ..models import UserProgress, ActivityLog
+
+from ..models import ActivityLog, UserProgress
 from .leveling import calculate_level
 
 logger = logging.getLogger(__name__)

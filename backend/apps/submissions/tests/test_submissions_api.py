@@ -4,7 +4,8 @@ Integration tests for Code Submissions, Sandbox Evaluation, Anti-Farming XP, and
 import pytest
 from django.urls import reverse
 from rest_framework.test import APIClient
-from apps.accounts.services.auth_services import user_register, user_generate_tokens
+
+from apps.accounts.services.auth_services import user_generate_tokens, user_register
 from apps.problems.models import Category, Problem, TestCase
 from apps.submissions.models import Submission, SubmissionStatus
 from apps.submissions.tasks import evaluate_submission_task
@@ -227,6 +228,7 @@ class TestSubmissionsAPI:
 
     def test_execution_engine_explicit_setting(self, settings):
         from unittest.mock import patch
+
         from apps.submissions.engine import get_execution_engine
         from apps.submissions.engine.dev_engine import DevFallbackEngine
 
@@ -483,8 +485,7 @@ class TestSubmissionsAPI:
         """
         Verify BUG-013 fix: evaluate_submission_task invokes self.retry when transient exceptions occur.
         """
-        from unittest.mock import MagicMock
-        from apps.submissions.engine.base import AbstractExecutionEngine, ExecutionResult
+        from apps.submissions.engine.base import AbstractExecutionEngine
 
         sub = Submission.objects.create(
             user=student_user,
@@ -536,6 +537,7 @@ class TestSubmissionsAPI:
 
     def test_judge0_execute_batch_returns_results(self):
         from unittest.mock import MagicMock, patch
+
         from apps.submissions.engine.judge0 import Judge0Engine
 
         engine = Judge0Engine(base_url="http://judge0.test", auth_token="secret")
@@ -571,7 +573,9 @@ class TestSubmissionsAPI:
     @pytest.mark.django_db(transaction=True)
     def test_reap_stuck_submissions_requeues_and_expires(self, student_user, coding_problem, monkeypatch):
         from datetime import timedelta
+
         from django.utils import timezone
+
         from apps.submissions.tasks import reap_stuck_submissions_task
 
         now = timezone.now()
@@ -627,7 +631,9 @@ class TestSubmissionsAPI:
 
     def test_judge0_execute_batch_failure_paths(self):
         from unittest.mock import MagicMock, patch
+
         import requests
+
         from apps.submissions.engine.judge0 import Judge0Engine
 
         engine = Judge0Engine(base_url="http://judge0.test", auth_token="secret")

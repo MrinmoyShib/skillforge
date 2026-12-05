@@ -3,7 +3,6 @@ Base abstractions and data structures for code execution engines.
 """
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from typing import Optional
 
 
 @dataclass

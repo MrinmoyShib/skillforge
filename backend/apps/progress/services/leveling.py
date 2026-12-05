@@ -1,6 +1,8 @@
 """
 Leveling and progression calculation utilities.
 """
+from django.core.cache import cache
+
 from ..models import LevelRequirement
 
 DEFAULT_LEVELS = [
@@ -14,7 +16,7 @@ DEFAULT_LEVELS = [
 ]
 
 
-from django.core.cache import cache
+
 
 def get_level_requirements():
     cached = cache.get('level_requirements')

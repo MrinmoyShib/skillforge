@@ -2,6 +2,7 @@
 Selectors (database reads) for accounts and user profiles.
 """
 from typing import Optional
+
 from django.contrib.auth import get_user_model
 from django.db.models import QuerySet
 

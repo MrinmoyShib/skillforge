@@ -2,7 +2,8 @@
 Selectors for reading user progress, milestones, and solved challenges.
 """
 from apps.accounts.models import UserProfile
-from ..models import UserProgress, ActivityLog
+
+from ..models import ActivityLog, UserProgress
 from ..services.leveling import calculate_level
 
 

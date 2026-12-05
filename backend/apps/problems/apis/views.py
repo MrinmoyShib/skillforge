@@ -1,27 +1,28 @@
 """
 Public API views for browsing and retrieving coding problems.
 """
-from rest_framework import status
-from rest_framework.views import APIView
-from rest_framework.response import Response
-from rest_framework.permissions import AllowAny
-from rest_framework.exceptions import NotFound
 from drf_spectacular.utils import extend_schema
+from rest_framework import status
+from rest_framework.exceptions import NotFound
+from rest_framework.permissions import AllowAny
+from rest_framework.response import Response
+from rest_framework.views import APIView
 
-from ..serializers.input import ProblemFilterInputSerializer
-from ..serializers.output import (
-    ProblemListOutputSerializer,
-    ProblemDetailOutputSerializer,
-    CategoryOutputSerializer,
-    TagOutputSerializer,
-)
+from apps.core.pagination import StandardPagination
+
 from ..selectors.problem_selectors import (
-    problem_list,
-    problem_get_by_slug,
     category_list,
+    problem_get_by_slug,
+    problem_list,
     tag_list,
 )
-from apps.core.pagination import StandardPagination
+from ..serializers.input import ProblemFilterInputSerializer
+from ..serializers.output import (
+    CategoryOutputSerializer,
+    ProblemDetailOutputSerializer,
+    ProblemListOutputSerializer,
+    TagOutputSerializer,
+)
 
 
 class ProblemListAPI(APIView):

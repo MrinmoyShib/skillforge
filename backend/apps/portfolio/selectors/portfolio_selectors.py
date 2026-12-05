@@ -1,13 +1,15 @@
 """
 Aggregation selector for public developer portfolio showcase.
 """
-from typing import Optional, Dict, Any
-from django.db.models import Count, Sum, Q
+from typing import Any, Dict, Optional
+
+from django.db.models import Count, Q, Sum
+
 from apps.accounts.models import User
-from apps.problems.models import Category, Problem, Tag
-from apps.progress.models import UserProgress, ActivityLog
-from apps.progress.services.leveling import calculate_level
 from apps.achievements.models import UserAchievement
+from apps.problems.models import Category, Problem, Tag
+from apps.progress.models import ActivityLog, UserProgress
+from apps.progress.services.leveling import calculate_level
 from apps.projects.models import UserProjectProgress
 
 

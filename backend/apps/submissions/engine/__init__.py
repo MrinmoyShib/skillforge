@@ -1,7 +1,7 @@
 from .base import AbstractExecutionEngine, ExecutionResult
-from .judge0 import Judge0Engine
 from .dev_engine import DevFallbackEngine
 from .factory import get_execution_engine
+from .judge0 import Judge0Engine
 
 __all__ = [
     'AbstractExecutionEngine',

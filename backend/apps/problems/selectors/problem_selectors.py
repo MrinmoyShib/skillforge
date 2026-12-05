@@ -1,9 +1,11 @@
 """
 Selectors (database queries) for problems, categories, tags, and test cases.
 """
-from typing import Optional, Dict, Any
-from django.db.models import QuerySet, Q, Count
-from ..models import Problem, Category, Tag, TestCase
+from typing import Any, Dict, Optional
+
+from django.db.models import Count, Q, QuerySet
+
+from ..models import Category, Problem, Tag, TestCase
 
 
 def problem_list(*, filters: Optional[Dict[str, Any]] = None, is_admin: bool = False) -> QuerySet[Problem]:

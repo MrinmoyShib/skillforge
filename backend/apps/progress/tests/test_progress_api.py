@@ -1,13 +1,14 @@
-import pytest
 from datetime import timedelta
+
+import pytest
 from django.utils import timezone
 from rest_framework.test import APIClient
+
 from apps.accounts.models import User, UserProfile
-from apps.problems.models import Category, Problem, DifficultyXPConfig
-from apps.submissions.models import Submission, SubmissionStatus
-from apps.progress.models import LevelRequirement, UserProgress, ActivityLog
-from apps.progress.services.progress_services import record_problem_solved
+from apps.problems.models import Category, DifficultyXPConfig, Problem
+from apps.progress.models import LevelRequirement
 from apps.progress.services.leveling import calculate_level
+from apps.progress.services.progress_services import record_problem_solved
 
 
 @pytest.fixture
@@ -125,10 +126,11 @@ class TestProgressAPI:
 
     def test_level_requirement_cache_invalidation(self, db):
         from django.core.cache import cache
+
         from apps.progress.services.leveling import get_level_requirements
 
         # Populate cache
-        reqs1 = get_level_requirements()
+        get_level_requirements()
         assert cache.get('level_requirements') is not None
 
         # Mutate via save()
@@ -136,7 +138,7 @@ class TestProgressAPI:
         assert cache.get('level_requirements') is None
 
         # Re-populate cache
-        reqs2 = get_level_requirements()
+        get_level_requirements()
         assert cache.get('level_requirements') is not None
 
         # Mutate via delete()
@@ -146,6 +148,7 @@ class TestProgressAPI:
     @pytest.mark.django_db(transaction=True)
     def test_concurrent_problem_solved_awards_xp_once(self):
         from concurrent.futures import ThreadPoolExecutor
+
         from django.db import connection
 
         user = User.objects.create_user(

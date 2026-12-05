@@ -3,13 +3,16 @@ Celery asynchronous task for executing and grading code submissions.
 """
 import logging
 from datetime import timedelta
+
 from celery import shared_task
 from celery.exceptions import MaxRetriesExceededError, Retry
 from django.db import transaction
 from django.utils import timezone
+
 from apps.problems.models import TestCase
-from .models import Submission, SubmissionResult, SubmissionStatus
+
 from .engine import get_execution_engine
+from .models import Submission, SubmissionResult, SubmissionStatus
 
 logger = logging.getLogger(__name__)
 

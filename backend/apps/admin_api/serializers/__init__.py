@@ -1,26 +1,26 @@
 from .analytics import AdminAnalyticsOutputSerializer
 from .problems import (
-    AdminProblemListSerializer,
-    AdminProblemDetailSerializer,
     AdminProblemCreateUpdateSerializer,
+    AdminProblemDetailSerializer,
+    AdminProblemListSerializer,
     AdminTestCaseSerializer,
     AdminVerifySolutionInputSerializer,
     AdminVerifySolutionOutputSerializer,
 )
 from .projects import (
-    AdminProjectListSerializer,
-    AdminProjectDetailSerializer,
     AdminProjectCreateUpdateSerializer,
+    AdminProjectDetailSerializer,
+    AdminProjectListSerializer,
     AdminProjectMilestoneSerializer,
 )
-from .users import (
-    AdminUserListSerializer,
-    AdminUserDetailSerializer,
-    AdminUserUpdateSerializer,
-    AdminAdjustXPInputSerializer,
-)
 from .submissions import (
-    AdminSubmissionListSerializer,
     AdminSubmissionDetailSerializer,
+    AdminSubmissionListSerializer,
+)
+from .users import (
+    AdminAdjustXPInputSerializer,
+    AdminUserDetailSerializer,
+    AdminUserListSerializer,
+    AdminUserUpdateSerializer,
 )
 

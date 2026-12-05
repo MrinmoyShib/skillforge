@@ -9,8 +9,9 @@ category tags, and sample & hidden test cases.
 """
 from django.core.management.base import BaseCommand
 from django.db import transaction
-from apps.problems.models import Category, Tag, DifficultyXPConfig, Problem, TestCase
+
 from apps.problems.data.catalog import CORE_CHALLENGES
+from apps.problems.models import Category, DifficultyXPConfig, Problem, Tag, TestCase
 
 
 class Command(BaseCommand):

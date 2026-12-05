@@ -1,9 +1,10 @@
 import pytest
 from rest_framework.test import APIClient
+
 from apps.accounts.models import User, UserProfile
-from apps.problems.models import Category, Problem, DifficultyXPConfig
 from apps.achievements.models import Achievement, UserAchievement
 from apps.achievements.services.achievement_engine import check_and_grant_achievements
+from apps.problems.models import Category, DifficultyXPConfig, Problem
 from apps.progress.services.progress_services import record_problem_solved
 
 

@@ -1,10 +1,10 @@
 """
 API view for querying the global developer leaderboard.
 """
-from rest_framework.views import APIView
-from rest_framework.response import Response
+from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework.permissions import AllowAny
-from drf_spectacular.utils import extend_schema, OpenApiParameter
+from rest_framework.response import Response
+from rest_framework.views import APIView
 
 from ..selectors.leaderboard_selectors import get_global_leaderboard
 from ..serializers.output import LeaderboardResponseSerializer

@@ -2,13 +2,14 @@
 Aggregates user stats, category mastery, recent submissions, and recommendations for the Dashboard.
 """
 from django.db.models import Sum
+
 from apps.problems.models import Category, Problem
-from apps.submissions.models import Submission
 from apps.progress.models import UserProgress
 from apps.progress.selectors.progress_selectors import (
-    get_user_progress_summary,
     get_user_activity_feed,
+    get_user_progress_summary,
 )
+from apps.submissions.models import Submission
 
 
 def get_aggregated_dashboard_data(user) -> dict:
@@ -26,7 +27,7 @@ def get_aggregated_dashboard_data(user) -> dict:
         UserProgress.objects.filter(user=user, solved=True).values_list('problem_id', flat=True)
     )
 
-    from django.db.models import Count, Sum, Q
+    from django.db.models import Count, Q
 
     track_stats_qs = Problem.objects.filter(is_published=True).values('category_id').annotate(
         total=Count('id'),

@@ -2,7 +2,8 @@
 Input serializers for filtering, creating, and updating coding problems.
 """
 from rest_framework import serializers
-from ..models import Problem, Category, Tag
+
+from ..models import Category, Problem, Tag
 
 
 class ProblemFilterInputSerializer(serializers.Serializer):

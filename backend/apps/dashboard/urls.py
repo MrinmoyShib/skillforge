@@ -1,4 +1,5 @@
 from django.urls import path
+
 from .apis.views import DashboardAPI
 
 app_name = 'dashboard'

@@ -1,10 +1,10 @@
 """
 Aggregated Dashboard API view.
 """
-from rest_framework.views import APIView
-from rest_framework.response import Response
-from rest_framework.permissions import IsAuthenticated
 from drf_spectacular.utils import extend_schema
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
+from rest_framework.views import APIView
 
 from ..selectors.dashboard_selectors import get_aggregated_dashboard_data
 from ..serializers.output import DashboardDataOutputSerializer

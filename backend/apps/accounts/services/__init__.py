@@ -1,9 +1,9 @@
 from .auth_services import (
-    user_register,
+    token_blacklist_refresh,
     user_authenticate,
     user_generate_tokens,
     user_profile_update,
-    token_blacklist_refresh,
+    user_register,
 )
 
 __all__ = [

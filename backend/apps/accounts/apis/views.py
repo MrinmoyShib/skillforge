@@ -2,53 +2,50 @@
 API Views for SkillForge Authentication & Accounts.
 """
 from django.conf import settings
-from django.middleware.csrf import get_token
-from django.views.decorators.csrf import ensure_csrf_cookie
-from django.utils.decorators import method_decorator
-from rest_framework import status
-from rest_framework.views import APIView
-from rest_framework.response import Response
-from rest_framework.permissions import AllowAny, IsAuthenticated
-from rest_framework_simplejwt.views import TokenRefreshView
 from django.contrib.auth import get_user_model
+from django.middleware.csrf import get_token
+from django.utils.decorators import method_decorator
+from django.views.decorators.csrf import ensure_csrf_cookie
 from drf_spectacular.utils import extend_schema, inline_serializer
-from rest_framework import serializers
+from rest_framework import serializers, status
+from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.response import Response
+from rest_framework.throttling import ScopedRateThrottle
+from rest_framework.views import APIView
+from rest_framework_simplejwt.views import TokenRefreshView
 
-User = get_user_model()
-
+from ..selectors.user_selectors import user_get_by_id
 from ..serializers.input import (
-    RegisterInputSerializer,
-    LoginInputSerializer,
-    CookieTokenRefreshSerializer,
-    ProfileUpdateInputSerializer,
     ChangePasswordInputSerializer,
-    VerifyOTPInputSerializer,
-    ResendOTPInputSerializer,
-    RequestEmailChangeInputSerializer,
     ConfirmEmailChangeInputSerializer,
+    CookieTokenRefreshSerializer,
+    LoginInputSerializer,
+    ProfileUpdateInputSerializer,
+    RegisterInputSerializer,
+    RequestEmailChangeInputSerializer,
+    ResendOTPInputSerializer,
+    VerifyOTPInputSerializer,
 )
 from ..serializers.output import (
-    UserOutputSerializer,
     AuthMessageOutputSerializer,
     CSRFOutputSerializer,
+    UserOutputSerializer,
 )
 from ..services.auth_services import (
-    user_register,
+    token_blacklist_refresh,
     user_authenticate,
+    user_change_password,
+    user_confirm_email_change,
     user_generate_tokens,
     user_profile_update,
-    user_change_password,
-    token_blacklist_refresh,
-    user_verify_otp,
-    user_resend_otp,
+    user_register,
     user_request_email_change,
-    user_confirm_email_change,
+    user_resend_otp,
+    user_verify_otp,
 )
-from ..selectors.user_selectors import user_get_by_id
-from ..utils.cookies import set_auth_cookies, clear_auth_cookies
+from ..utils.cookies import clear_auth_cookies, set_auth_cookies
 
-
-from rest_framework.throttling import ScopedRateThrottle
+User = get_user_model()
 
 class CSRFTokenAPI(APIView):
     """
@@ -237,7 +234,7 @@ class LogoutAPI(APIView):
             token_blacklist_refresh(refresh_token_str=raw_refresh_token)
         elif request.user and request.user.is_authenticated:
             # Fallback: blacklist outstanding tokens for this user if cookie is missing
-            from rest_framework_simplejwt.token_blacklist.models import OutstandingToken, BlacklistedToken
+            from rest_framework_simplejwt.token_blacklist.models import BlacklistedToken, OutstandingToken
             tokens = OutstandingToken.objects.filter(user=request.user)
             for token in tokens:
                 BlacklistedToken.objects.get_or_create(token=token)

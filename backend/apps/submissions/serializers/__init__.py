@@ -3,9 +3,9 @@ from .input import (
     SubmissionFilterInputSerializer,
 )
 from .output import (
-    SubmissionResultOutputSerializer,
-    SubmissionListOutputSerializer,
     SubmissionDetailOutputSerializer,
+    SubmissionListOutputSerializer,
+    SubmissionResultOutputSerializer,
 )
 
 __all__ = [

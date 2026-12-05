@@ -2,8 +2,9 @@
 Serializers for Admin User Directory & Student Intelligence.
 """
 from rest_framework import serializers
-from apps.accounts.models import User, UserProfile
-from apps.progress.models import UserProgress, ActivityLog
+
+from apps.accounts.models import User
+from apps.progress.models import ActivityLog, UserProgress
 from apps.projects.models import UserProjectProgress
 from apps.submissions.models import Submission
 

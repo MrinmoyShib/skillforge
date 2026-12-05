@@ -1,7 +1,8 @@
 import pytest
 from rest_framework.test import APIClient
+
 from apps.accounts.models import User, UserProfile
-from apps.problems.models import Category, Problem, DifficultyXPConfig
+from apps.problems.models import Category, DifficultyXPConfig, Problem
 from apps.progress.services.progress_services import record_problem_solved
 
 

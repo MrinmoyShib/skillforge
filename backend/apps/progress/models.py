@@ -1,9 +1,9 @@
-from django.db import models
 from django.conf import settings
-from django.utils import timezone
 from django.core.cache import cache
-from django.db.models.signals import post_save, post_delete
+from django.db import models
+from django.db.models.signals import post_delete, post_save
 from django.dispatch import receiver
+from django.utils import timezone
 
 
 class LevelRequirement(models.Model):

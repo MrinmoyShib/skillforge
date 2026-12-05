@@ -1,9 +1,9 @@
-from .input import ProjectFilterInputSerializer, MilestoneVerifyInputSerializer
+from .input import MilestoneVerifyInputSerializer, ProjectFilterInputSerializer
 from .output import (
-    ProjectMilestoneOutputSerializer,
-    ProjectListOutputSerializer,
-    ProjectDetailOutputSerializer,
     MilestoneVerificationResultSerializer,
+    ProjectDetailOutputSerializer,
+    ProjectListOutputSerializer,
+    ProjectMilestoneOutputSerializer,
 )
 
 __all__ = [

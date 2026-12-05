@@ -1,4 +1,5 @@
 from django.urls import path
+
 from .apis.views import AchievementListAPI
 
 app_name = 'achievements'

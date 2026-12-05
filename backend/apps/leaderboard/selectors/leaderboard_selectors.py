@@ -3,6 +3,7 @@ Query-driven selectors for global and time-filtered leaderboard rankings.
 """
 from django.db.models import F, Q, Window
 from django.db.models.functions import DenseRank
+
 from apps.accounts.models import UserProfile
 from apps.progress.services.leveling import calculate_level
 

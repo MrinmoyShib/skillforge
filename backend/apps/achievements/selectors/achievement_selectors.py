@@ -2,7 +2,9 @@
 Selectors for querying achievements with user unlock status and progress.
 """
 from django.db.models import Count
+
 from apps.progress.models import UserProgress
+
 from ..models import Achievement, UserAchievement
 
 

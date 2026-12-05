@@ -1,15 +1,17 @@
 """
 Admin Submissions ViewSet with Code Inspector and Re-Judge Engine.
 """
-from rest_framework import viewsets, status
+from rest_framework import status, viewsets
 from rest_framework.decorators import action
-from rest_framework.response import Response
 from rest_framework.permissions import IsAdminUser
+from rest_framework.response import Response
+
 from apps.submissions.models import Submission, SubmissionStatus
 from apps.submissions.tasks import evaluate_submission_task
+
 from ..serializers.submissions import (
-    AdminSubmissionListSerializer,
     AdminSubmissionDetailSerializer,
+    AdminSubmissionListSerializer,
 )
 
 

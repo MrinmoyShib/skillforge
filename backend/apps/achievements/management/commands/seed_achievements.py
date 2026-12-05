@@ -2,8 +2,9 @@
 Seed command to populate initial platform achievements with multi-language track badges.
 """
 from django.core.management.base import BaseCommand
-from apps.problems.models import Category
+
 from apps.achievements.models import Achievement
+from apps.problems.models import Category
 
 
 class Command(BaseCommand):

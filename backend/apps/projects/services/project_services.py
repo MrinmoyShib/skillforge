@@ -2,13 +2,16 @@
 Business logic services for Guided Projects execution and milestone verification.
 """
 import logging
+
 from django.db import transaction
 from django.utils import timezone
+
 from apps.progress.models import ActivityLog
 from apps.progress.services.progress_services import award_profile_xp
-from apps.submissions.models import SubmissionStatus
 from apps.submissions.engine import get_execution_engine
-from ..models import Project, ProjectMilestone, UserProjectProgress, MilestoneVerification
+from apps.submissions.models import SubmissionStatus
+
+from ..models import MilestoneVerification, Project, ProjectMilestone, UserProjectProgress
 
 logger = logging.getLogger(__name__)
 

@@ -1,19 +1,21 @@
 """
 Unit tests for accounts services.
 """
-import pytest
 from unittest.mock import patch
+
+import pytest
 from django.contrib.auth import get_user_model
 from django.db import transaction
+
+from apps.accounts.models import UserProfile
 from apps.accounts.services.auth_services import (
-    user_register,
+    token_blacklist_refresh,
     user_authenticate,
+    user_generate_otp,
     user_generate_tokens,
     user_profile_update,
-    token_blacklist_refresh,
-    user_generate_otp,
+    user_register,
 )
-from apps.accounts.models import UserProfile
 
 User = get_user_model()
 
@@ -97,7 +99,9 @@ class TestAuthServices:
     @pytest.mark.django_db(transaction=True)
     def test_user_otp_dispatch_on_commit_only(self):
         from unittest.mock import patch
+
         from django.db import transaction
+
         from apps.accounts.services.auth_services import user_generate_otp
 
         user = User.objects.create_user(username="txuser", email="txuser@example.com", password="password")
@@ -158,7 +162,9 @@ class TestAuthServices:
 
     def test_cleanup_unverified_accounts_task(self):
         from datetime import timedelta
+
         from django.utils import timezone
+
         from apps.accounts.models import EmailVerificationOTP
         from apps.accounts.tasks import cleanup_unverified_accounts_task
 

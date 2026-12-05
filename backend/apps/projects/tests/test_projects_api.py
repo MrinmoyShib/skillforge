@@ -1,5 +1,6 @@
 import pytest
 from rest_framework.test import APIClient
+
 from apps.accounts.models import User, UserProfile
 from apps.projects.models import Project, ProjectMilestone, UserProjectProgress
 
@@ -35,7 +36,7 @@ def sample_project(db):
         estimated_minutes=30,
         is_published=True,
     )
-    m1 = ProjectMilestone.objects.create(
+    ProjectMilestone.objects.create(
         project=project,
         order=1,
         title="Milestone 1",
@@ -45,7 +46,7 @@ def sample_project(db):
         expected_output="add_ok=5",
         xp_reward=50
     )
-    m2 = ProjectMilestone.objects.create(
+    ProjectMilestone.objects.create(
         project=project,
         order=2,
         title="Milestone 2",
@@ -278,7 +279,9 @@ class TestProjectsAPI:
     @pytest.mark.django_db(transaction=True)
     def test_reap_stuck_verifications_requeues_and_expires(self, student_user, sample_project, monkeypatch):
         from datetime import timedelta
+
         from django.utils import timezone
+
         from apps.projects.models import MilestoneVerification
         from apps.projects.tasks import reap_stuck_verifications_task
 
@@ -323,7 +326,9 @@ class TestProjectsAPI:
     @pytest.mark.django_db(transaction=True)
     def test_concurrent_milestone_verification_awards_xp_once(self):
         from concurrent.futures import ThreadPoolExecutor
+
         from django.db import connection
+
         from apps.projects.services.project_services import verify_milestone
 
         user = User.objects.create_user(

@@ -2,18 +2,19 @@
 URL routing for SkillForge accounts and authentication endpoints.
 """
 from django.urls import path
+
 from .apis.views import (
+    ChangePasswordAPI,
+    ConfirmEmailChangeAPI,
+    CookieTokenRefreshAPI,
     CSRFTokenAPI,
-    RegisterAPI,
     LoginAPI,
     LogoutAPI,
-    CookieTokenRefreshAPI,
     MeAPI,
-    ChangePasswordAPI,
-    VerifyOTPAPI,
-    ResendOTPAPI,
+    RegisterAPI,
     RequestEmailChangeAPI,
-    ConfirmEmailChangeAPI,
+    ResendOTPAPI,
+    VerifyOTPAPI,
 )
 
 urlpatterns = [

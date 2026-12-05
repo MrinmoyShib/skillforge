@@ -2,10 +2,13 @@
 Automated achievement evaluation and granting engine.
 """
 import logging
+
 from django.db import transaction
 from django.db.models import Count
-from apps.progress.models import UserProgress, ActivityLog
+
+from apps.progress.models import ActivityLog, UserProgress
 from apps.progress.services.progress_services import award_profile_xp
+
 from ..models import Achievement, UserAchievement
 
 logger = logging.getLogger(__name__)

@@ -2,7 +2,8 @@
 Serializers for Admin Problem Studio & Test Case Management.
 """
 from rest_framework import serializers
-from apps.problems.models import Problem, TestCase, Category, Tag
+
+from apps.problems.models import Category, Problem, Tag, TestCase
 
 
 class AdminTestCaseSerializer(serializers.Serializer):

@@ -1,8 +1,9 @@
 """
 Models for Submissions and Test Case Execution Results.
 """
-from django.db import models
 from django.conf import settings
+from django.db import models
+
 from apps.core.models import TimeStampedModel
 from apps.problems.models import Problem, TestCase
 

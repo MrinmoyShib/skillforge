@@ -1,11 +1,12 @@
 import pytest
-from rest_framework.test import APIClient
-from apps.accounts.models import User, UserProfile
-from apps.problems.models import Category, Problem, Tag
-from apps.progress.models import UserProgress, ActivityLog
-from apps.projects.models import Project, UserProjectProgress
-from apps.achievements.models import Achievement, UserAchievement
 from django.utils import timezone
+from rest_framework.test import APIClient
+
+from apps.accounts.models import User, UserProfile
+from apps.achievements.models import Achievement, UserAchievement
+from apps.problems.models import Category, Problem, Tag
+from apps.progress.models import ActivityLog, UserProgress
+from apps.projects.models import Project, UserProjectProgress
 
 
 @pytest.fixture
@@ -20,7 +21,7 @@ def portfolio_user(db):
         email="dev_showcase@example.com",
         password="TestPassword123!"
     )
-    profile = UserProfile.objects.create(
+    UserProfile.objects.create(
         user=user,
         display_name="Dev Showcase",
         phone_number="+1 555-0199",

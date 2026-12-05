@@ -1,4 +1,5 @@
 from django.urls import path
+
 from .apis.views import UserProgressSummaryAPI, UserSolvedProblemsAPI
 
 app_name = 'progress'
