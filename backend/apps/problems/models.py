@@ -93,6 +93,11 @@ class Problem(TimeStampedModel):
         help_text="Progression tier from 1 (Beginner) to 5 (Expert)",
         db_index=True
     )
+    display_order = models.PositiveIntegerField(
+        default=0,
+        db_index=True,
+        help_text="Order within a tier (1 = first)"
+    )
     category = models.ForeignKey(Category, on_delete=models.PROTECT, related_name='problems')
     tags = models.ManyToManyField(Tag, blank=True, related_name='problems')
     xp_reward = models.PositiveIntegerField(default=50, help_text="XP awarded on first accepted solve")
@@ -110,7 +115,7 @@ class Problem(TimeStampedModel):
     is_published = models.BooleanField(default=False, db_index=True)
 
     class Meta:
-        ordering = ['challenge_level', 'id']
+        ordering = ['challenge_level', 'category__display_order', 'display_order', 'id']
         indexes = [
             models.Index(fields=['difficulty', 'is_published']),
             models.Index(fields=['challenge_level', 'is_published']),

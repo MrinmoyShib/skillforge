@@ -18,8 +18,7 @@ def problem_list(*, filters: Optional[Dict[str, Any]] = None, is_admin: bool = F
     if not is_admin:
         qs = qs.filter(is_published=True)
 
-    if not filters:
-        return qs
+    filters = filters or {}
 
     if 'difficulty' in filters and filters['difficulty']:
         qs = qs.filter(difficulty=filters['difficulty'])
@@ -35,6 +34,9 @@ def problem_list(*, filters: Optional[Dict[str, Any]] = None, is_admin: bool = F
         qs = qs.filter(Q(title__icontains=term) | Q(description__icontains=term))
 
     ordering = filters.get('ordering', 'challenge_level')
+    if ordering in ('challenge_level', '-challenge_level'):
+        sign = '-' if ordering.startswith('-') else ''
+        return qs.order_by(f'{sign}challenge_level', 'category__display_order', 'display_order', 'id')
     return qs.order_by(ordering, 'id')
 
 

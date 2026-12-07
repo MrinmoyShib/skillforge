@@ -249,3 +249,23 @@ class TestProblemsAPI:
         assert response.status_code == 400
         assert "category_id" in response.data or "detail" in response.data
 
+    def test_list_orders_by_display_order_within_tier(self, api_client, db):
+        category = Category.objects.create(name="Python Track", slug="python", display_order=1)
+        for order in (3, 1, 2):
+            Problem.objects.create(
+                title=f"Problem {order}",
+                slug=f"problem-{order}",
+                description="Test ordering.",
+                difficulty="easy",
+                challenge_level=1,
+                display_order=order,
+                category=category,
+                is_published=True,
+            )
+
+        url = reverse('problem-list')
+        response = api_client.get(url)
+        assert response.status_code == 200
+        slugs = [p['slug'] for p in response.data['results']]
+        assert slugs == ['problem-1', 'problem-2', 'problem-3']
+

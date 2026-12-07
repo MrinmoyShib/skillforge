@@ -90,6 +90,13 @@ class Command(BaseCommand):
             total_problems = 0
             total_testcases = 0
 
+            position = {}
+            counter = {}
+            for ch in CORE_CHALLENGES:
+                lvl = ch['challenge_level']
+                counter[lvl] = counter.get(lvl, 0) + 1
+                position[ch['base_slug']] = counter[lvl]
+
             for track in tracks:
                 lang = track['lang']
                 prefix = track['prefix']
@@ -108,6 +115,7 @@ class Command(BaseCommand):
                             'title': ch['title'],
                             'difficulty': ch['difficulty'],
                             'challenge_level': ch['challenge_level'],
+                            'display_order': position[ch['base_slug']],
                             'category': category,
                             'xp_reward': ch['xp_reward'],
                             'description': ch['description'],
