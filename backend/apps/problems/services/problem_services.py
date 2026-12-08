@@ -5,7 +5,7 @@ from typing import Any, Dict, List, Optional
 
 from django.db import transaction
 
-from ..models import Category, Chapter, DifficultyXPConfig, Problem, TestCase
+from ..models import Category, Chapter, Problem, TestCase
 
 DEFAULT_XP_REWARDS = {
     Problem.DIFFICULTY_EASY: 50,
@@ -15,9 +15,6 @@ DEFAULT_XP_REWARDS = {
 
 
 def get_default_xp_reward(difficulty: str) -> int:
-    config = DifficultyXPConfig.objects.filter(difficulty=difficulty).first()
-    if config:
-        return config.xp_reward
     return DEFAULT_XP_REWARDS.get(difficulty, 50)
 
 

@@ -7,27 +7,6 @@ from apps.core.models import TimeStampedModel
 from apps.core.utils import generate_unique_slug
 
 
-class DifficultyXPConfig(models.Model):
-    """
-    Lookup table for configurable XP rewards per difficulty level.
-    """
-    DIFFICULTY_CHOICES = [
-        ('easy', 'Easy'),
-        ('medium', 'Medium'),
-        ('hard', 'Hard'),
-    ]
-
-    difficulty = models.CharField(max_length=20, choices=DIFFICULTY_CHOICES, unique=True)
-    xp_reward = models.PositiveIntegerField(help_text="XP awarded for solving a problem of this difficulty")
-
-    class Meta:
-        verbose_name = "Difficulty XP Configuration"
-        verbose_name_plural = "Difficulty XP Configurations"
-
-    def __str__(self):
-        return f"{self.get_difficulty_display()}: {self.xp_reward} XP"
-
-
 class Category(TimeStampedModel):
     """
     Problem taxonomy category (e.g. Arrays, Strings, Dynamic Programming).

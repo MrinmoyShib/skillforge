@@ -4,7 +4,7 @@ from rest_framework.test import APIClient
 from apps.accounts.models import User, UserProfile
 from apps.achievements.models import Achievement, UserAchievement
 from apps.achievements.services.achievement_engine import check_and_grant_achievements
-from apps.problems.models import Category, DifficultyXPConfig, Problem
+from apps.problems.models import Category, Problem
 from apps.progress.services.progress_services import record_problem_solved
 
 
@@ -53,7 +53,6 @@ def seed_achievements_fixture(db):
 
 @pytest.fixture
 def sample_problem(db):
-    DifficultyXPConfig.objects.get_or_create(difficulty="easy", defaults={"xp_reward": 50})
     category, _ = Category.objects.get_or_create(name="Logic", slug="logic")
     return Problem.objects.create(
         title="Ach Test Problem",

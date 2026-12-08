@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Category, Chapter, DifficultyXPConfig, Problem, Tag, TestCase
+from .models import Category, Chapter, Problem, Tag, TestCase
 
 
 @admin.register(Chapter)
@@ -68,9 +68,4 @@ class TestCaseAdmin(admin.ModelAdmin):
     list_display = ('id', 'problem', 'is_sample', 'order')
     list_select_related = ('problem',)
     list_filter = ('is_sample', 'problem')
-
-
-@admin.register(DifficultyXPConfig)
-class DifficultyXPConfigAdmin(admin.ModelAdmin):
-    list_display = ('difficulty', 'xp_reward')
 
