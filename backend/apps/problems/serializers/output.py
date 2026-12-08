@@ -4,6 +4,13 @@ Output presentation serializers for problems, test cases, and taxonomies.
 from rest_framework import serializers
 
 
+class ChapterSummaryOutputSerializer(serializers.Serializer):
+    slug = serializers.CharField()
+    title = serializers.CharField()
+    stage = serializers.CharField()
+    order = serializers.IntegerField()
+
+
 class CategoryOutputSerializer(serializers.Serializer):
     id = serializers.IntegerField()
     name = serializers.CharField()
@@ -24,7 +31,7 @@ class SampleTestCaseOutputSerializer(serializers.Serializer):
     Public test case serializer — strictly exposes only sample cases.
     """
     id = serializers.IntegerField()
-    input_data = serializers.CharField()
+    input_data = serializers.CharField(allow_blank=True)
     expected_output = serializers.CharField()
     is_sample = serializers.BooleanField()
     order = serializers.IntegerField()
@@ -36,7 +43,7 @@ class AdminTestCaseOutputSerializer(serializers.Serializer):
     """
     id = serializers.IntegerField()
     problem_id = serializers.IntegerField()
-    input_data = serializers.CharField()
+    input_data = serializers.CharField(allow_blank=True)
     expected_output = serializers.CharField()
     is_sample = serializers.BooleanField()
     order = serializers.IntegerField()
@@ -47,6 +54,9 @@ class ProblemListOutputSerializer(serializers.Serializer):
     id = serializers.IntegerField()
     title = serializers.CharField()
     slug = serializers.CharField()
+    base_slug = serializers.CharField(allow_blank=True)
+    display_order = serializers.IntegerField()
+    chapter = ChapterSummaryOutputSerializer(allow_null=True, required=False)
     language = serializers.CharField(default='cpp')
     difficulty = serializers.CharField()
     challenge_level = serializers.IntegerField()
@@ -61,6 +71,9 @@ class ProblemDetailOutputSerializer(serializers.Serializer):
     id = serializers.IntegerField()
     title = serializers.CharField()
     slug = serializers.CharField()
+    base_slug = serializers.CharField(allow_blank=True)
+    display_order = serializers.IntegerField()
+    chapter = ChapterSummaryOutputSerializer(allow_null=True, required=False)
     description = serializers.CharField()
     difficulty = serializers.CharField()
     challenge_level = serializers.IntegerField()
@@ -83,6 +96,9 @@ class AdminProblemDetailOutputSerializer(serializers.Serializer):
     id = serializers.IntegerField()
     title = serializers.CharField()
     slug = serializers.CharField()
+    base_slug = serializers.CharField(allow_blank=True)
+    display_order = serializers.IntegerField()
+    chapter = ChapterSummaryOutputSerializer(allow_null=True, required=False)
     description = serializers.CharField()
     difficulty = serializers.CharField()
     challenge_level = serializers.IntegerField()
