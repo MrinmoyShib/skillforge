@@ -525,21 +525,21 @@ class TestChaptersAndOrdering:
         cat = Category.objects.create(name="Python Track", slug="python")
         py_p = Problem.objects.create(
             title="Py",
-            slug="py-two-sum",
+            slug="py-sample-sum",
             description="d",
             difficulty="easy",
             category=cat,
         )
         js_p = Problem.objects.create(
             title="Js",
-            slug="js-two-sum",
+            slug="js-sample-sum",
             description="d",
             difficulty="easy",
             category=cat,
         )
         cpp_p = Problem.objects.create(
             title="Cpp",
-            slug="cpp-two-sum",
+            slug="cpp-sample-sum",
             description="d",
             difficulty="easy",
             category=cat,
@@ -550,7 +550,7 @@ class TestChaptersAndOrdering:
         py_p.refresh_from_db()
         js_p.refresh_from_db()
         cpp_p.refresh_from_db()
-        assert py_p.base_slug == "two-sum"
-        assert js_p.base_slug == "two-sum"
-        assert cpp_p.base_slug == "two-sum"
+        assert py_p.base_slug == "sample-sum"
+        assert js_p.base_slug == "sample-sum"
+        assert cpp_p.base_slug == "sample-sum"
 

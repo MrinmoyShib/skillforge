@@ -5,7 +5,7 @@ from django.utils import timezone
 from rest_framework.test import APIClient
 
 from apps.accounts.models import User, UserProfile
-from apps.problems.models import Category, DifficultyXPConfig, Problem
+from apps.problems.models import Category, Problem
 from apps.progress.models import LevelRequirement
 from apps.progress.services.leveling import calculate_level
 from apps.progress.services.progress_services import record_problem_solved
@@ -29,7 +29,6 @@ def student_user(db):
 
 @pytest.fixture
 def sample_problem(db):
-    DifficultyXPConfig.objects.get_or_create(difficulty="easy", defaults={"xp_reward": 50})
     category, _ = Category.objects.get_or_create(name="Algorithms", slug="algorithms")
     return Problem.objects.create(
         title="Test Prog Problem",
