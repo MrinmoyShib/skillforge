@@ -5,7 +5,7 @@ from typing import Any, Dict, List, Optional
 
 from django.db import transaction
 
-from ..models import Category, Chapter, Problem, TestCase
+from ..models import Category, DifficultyXPConfig, Problem, TestCase
 
 DEFAULT_XP_REWARDS = {
     Problem.DIFFICULTY_EASY: 50,
@@ -15,6 +15,9 @@ DEFAULT_XP_REWARDS = {
 
 
 def get_default_xp_reward(difficulty: str) -> int:
+    config = DifficultyXPConfig.objects.filter(difficulty=difficulty).first()
+    if config:
+        return config.xp_reward
     return DEFAULT_XP_REWARDS.get(difficulty, 50)
 
 
@@ -24,9 +27,6 @@ def problem_create(
     description: str,
     difficulty: str,
     challenge_level: int = 1,
-    display_order: int = 0,
-    base_slug: str = "",
-    chapter_id: Optional[int] = None,
     category_id: int,
     tag_ids: Optional[List[int]] = None,
     test_cases: Optional[List[Dict[str, Any]]] = None,
@@ -48,17 +48,13 @@ def problem_create(
         xp_reward = get_default_xp_reward(difficulty)
 
     category = Category.objects.get(id=category_id)
-    chapter = Chapter.objects.get(id=chapter_id) if chapter_id is not None else None
 
     with transaction.atomic():
         problem = Problem.objects.create(
             title=title,
-            base_slug=base_slug,
             description=description,
             difficulty=difficulty,
             challenge_level=challenge_level,
-            display_order=display_order,
-            chapter=chapter,
             category=category,
             xp_reward=xp_reward,
             constraints=constraints,
@@ -99,14 +95,9 @@ def problem_update(
     with transaction.atomic():
         tag_ids = data.pop('tag_ids', None)
         category_id = data.pop('category_id', None)
-        has_chapter_id = 'chapter_id' in data
-        chapter_id = data.pop('chapter_id', None)
 
         if category_id is not None:
             problem.category = Category.objects.get(id=category_id)
-
-        if has_chapter_id:
-            problem.chapter = Chapter.objects.get(id=chapter_id) if chapter_id is not None else None
 
         for key, value in data.items():
             setattr(problem, key, value)

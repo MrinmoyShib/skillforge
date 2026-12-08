@@ -102,7 +102,7 @@ def evaluate_submission_task(self, submission_id: int):
         batch_results = engine.execute_batch(
             source_code=submission.source_code,
             language=submission.language,
-            test_cases=[(tc.input_data or "", tc.expected_output or "") for tc in test_cases],
+            test_cases=[(tc.input_data, tc.expected_output) for tc in test_cases],
             time_limit=problem.time_limit_seconds,
             memory_limit=problem.memory_limit_kb,
         )

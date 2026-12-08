@@ -3,18 +3,12 @@ Serializers for Admin Problem Studio & Test Case Management.
 """
 from rest_framework import serializers
 
-from apps.problems.models import Category, Chapter, Problem, Tag, TestCase
-
-
-class AdminChapterSummarySerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Chapter
-        fields = ['slug', 'title', 'stage', 'order']
+from apps.problems.models import Category, Problem, Tag, TestCase
 
 
 class AdminTestCaseSerializer(serializers.Serializer):
     id = serializers.IntegerField(required=False)
-    input_data = serializers.CharField(required=False, allow_blank=True, default="")
+    input_data = serializers.CharField(allow_blank=True, default="")
     expected_output = serializers.CharField(allow_blank=True, default="")
     is_sample = serializers.BooleanField(default=False)
     order = serializers.IntegerField(default=1)
@@ -22,7 +16,6 @@ class AdminTestCaseSerializer(serializers.Serializer):
 
 class AdminProblemListSerializer(serializers.ModelSerializer):
     category_name = serializers.CharField(source='category.name', read_only=True)
-    chapter = AdminChapterSummarySerializer(read_only=True, allow_null=True)
     tags = serializers.SlugRelatedField(many=True, read_only=True, slug_field='name')
     test_cases_count = serializers.IntegerField(read_only=True)
     solves_count = serializers.IntegerField(read_only=True)
@@ -33,9 +26,6 @@ class AdminProblemListSerializer(serializers.ModelSerializer):
             'id',
             'title',
             'slug',
-            'base_slug',
-            'display_order',
-            'chapter',
             'language',
             'difficulty',
             'challenge_level',
@@ -52,7 +42,6 @@ class AdminProblemListSerializer(serializers.ModelSerializer):
 class AdminProblemDetailSerializer(serializers.ModelSerializer):
     category_name = serializers.CharField(source='category.name', read_only=True)
     category_id = serializers.IntegerField(source='category.id', read_only=True)
-    chapter = AdminChapterSummarySerializer(read_only=True, allow_null=True)
     tags = serializers.SlugRelatedField(many=True, read_only=True, slug_field='name')
     test_cases = AdminTestCaseSerializer(many=True, read_only=True)
     solves_count = serializers.IntegerField(read_only=True)
@@ -63,9 +52,6 @@ class AdminProblemDetailSerializer(serializers.ModelSerializer):
             'id',
             'title',
             'slug',
-            'base_slug',
-            'display_order',
-            'chapter',
             'description',
             'difficulty',
             'challenge_level',
@@ -91,9 +77,6 @@ class AdminProblemDetailSerializer(serializers.ModelSerializer):
 
 class AdminProblemCreateUpdateSerializer(serializers.ModelSerializer):
     slug = serializers.SlugField(required=False, allow_blank=True)
-    base_slug = serializers.SlugField(required=False, allow_blank=True)
-    display_order = serializers.IntegerField(min_value=0, required=False)
-    chapter = serializers.PrimaryKeyRelatedField(queryset=Chapter.objects.all(), required=False, allow_null=True)
     category = serializers.PrimaryKeyRelatedField(queryset=Category.objects.all(), required=False, allow_null=True)
     category_slug = serializers.CharField(required=False, write_only=True)
     tags = serializers.ListField(child=serializers.CharField(), required=False, write_only=True)
@@ -106,9 +89,6 @@ class AdminProblemCreateUpdateSerializer(serializers.ModelSerializer):
             'id',
             'title',
             'slug',
-            'base_slug',
-            'display_order',
-            'chapter',
             'description',
             'difficulty',
             'challenge_level',
@@ -135,14 +115,6 @@ class AdminProblemCreateUpdateSerializer(serializers.ModelSerializer):
             data = dict(data)
             if 'category_id' in data and 'category' not in data:
                 data['category'] = data.pop('category_id')
-            if 'chapter_id' in data and 'chapter' not in data:
-                data['chapter'] = data.pop('chapter_id')
-            chapter_val = data.get('chapter')
-            if isinstance(chapter_val, str) and chapter_val and not chapter_val.isdigit():
-                chapter_obj = Chapter.objects.filter(slug=chapter_val).first()
-                if not chapter_obj:
-                    raise serializers.ValidationError({'chapter': 'Chapter with this slug does not exist.'})
-                data['chapter'] = chapter_obj.id
         return super().to_internal_value(data)
 
     def validate(self, attrs):
