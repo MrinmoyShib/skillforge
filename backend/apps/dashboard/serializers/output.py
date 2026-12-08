@@ -20,8 +20,8 @@ class DashboardCategoryMasterySerializer(serializers.Serializer):
     beginner_solved = serializers.IntegerField(default=0)
     intermediate_total = serializers.IntegerField(default=0)
     intermediate_solved = serializers.IntegerField(default=0)
-    master_total = serializers.IntegerField(default=0)
-    master_solved = serializers.IntegerField(default=0)
+    expert_total = serializers.IntegerField(default=0)
+    expert_solved = serializers.IntegerField(default=0)
     next_unsolved_slug = serializers.CharField(allow_null=True, required=False, default=None)
 
 
