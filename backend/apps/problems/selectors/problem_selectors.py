@@ -13,12 +13,13 @@ def problem_list(*, filters: Optional[Dict[str, Any]] = None, is_admin: bool = F
     Returns filtered and sorted problems with related category and tags.
     Non-admins only see published problems.
     """
-    qs = Problem.objects.select_related('category').prefetch_related('tags')
+    qs = Problem.objects.select_related('category', 'chapter').prefetch_related('tags')
 
     if not is_admin:
         qs = qs.filter(is_published=True)
 
-    filters = filters or {}
+    if not filters:
+        return qs.order_by('display_order', 'id')
 
     if 'difficulty' in filters and filters['difficulty']:
         qs = qs.filter(difficulty=filters['difficulty'])
@@ -33,18 +34,17 @@ def problem_list(*, filters: Optional[Dict[str, Any]] = None, is_admin: bool = F
         term = filters['search'].strip()
         qs = qs.filter(Q(title__icontains=term) | Q(description__icontains=term))
 
-    ordering = filters.get('ordering', 'challenge_level')
-    if ordering in ('challenge_level', '-challenge_level'):
-        sign = '-' if ordering.startswith('-') else ''
-        return qs.order_by(f'{sign}challenge_level', 'category__display_order', 'display_order', 'id')
-    return qs.order_by(ordering, 'id')
+    ordering = filters.get('ordering') or 'display_order'
+    if ordering == 'display_order':
+        return qs.order_by('display_order', 'id')
+    return qs.order_by(ordering, 'display_order', 'id')
 
 
 def problem_get_by_slug(*, slug: str, is_admin: bool = False) -> Optional[Problem]:
     """
     Returns a single problem by slug with its sample test cases preloaded.
     """
-    qs = Problem.objects.select_related('category').prefetch_related('tags')
+    qs = Problem.objects.select_related('category', 'chapter').prefetch_related('tags')
     if not is_admin:
         qs = qs.filter(is_published=True)
 
@@ -61,7 +61,7 @@ def problem_get_by_id(*, problem_id: int) -> Optional[Problem]:
     """
     Returns a single problem by ID with full test cases (for admin & internal evaluation).
     """
-    problem = Problem.objects.select_related('category').prefetch_related('tags').filter(id=problem_id).first()
+    problem = Problem.objects.select_related('category', 'chapter').prefetch_related('tags').filter(id=problem_id).first()
     if problem:
         problem.test_cases_list = list(
             TestCase.objects.filter(problem=problem).order_by('order', 'id')
