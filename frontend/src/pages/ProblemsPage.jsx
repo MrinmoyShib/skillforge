@@ -6,6 +6,32 @@ import { useAuth } from '../context/AuthContext';
 import { useDebounce } from '../hooks/useDebounce';
 import { DifficultyBadge } from '../components/ui';
 import { getLanguageInfo } from '../utils/languageUtils';
+import { getStageLabel } from '../utils/tiers';
+
+const TRACK_STORAGE_KEY = 'skillforge_active_track';
+const SUPPORTED_TRACKS = ['python', 'javascript', 'cpp'];
+
+function readStoredTrack() {
+  try {
+    const saved = window.localStorage.getItem(TRACK_STORAGE_KEY);
+    if (saved && SUPPORTED_TRACKS.includes(saved)) {
+      return saved;
+    }
+  } catch {
+    // Ignore storage access failures
+  }
+  return 'python';
+}
+
+function writeStoredTrack(trackSlug) {
+  try {
+    if (trackSlug) {
+      window.localStorage.setItem(TRACK_STORAGE_KEY, trackSlug);
+    }
+  } catch {
+    // Ignore storage write failures
+  }
+}
 
 export default function ProblemsPage() {
   const { user } = useAuth();
@@ -21,34 +47,39 @@ export default function ProblemsPage() {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
 
-  // Filter States (initialize category from URL param if present)
-  const initialCategory = searchParams.get('track') || searchParams.get('category') || '';
+  // Filter States (track-first: initialize from URL param or saved preference, defaulting to python)
+  const urlInitialTrack = searchParams.get('track') || searchParams.get('category');
+  const initialCategory = urlInitialTrack || readStoredTrack();
   const [searchTerm, setSearchTerm] = useState('');
   const debouncedSearchTerm = useDebounce(searchTerm, 300);
   const [selectedDifficulty, setSelectedDifficulty] = useState('');
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [selectedLevel, setSelectedLevel] = useState('');
 
-  // Synchronize category state when URL search param changes
+  // Synchronize category state when URL search param specifies a track
   useEffect(() => {
-    const urlTrack = searchParams.get('track') || searchParams.get('category') || '';
-    if (urlTrack !== selectedCategory) {
+    const urlTrack = searchParams.get('track') || searchParams.get('category');
+    if (urlTrack && urlTrack !== selectedCategory) {
       setSelectedCategory(urlTrack);
+      writeStoredTrack(urlTrack);
       setPage(1);
     }
-  }, [searchParams]);
+  }, [searchParams, selectedCategory]);
+
+  useEffect(() => {
+    if (selectedCategory) {
+      writeStoredTrack(selectedCategory);
+    }
+  }, [selectedCategory]);
 
   const handleTrackSelect = (trackSlug) => {
-    setSelectedCategory(trackSlug);
+    const nextTrack = trackSlug || 'python';
+    setSelectedCategory(nextTrack);
+    writeStoredTrack(nextTrack);
     setPage(1);
     const newParams = new URLSearchParams(searchParams);
-    if (trackSlug) {
-      newParams.set('track', trackSlug);
-      newParams.delete('category');
-    } else {
-      newParams.delete('track');
-      newParams.delete('category');
-    }
+    newParams.set('track', nextTrack);
+    newParams.delete('category');
     setSearchParams(newParams);
   };
 
@@ -139,22 +170,13 @@ export default function ProblemsPage() {
             Language Track:
           </span>
           <button
-            onClick={() => handleTrackSelect('')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition shrink-0 ${selectedCategory === ''
-              ? 'bg-indigo-600 text-white shadow-sm'
-              : 'text-slate-400 hover:text-white bg-slate-900 border border-slate-800'
-              }`}
-          >
-            All Tracks (300)
-          </button>
-          <button
             onClick={() => handleTrackSelect('python')}
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition shrink-0 flex items-center gap-1.5 ${selectedCategory === 'python'
               ? 'bg-emerald-600 text-white shadow-sm'
               : 'text-slate-300 hover:text-white bg-slate-900 border border-slate-800'
               }`}
           >
-            <span>🐍</span> Python Track (100)
+            <span>🐍</span> Python Track
           </button>
           <button
             onClick={() => handleTrackSelect('javascript')}
@@ -163,7 +185,7 @@ export default function ProblemsPage() {
               : 'text-slate-300 hover:text-white bg-slate-900 border border-slate-800'
               }`}
           >
-            <span>🟨</span> JavaScript Track (100)
+            <span>🟨</span> JavaScript Track
           </button>
           <button
             onClick={() => handleTrackSelect('cpp')}
@@ -172,8 +194,14 @@ export default function ProblemsPage() {
               : 'text-slate-300 hover:text-white bg-slate-900 border border-slate-800'
               }`}
           >
-            <span>⚡</span> C++ Track (100)
+            <span>⚡</span> C++ Track
           </button>
+          <Link
+            to={`/learn/${selectedCategory || 'python'}`}
+            className="ml-auto px-3 py-1.5 rounded-xl text-xs font-semibold text-indigo-300 hover:text-white bg-indigo-950/40 border border-indigo-700/40 transition shrink-0"
+          >
+            View Roadmap →
+          </Link>
         </div>
 
         {/* Search Bar */}
@@ -220,7 +248,7 @@ export default function ProblemsPage() {
               className={`px-3 py-1 rounded-lg font-medium transition ${selectedLevel === '' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-400 hover:text-white'
                 }`}
             >
-              All Tiers
+              All Levels
             </button>
             {[1, 2, 3, 4, 5].map((lvl) => (
               <button
@@ -257,13 +285,13 @@ export default function ProblemsPage() {
           </div>
 
           {/* Reset Filters */}
-          {(searchTerm || selectedDifficulty || selectedCategory || selectedLevel) && (
+          {(searchTerm || selectedDifficulty || selectedLevel) && (
             <button
               onClick={() => {
                 setSearchTerm('');
                 setSelectedDifficulty('');
                 setSelectedLevel('');
-                handleTrackSelect('');
+                setPage(1);
               }}
               className="text-slate-400 hover:text-red-400 underline font-medium"
             >
@@ -285,7 +313,7 @@ export default function ProblemsPage() {
           <div className="text-4xl mb-3">🔍</div>
           <h3 className="text-lg font-bold text-white">No challenges match your filters</h3>
           <p className="text-xs text-slate-400 mt-1 max-w-sm mx-auto">
-            Try adjusting your search terms or resetting the difficulty and tier filters.
+            Try adjusting your search terms or resetting the difficulty and level filters.
           </p>
         </div>
       ) : (
@@ -312,8 +340,13 @@ export default function ProblemsPage() {
                     })()}
                     <DifficultyBadge difficulty={problem.difficulty} />
                     <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 border border-slate-700 text-slate-300">
-                      Tier {problem.challenge_level}
+                      {getStageLabel(problem.challenge_level)}
                     </span>
+                    {problem.chapter?.title && (
+                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-indigo-950/50 border border-indigo-800/50 text-indigo-300">
+                        {problem.chapter.title}
+                      </span>
+                    )}
                     <span className="px-2 py-0.5 rounded text-[11px] font-mono font-bold text-amber-400 bg-amber-950/40 border border-amber-800/40">
                       +{problem.xp_reward} XP
                     </span>

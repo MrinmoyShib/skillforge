@@ -11,6 +11,7 @@ from rest_framework.test import APIClient
 from apps.accounts.services.auth_services import user_generate_tokens, user_register
 from apps.problems.models import Category, Chapter, Problem, Tag, TestCase
 from apps.problems.selectors.problem_selectors import problem_list
+from apps.progress.models import UserProgress
 from apps.submissions.engine.dev_engine import DevFallbackEngine
 from apps.submissions.engine.judge0 import Judge0Engine
 from apps.submissions.models import Submission, SubmissionStatus
@@ -553,4 +554,129 @@ class TestChaptersAndOrdering:
         assert py_p.base_slug == "sample-sum"
         assert js_p.base_slug == "sample-sum"
         assert cpp_p.base_slug == "sample-sum"
+
+
+@pytest.mark.django_db
+class TestChaptersAndNavigationAPI:
+    def test_chapters_endpoint_anonymous_and_authenticated(self, api_client):
+        py_cat = Category.objects.create(name="Python Track", slug="python", display_order=1)
+        js_cat = Category.objects.create(name="JavaScript Track", slug="javascript", display_order=2)
+
+        ch2 = Chapter.objects.create(
+            slug="ch-02", title="Chapter Two", stage="beginner", order=2, summary="Second chapter."
+        )
+        ch1 = Chapter.objects.create(
+            slug="ch-01", title="Chapter One", stage="beginner", order=1, summary="First chapter."
+        )
+
+        p1 = Problem.objects.create(
+            title="P1", slug="py-p1", base_slug="p1", description="d",
+            difficulty="easy", challenge_level=1, display_order=1,
+            category=py_cat, chapter=ch1, language="python", is_published=True,
+        )
+        p2 = Problem.objects.create(
+            title="P2", slug="py-p2", base_slug="p2", description="d",
+            difficulty="easy", challenge_level=1, display_order=2,
+            category=py_cat, chapter=ch1, language="python", is_published=True,
+        )
+        Problem.objects.create(
+            title="P3 Draft", slug="py-p3", base_slug="p3", description="d",
+            difficulty="easy", challenge_level=1, display_order=3,
+            category=py_cat, chapter=ch1, language="python", is_published=False,
+        )
+        Problem.objects.create(
+            title="JS P1", slug="js-p1", base_slug="p1", description="d",
+            difficulty="easy", challenge_level=1, display_order=1,
+            category=js_cat, chapter=ch1, language="javascript", is_published=True,
+        )
+        p4 = Problem.objects.create(
+            title="P4", slug="py-p4", base_slug="p4", description="d",
+            difficulty="easy", challenge_level=1, display_order=10,
+            category=py_cat, chapter=ch2, language="python", is_published=True,
+        )
+
+        url = reverse('chapter-list')
+        # Anonymous request
+        anon_res = api_client.get(url, {'track': 'python'})
+        assert anon_res.status_code == 200
+        assert [c['slug'] for c in anon_res.data] == ['ch-01', 'ch-02']
+        assert anon_res.data[0]['total'] == 2
+        assert anon_res.data[0]['first_problem_slug'] == 'py-p1'
+        assert anon_res.data[0]['solved'] is None
+        assert anon_res.data[0]['first_unsolved_problem_slug'] is None
+        assert anon_res.data[1]['total'] == 1
+        assert anon_res.data[1]['summary'] == 'Second chapter.'
+
+        # Authenticated user solves p1 (ch1) and p4 (ch2)
+        learner = user_register(
+            username="roadmap_user",
+            email="roadmap@test.local",
+            password="Password123!",
+            display_name="Roadmap",
+            is_active=True,
+        )
+        UserProgress.objects.create(user=learner, problem=p1, solved=True, xp_awarded=20)
+        UserProgress.objects.create(user=learner, problem=p4, solved=True, xp_awarded=20)
+        # An unsolved progress record should not count as solved
+        UserProgress.objects.create(user=learner, problem=p2, solved=False, xp_awarded=0)
+
+        access_token, _ = user_generate_tokens(user=learner)
+        api_client.cookies['access_token'] = access_token
+        auth_res = api_client.get(url, {'track': 'python'})
+        assert auth_res.status_code == 200
+        assert auth_res.data[0]['solved'] == 1
+        assert auth_res.data[0]['first_unsolved_problem_slug'] == 'py-p2'
+        assert auth_res.data[1]['solved'] == 1
+        assert auth_res.data[1]['first_unsolved_problem_slug'] is None
+
+        # Unknown track returns 404
+        missing_res = api_client.get(url, {'track': 'rust'})
+        assert missing_res.status_code == 404
+
+    def test_problem_detail_prev_next_and_siblings(self, api_client):
+        py_cat = Category.objects.create(name="Python Track", slug="python", display_order=1)
+        js_cat = Category.objects.create(name="JavaScript Track", slug="javascript", display_order=2)
+        cpp_cat = Category.objects.create(name="C++ Track", slug="cpp", display_order=3)
+        ch = Chapter.objects.create(slug="ch-nav", title="Nav", stage="beginner", order=1)
+
+        Problem.objects.create(
+            title="First", slug="py-first", base_slug="first", description="d",
+            difficulty="easy", challenge_level=1, display_order=1,
+            category=py_cat, chapter=ch, language="python", is_published=True,
+        )
+        Problem.objects.create(
+            title="Second", slug="py-second", base_slug="second", description="d",
+            difficulty="easy", challenge_level=1, display_order=2,
+            category=py_cat, chapter=ch, language="python", is_published=True,
+        )
+        Problem.objects.create(
+            title="Third", slug="py-third", base_slug="third", description="d",
+            difficulty="easy", challenge_level=1, display_order=3,
+            category=py_cat, chapter=ch, language="python", is_published=True,
+        )
+        Problem.objects.create(
+            title="JS Second", slug="js-second", base_slug="second", description="d",
+            difficulty="easy", challenge_level=1, display_order=2,
+            category=js_cat, chapter=ch, language="javascript", is_published=True,
+        )
+        Problem.objects.create(
+            title="Cpp Second Draft", slug="cpp-second", base_slug="second", description="d",
+            difficulty="easy", challenge_level=1, display_order=2,
+            category=cpp_cat, chapter=ch, language="cpp", is_published=False,
+        )
+
+        res_mid = api_client.get(reverse('problem-detail', kwargs={'slug': 'py-second'}))
+        assert res_mid.status_code == 200
+        assert res_mid.data['prev_problem_slug'] == 'py-first'
+        assert res_mid.data['next_problem_slug'] == 'py-third'
+        assert len(res_mid.data['siblings']) == 1
+        assert res_mid.data['siblings'][0]['slug'] == 'js-second'
+        assert res_mid.data['siblings'][0]['language'] == 'javascript'
+
+        res_first = api_client.get(reverse('problem-detail', kwargs={'slug': 'py-first'}))
+        assert res_first.status_code == 200
+        assert res_first.data['prev_problem_slug'] is None
+        assert res_first.data['next_problem_slug'] == 'py-second'
+        assert res_first.data['siblings'] == []
+
 
