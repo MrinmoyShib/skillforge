@@ -7,6 +7,7 @@ from apps.admin_api.apis.problem_views import AdminProblemViewSet
 
 from .apis.views import (
     CategoryListAPI,
+    ChapterListAPI,
     ProblemDetailAPI,
     ProblemListAPI,
     TagListAPI,
@@ -23,6 +24,7 @@ urlpatterns = [
     path('categories/', CategoryListAPI.as_view(), name='category-list'),
     path('tags/', TagListAPI.as_view(), name='tag-list'),
     path('problems/', ProblemListAPI.as_view(), name='problem-list'),
+    path('problems/chapters/', ChapterListAPI.as_view(), name='chapter-list'),
     path('problems/<slug:slug>/', ProblemDetailAPI.as_view(), name='problem-detail'),
 
     # Canonical Admin Problem Routes (Delegated to apps.admin_api)

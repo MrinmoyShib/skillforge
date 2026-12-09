@@ -20,6 +20,7 @@ export const ENDPOINTS = {
     CONFIRM_EMAIL_CHANGE: '/auth/confirm-email-change/',
   },
   PROBLEMS: '/problems/',
+  CHAPTERS: '/problems/chapters/',
   SUBMISSIONS: '/submissions/',
   DASHBOARD: '/dashboard/',
   LEADERBOARD: '/leaderboard/',

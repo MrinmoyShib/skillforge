@@ -1,0 +1,1490 @@
+[
+  {
+    "base_slug": "hello-world",
+    "title": "Hello, World!",
+    "chapter": "b01-first-output",
+    "stage": "beginner",
+    "display_order": 1,
+    "difficulty": "easy",
+    "challenge_level": 1,
+    "xp_reward": 10,
+    "tag_slugs": [
+      "basics",
+      "output"
+    ],
+    "description": "Every programmer starts here. Write a program that prints the text `Hello, World!`",
+    "input_format": "There is no input.",
+    "output_format": "One line: `Hello, World!`",
+    "constraints": "None.",
+    "examples": [
+      {
+        "input": "",
+        "output": "Hello, World!"
+      }
+    ],
+    "starters": {
+      "python": "# Print the text exactly as shown, including the comma and the exclamation mark.\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "// Print the text exactly as shown, including the comma and the exclamation mark.\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    // Print the text exactly as shown, including the comma and the exclamation mark.\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "",
+        "output": "Hello, World!",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "",
+        "output": "Hello, World!",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "two-lines",
+    "title": "Print Two Lines",
+    "chapter": "b01-first-output",
+    "stage": "beginner",
+    "display_order": 2,
+    "difficulty": "easy",
+    "challenge_level": 1,
+    "xp_reward": 10,
+    "tag_slugs": [
+      "basics",
+      "output"
+    ],
+    "description": "Print a welcome message on two separate lines.\n\nLine 1: `Welcome to SkillForge`\nLine 2: `Let's start coding!`",
+    "input_format": "There is no input.",
+    "output_format": "Two lines of text, exactly as shown.",
+    "constraints": "None.",
+    "examples": [
+      {
+        "input": "",
+        "output": "Welcome to SkillForge\nLet's start coding!"
+      }
+    ],
+    "starters": {
+      "python": "# Each print statement writes one line.\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "// Each print statement writes one line.\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    // Each print statement writes one line.\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "",
+        "output": "Welcome to SkillForge\nLet's start coding!",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "",
+        "output": "Welcome to SkillForge\nLet's start coding!",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "star-box",
+    "title": "Draw a Star Box",
+    "chapter": "b01-first-output",
+    "stage": "beginner",
+    "display_order": 3,
+    "difficulty": "easy",
+    "challenge_level": 1,
+    "xp_reward": 10,
+    "tag_slugs": [
+      "basics",
+      "output",
+      "patterns"
+    ],
+    "description": "Print this box made of stars. Mind the spaces in the middle row (three spaces between the stars).\n\n```\n*****\n*   *\n*****\n```",
+    "input_format": "There is no input.",
+    "output_format": "Three lines forming the box.",
+    "constraints": "None.",
+    "examples": [
+      {
+        "input": "",
+        "output": "*****\n*   *\n*****"
+      }
+    ],
+    "starters": {
+      "python": "# Spaces inside the quotes are part of the text.\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "// Spaces inside the quotes are part of the text.\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    // Spaces inside the quotes are part of the text.\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "",
+        "output": "*****\n*   *\n*****",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "",
+        "output": "*****\n*   *\n*****",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "shopping-list",
+    "title": "Print a Shopping List",
+    "chapter": "b01-first-output",
+    "stage": "beginner",
+    "display_order": 4,
+    "difficulty": "easy",
+    "challenge_level": 1,
+    "xp_reward": 10,
+    "tag_slugs": [
+      "basics",
+      "output"
+    ],
+    "description": "Print this shopping list exactly:\n\n```\nShopping List\n- Apples\n- Bread\n- Milk\n```",
+    "input_format": "There is no input.",
+    "output_format": "Four lines as shown.",
+    "constraints": "None.",
+    "examples": [
+      {
+        "input": "",
+        "output": "Shopping List\n- Apples\n- Bread\n- Milk"
+      }
+    ],
+    "starters": {
+      "python": "# One print statement per line.\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "// One print statement per line.\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    // One print statement per line.\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "",
+        "output": "Shopping List\n- Apples\n- Bread\n- Milk",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "",
+        "output": "Shopping List\n- Apples\n- Bread\n- Milk",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "quotes-and-backslashes",
+    "title": "Quotes and Backslashes",
+    "chapter": "b01-first-output",
+    "stage": "beginner",
+    "display_order": 5,
+    "difficulty": "easy",
+    "challenge_level": 1,
+    "xp_reward": 10,
+    "tag_slugs": [
+      "basics",
+      "output",
+      "strings"
+    ],
+    "description": "Some characters need special care inside text. Print these two lines exactly:\n\n```\nShe said \"Hello!\"\nC:\\Users\\Ada\n```\n\nHint: in most languages a backslash is written as `\\\\` inside quotes, and a double quote inside double quotes is written as `\\\"` (or use single quotes in Python and JavaScript).",
+    "input_format": "There is no input.",
+    "output_format": "Two lines as shown.",
+    "constraints": "None.",
+    "examples": [
+      {
+        "input": "",
+        "output": "She said \"Hello!\"\nC:\\Users\\Ada"
+      }
+    ],
+    "starters": {
+      "python": "# Escape special characters with a backslash.\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "// Escape special characters with a backslash.\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    // Escape special characters with a backslash.\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "",
+        "output": "She said \"Hello!\"\nC:\\Users\\Ada",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "",
+        "output": "She said \"Hello!\"\nC:\\Users\\Ada",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "say-hello-name",
+    "title": "Say Hello to a Name",
+    "chapter": "b02-variables-and-input",
+    "stage": "beginner",
+    "display_order": 6,
+    "difficulty": "easy",
+    "challenge_level": 1,
+    "xp_reward": 10,
+    "tag_slugs": [
+      "basics",
+      "input",
+      "strings"
+    ],
+    "description": "Your program receives a name as input and must greet that person.\n\nFor the name `Ada`, print `Hello, Ada!`",
+    "input_format": "One line containing a name.",
+    "output_format": "One line: `Hello, ` followed by the name and an exclamation mark.",
+    "constraints": "The name has 1 to 50 characters.",
+    "examples": [
+      {
+        "input": "Ada",
+        "output": "Hello, Ada!",
+        "explanation": "The name is Ada."
+      },
+      {
+        "input": "World",
+        "output": "Hello, World!"
+      }
+    ],
+    "starters": {
+      "python": "# Input comes from the keyboard (standard input). print() shows your answer.\nname = input()  # reads one line of text\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "// Input comes from standard input. console.log() shows your answer.\nconst fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst name = lines[0];\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string name;\n    getline(cin >> ws, name);\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "Ada",
+        "output": "Hello, Ada!",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "World",
+        "output": "Hello, World!",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "Grace Hopper",
+        "output": "Hello, Grace Hopper!",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "x",
+        "output": "Hello, x!",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "double-a-number",
+    "title": "Double a Number",
+    "chapter": "b02-variables-and-input",
+    "stage": "beginner",
+    "display_order": 7,
+    "difficulty": "easy",
+    "challenge_level": 1,
+    "xp_reward": 10,
+    "tag_slugs": [
+      "basics",
+      "input",
+      "math"
+    ],
+    "description": "Read one whole number and print it multiplied by 2.",
+    "input_format": "One integer `n`.",
+    "output_format": "One integer: `2 * n`.",
+    "constraints": "-10^9 <= n <= 10^9",
+    "examples": [
+      {
+        "input": "4",
+        "output": "8",
+        "explanation": "4 doubled is 8."
+      },
+      {
+        "input": "-3",
+        "output": "-6"
+      }
+    ],
+    "starters": {
+      "python": "# Input comes from the keyboard (standard input). print() shows your answer.\nn = int(input())  # reads one whole number\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "// Input comes from standard input. console.log() shows your answer.\nconst fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst n = parseInt(lines[0]);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    long long n;\n    cin >> n;\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "4",
+        "output": "8",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "-3",
+        "output": "-6",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "0",
+        "output": "0",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "1000000000",
+        "output": "2000000000",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "add-two-numbers",
+    "title": "Add Two Numbers",
+    "chapter": "b02-variables-and-input",
+    "stage": "beginner",
+    "display_order": 8,
+    "difficulty": "easy",
+    "challenge_level": 1,
+    "xp_reward": 10,
+    "tag_slugs": [
+      "basics",
+      "input",
+      "math"
+    ],
+    "description": "Read two whole numbers and print their sum.",
+    "input_format": "One line with two integers `a` and `b`, separated by a space.",
+    "output_format": "One integer: `a + b`.",
+    "constraints": "-10^9 <= a, b <= 10^9",
+    "examples": [
+      {
+        "input": "2 3",
+        "output": "5",
+        "explanation": "2 + 3 = 5."
+      },
+      {
+        "input": "-5 8",
+        "output": "3"
+      }
+    ],
+    "starters": {
+      "python": "# Input comes from the keyboard (standard input). print() shows your answer.\na, b = map(int, input().split())\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "// Input comes from standard input. console.log() shows your answer.\nconst fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst [a, b] = lines[0].split(' ').map(Number);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    long long a, b;\n    cin >> a >> b;\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "2 3",
+        "output": "5",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "-5 8",
+        "output": "3",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "0 0",
+        "output": "0",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "1000000000 1000000000",
+        "output": "2000000000",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "rectangle-area",
+    "title": "Area of a Rectangle",
+    "chapter": "b02-variables-and-input",
+    "stage": "beginner",
+    "display_order": 9,
+    "difficulty": "easy",
+    "challenge_level": 1,
+    "xp_reward": 10,
+    "tag_slugs": [
+      "basics",
+      "input",
+      "math"
+    ],
+    "description": "A rectangle has a width and a height. Read them (each on its own line) and print the area.",
+    "input_format": "Line 1: the width `w`. Line 2: the height `h`.",
+    "output_format": "One integer: the area `w * h`.",
+    "constraints": "1 <= w, h <= 10^5",
+    "examples": [
+      {
+        "input": "5\n3",
+        "output": "15",
+        "explanation": "5 x 3 = 15."
+      },
+      {
+        "input": "10\n10",
+        "output": "100"
+      }
+    ],
+    "starters": {
+      "python": "# Input comes from the keyboard (standard input). print() shows your answer.\nw = int(input())  # reads one whole number\nh = int(input())  # reads one whole number\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "// Input comes from standard input. console.log() shows your answer.\nconst fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst w = parseInt(lines[0]);\nconst h = parseInt(lines[1]);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    long long w;\n    cin >> w;\n    long long h;\n    cin >> h;\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "5\n3",
+        "output": "15",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "10\n10",
+        "output": "100",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "1\n1",
+        "output": "1",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "100000\n100000",
+        "output": "10000000000",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "swap-two-numbers",
+    "title": "Swap Two Numbers",
+    "chapter": "b02-variables-and-input",
+    "stage": "beginner",
+    "display_order": 10,
+    "difficulty": "easy",
+    "challenge_level": 1,
+    "xp_reward": 10,
+    "tag_slugs": [
+      "basics",
+      "input"
+    ],
+    "description": "Read two numbers `a` and `b`. Print them in swapped order: first `b`, then `a`.",
+    "input_format": "One line with two integers `a` and `b`.",
+    "output_format": "One line: `b a` (separated by a space).",
+    "constraints": "-1000 <= a, b <= 1000",
+    "examples": [
+      {
+        "input": "1 2",
+        "output": "2 1",
+        "explanation": "a=1 and b=2, so print 2 1."
+      },
+      {
+        "input": "-7 4",
+        "output": "4 -7"
+      }
+    ],
+    "starters": {
+      "python": "# Input comes from the keyboard (standard input). print() shows your answer.\na, b = map(int, input().split())\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "// Input comes from standard input. console.log() shows your answer.\nconst fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst [a, b] = lines[0].split(' ').map(Number);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    long long a, b;\n    cin >> a >> b;\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "1 2",
+        "output": "2 1",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "-7 4",
+        "output": "4 -7",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "5 5",
+        "output": "5 5",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "100 -100",
+        "output": "-100 100",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "average-of-two",
+    "title": "Average of Two Numbers",
+    "chapter": "b03-arithmetic",
+    "stage": "beginner",
+    "display_order": 11,
+    "difficulty": "easy",
+    "challenge_level": 1,
+    "xp_reward": 10,
+    "tag_slugs": [
+      "basics",
+      "math",
+      "formatting"
+    ],
+    "description": "Read two integers and print their average with exactly **2 digits after the decimal point**.",
+    "input_format": "One line with two integers `a` and `b`.",
+    "output_format": "One number: `(a + b) / 2`, written with 2 decimal places.",
+    "constraints": "-10^6 <= a, b <= 10^6",
+    "examples": [
+      {
+        "input": "4 6",
+        "output": "5.00",
+        "explanation": "(4 + 6) / 2 = 5, written as 5.00."
+      },
+      {
+        "input": "3 8",
+        "output": "5.50"
+      }
+    ],
+    "starters": {
+      "python": "# Use formatting to print exactly two decimals: f\"{x:.2f}\" in Python, x.toFixed(2) in JavaScript, printf(\"%.2f\") in C++.\n# Input comes from the keyboard (standard input). print() shows your answer.\na, b = map(int, input().split())\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "// Use formatting to print exactly two decimals: f\"{x:.2f}\" in Python, x.toFixed(2) in JavaScript, printf(\"%.2f\") in C++.\n// Input comes from standard input. console.log() shows your answer.\nconst fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst [a, b] = lines[0].split(' ').map(Number);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    // Use formatting to print exactly two decimals: f\"{x:.2f}\" in Python, x.toFixed(2) in JavaScript, printf(\"%.2f\") in C++.\n    long long a, b;\n    cin >> a >> b;\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "4 6",
+        "output": "5.00",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "3 8",
+        "output": "5.50",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "0 0",
+        "output": "0.00",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "-3 4",
+        "output": "0.50",
+        "is_sample": false
+      },
+      {
+        "order": 5,
+        "input": "1000000 999999",
+        "output": "999999.50",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "quotient-and-remainder",
+    "title": "Quotient and Remainder",
+    "chapter": "b03-arithmetic",
+    "stage": "beginner",
+    "display_order": 12,
+    "difficulty": "easy",
+    "challenge_level": 1,
+    "xp_reward": 10,
+    "tag_slugs": [
+      "basics",
+      "math"
+    ],
+    "description": "Divide `a` by `b` using whole-number division. Print the quotient and the remainder.",
+    "input_format": "One line with two positive integers `a` and `b`.",
+    "output_format": "One line: the quotient, a space, then the remainder.",
+    "constraints": "1 <= a, b <= 10^9",
+    "examples": [
+      {
+        "input": "17 5",
+        "output": "3 2",
+        "explanation": "17 = 3 x 5 + 2."
+      },
+      {
+        "input": "10 2",
+        "output": "5 0"
+      }
+    ],
+    "starters": {
+      "python": "# Whole-number division: // in Python, Math.floor(a / b) in JavaScript, a / b with integers in C++. The remainder is %.\n# Input comes from the keyboard (standard input). print() shows your answer.\na, b = map(int, input().split())\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "// Whole-number division: // in Python, Math.floor(a / b) in JavaScript, a / b with integers in C++. The remainder is %.\n// Input comes from standard input. console.log() shows your answer.\nconst fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst [a, b] = lines[0].split(' ').map(Number);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    // Whole-number division: // in Python, Math.floor(a / b) in JavaScript, a / b with integers in C++. The remainder is %.\n    long long a, b;\n    cin >> a >> b;\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "17 5",
+        "output": "3 2",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "10 2",
+        "output": "5 0",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "3 7",
+        "output": "0 3",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "1000000000 7",
+        "output": "142857142 6",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "celsius-to-fahrenheit",
+    "title": "Celsius to Fahrenheit",
+    "chapter": "b03-arithmetic",
+    "stage": "beginner",
+    "display_order": 13,
+    "difficulty": "easy",
+    "challenge_level": 1,
+    "xp_reward": 10,
+    "tag_slugs": [
+      "basics",
+      "math",
+      "formatting"
+    ],
+    "description": "Convert a temperature from Celsius to Fahrenheit with the formula `F = C * 9 / 5 + 32`. Print the result with exactly **1 digit after the decimal point**.",
+    "input_format": "One integer `c`.",
+    "output_format": "One number: the temperature in Fahrenheit with 1 decimal place.",
+    "constraints": "-273 <= c <= 1000",
+    "examples": [
+      {
+        "input": "0",
+        "output": "32.0",
+        "explanation": "0 degrees C is 32.0 degrees F."
+      },
+      {
+        "input": "100",
+        "output": "212.0"
+      }
+    ],
+    "starters": {
+      "python": "# Input comes from the keyboard (standard input). print() shows your answer.\nc = int(input())  # reads one whole number\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "// Input comes from standard input. console.log() shows your answer.\nconst fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst c = parseInt(lines[0]);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    long long c;\n    cin >> c;\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "0",
+        "output": "32.0",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "100",
+        "output": "212.0",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "37",
+        "output": "98.6",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "-40",
+        "output": "-40.0",
+        "is_sample": false
+      },
+      {
+        "order": 5,
+        "input": "25",
+        "output": "77.0",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "seconds-to-clock",
+    "title": "Seconds to Hours, Minutes, Seconds",
+    "chapter": "b03-arithmetic",
+    "stage": "beginner",
+    "display_order": 14,
+    "difficulty": "easy",
+    "challenge_level": 1,
+    "xp_reward": 10,
+    "tag_slugs": [
+      "basics",
+      "math"
+    ],
+    "description": "Convert a number of seconds into hours, minutes and seconds. There are 3600 seconds in an hour and 60 in a minute.",
+    "input_format": "One integer `s`.",
+    "output_format": "One line: hours, minutes and seconds separated by spaces.",
+    "constraints": "0 <= s <= 359999",
+    "examples": [
+      {
+        "input": "3661",
+        "output": "1 1 1",
+        "explanation": "3661 seconds is 1 hour, 1 minute and 1 second."
+      },
+      {
+        "input": "59",
+        "output": "0 0 59"
+      }
+    ],
+    "starters": {
+      "python": "# Input comes from the keyboard (standard input). print() shows your answer.\ns = int(input())  # reads one whole number\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "// Input comes from standard input. console.log() shows your answer.\nconst fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst s = parseInt(lines[0]);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    long long s;\n    cin >> s;\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "3661",
+        "output": "1 1 1",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "59",
+        "output": "0 0 59",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "3600",
+        "output": "1 0 0",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "86399",
+        "output": "23 59 59",
+        "is_sample": false
+      },
+      {
+        "order": 5,
+        "input": "0",
+        "output": "0 0 0",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "digit-sum-of-three",
+    "title": "Sum of the Digits",
+    "chapter": "b03-arithmetic",
+    "stage": "beginner",
+    "display_order": 15,
+    "difficulty": "easy",
+    "challenge_level": 1,
+    "xp_reward": 10,
+    "tag_slugs": [
+      "basics",
+      "math"
+    ],
+    "description": "You are given a three-digit number. Print the sum of its digits.\n\nTip: `n % 10` gives the last digit and `n // 10` removes it.",
+    "input_format": "One three-digit integer `n`.",
+    "output_format": "One integer: the sum of the digits.",
+    "constraints": "100 <= n <= 999",
+    "examples": [
+      {
+        "input": "123",
+        "output": "6",
+        "explanation": "1 + 2 + 3 = 6."
+      },
+      {
+        "input": "999",
+        "output": "27"
+      }
+    ],
+    "starters": {
+      "python": "# Input comes from the keyboard (standard input). print() shows your answer.\nn = int(input())  # reads one whole number\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "// Input comes from standard input. console.log() shows your answer.\nconst fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst n = parseInt(lines[0]);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    long long n;\n    cin >> n;\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "123",
+        "output": "6",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "999",
+        "output": "27",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "100",
+        "output": "1",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "505",
+        "output": "10",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "positive-negative-zero",
+    "title": "Positive, Negative or Zero",
+    "chapter": "b04-decisions",
+    "stage": "beginner",
+    "display_order": 16,
+    "difficulty": "easy",
+    "challenge_level": 1,
+    "xp_reward": 15,
+    "tag_slugs": [
+      "basics",
+      "conditionals"
+    ],
+    "description": "Read an integer and tell whether it is positive, negative or zero.",
+    "input_format": "One integer `n`.",
+    "output_format": "Print `Positive`, `Negative` or `Zero`.",
+    "constraints": "-10^6 <= n <= 10^6",
+    "examples": [
+      {
+        "input": "5",
+        "output": "Positive",
+        "explanation": "5 is greater than 0."
+      },
+      {
+        "input": "-2",
+        "output": "Negative"
+      }
+    ],
+    "starters": {
+      "python": "# Input comes from the keyboard (standard input). print() shows your answer.\nn = int(input())  # reads one whole number\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "// Input comes from standard input. console.log() shows your answer.\nconst fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst n = parseInt(lines[0]);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    long long n;\n    cin >> n;\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "5",
+        "output": "Positive",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "-2",
+        "output": "Negative",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "0",
+        "output": "Zero",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "1000000",
+        "output": "Positive",
+        "is_sample": false
+      },
+      {
+        "order": 5,
+        "input": "-1000000",
+        "output": "Negative",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "even-or-odd",
+    "title": "Even or Odd",
+    "chapter": "b04-decisions",
+    "stage": "beginner",
+    "display_order": 17,
+    "difficulty": "easy",
+    "challenge_level": 1,
+    "xp_reward": 15,
+    "tag_slugs": [
+      "basics",
+      "conditionals",
+      "math"
+    ],
+    "description": "A number is even if it can be divided by 2 with no remainder, otherwise it is odd. Read a number and print which one it is.",
+    "input_format": "One integer `n`.",
+    "output_format": "Print `Even` or `Odd`.",
+    "constraints": "0 <= n <= 10^9",
+    "examples": [
+      {
+        "input": "4",
+        "output": "Even",
+        "explanation": "4 divided by 2 leaves remainder 0."
+      },
+      {
+        "input": "7",
+        "output": "Odd"
+      }
+    ],
+    "starters": {
+      "python": "# Input comes from the keyboard (standard input). print() shows your answer.\nn = int(input())  # reads one whole number\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "// Input comes from standard input. console.log() shows your answer.\nconst fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst n = parseInt(lines[0]);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    long long n;\n    cin >> n;\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "4",
+        "output": "Even",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "7",
+        "output": "Odd",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "0",
+        "output": "Even",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "1000000000",
+        "output": "Even",
+        "is_sample": false
+      },
+      {
+        "order": 5,
+        "input": "999999999",
+        "output": "Odd",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "larger-of-two",
+    "title": "Larger of Two Numbers",
+    "chapter": "b04-decisions",
+    "stage": "beginner",
+    "display_order": 18,
+    "difficulty": "easy",
+    "challenge_level": 1,
+    "xp_reward": 15,
+    "tag_slugs": [
+      "basics",
+      "conditionals"
+    ],
+    "description": "Read two integers and print the larger one. If they are equal, print that number.",
+    "input_format": "One line with two integers `a` and `b`.",
+    "output_format": "One integer: the larger value.",
+    "constraints": "-10^9 <= a, b <= 10^9",
+    "examples": [
+      {
+        "input": "3 9",
+        "output": "9",
+        "explanation": "9 is larger than 3."
+      },
+      {
+        "input": "9 3",
+        "output": "9"
+      }
+    ],
+    "starters": {
+      "python": "# Input comes from the keyboard (standard input). print() shows your answer.\na, b = map(int, input().split())\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "// Input comes from standard input. console.log() shows your answer.\nconst fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst [a, b] = lines[0].split(' ').map(Number);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    long long a, b;\n    cin >> a >> b;\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "3 9",
+        "output": "9",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "9 3",
+        "output": "9",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "5 5",
+        "output": "5",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "-4 -8",
+        "output": "-4",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "leap-year",
+    "title": "Leap Year",
+    "chapter": "b04-decisions",
+    "stage": "beginner",
+    "display_order": 19,
+    "difficulty": "easy",
+    "challenge_level": 1,
+    "xp_reward": 15,
+    "tag_slugs": [
+      "basics",
+      "conditionals",
+      "math"
+    ],
+    "description": "A year is a leap year if it is divisible by 4, except years divisible by 100 are not leap years, unless they are also divisible by 400.\n\nExamples: 2024 is a leap year, 1900 is not, 2000 is.",
+    "input_format": "One integer `year`.",
+    "output_format": "Print `Leap Year` or `Not a Leap Year`.",
+    "constraints": "1 <= year <= 9999",
+    "examples": [
+      {
+        "input": "2024",
+        "output": "Leap Year",
+        "explanation": "2024 is divisible by 4 and not by 100."
+      },
+      {
+        "input": "1900",
+        "output": "Not a Leap Year"
+      }
+    ],
+    "starters": {
+      "python": "# Input comes from the keyboard (standard input). print() shows your answer.\nyear = int(input())  # reads one whole number\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "// Input comes from standard input. console.log() shows your answer.\nconst fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst year = parseInt(lines[0]);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    long long year;\n    cin >> year;\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "2024",
+        "output": "Leap Year",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "1900",
+        "output": "Not a Leap Year",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "2000",
+        "output": "Leap Year",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "2023",
+        "output": "Not a Leap Year",
+        "is_sample": false
+      },
+      {
+        "order": 5,
+        "input": "2100",
+        "output": "Not a Leap Year",
+        "is_sample": false
+      },
+      {
+        "order": 6,
+        "input": "1600",
+        "output": "Leap Year",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "grade-calculator",
+    "title": "Grade Calculator",
+    "chapter": "b04-decisions",
+    "stage": "beginner",
+    "display_order": 20,
+    "difficulty": "easy",
+    "challenge_level": 1,
+    "xp_reward": 15,
+    "tag_slugs": [
+      "basics",
+      "conditionals"
+    ],
+    "description": "Turn a score into a letter grade:\n\n- 90 to 100: `A`\n- 80 to 89: `B`\n- 70 to 79: `C`\n- 60 to 69: `D`\n- below 60: `F`",
+    "input_format": "One integer `score`.",
+    "output_format": "One letter: the grade.",
+    "constraints": "0 <= score <= 100",
+    "examples": [
+      {
+        "input": "95",
+        "output": "A",
+        "explanation": "95 is at least 90."
+      },
+      {
+        "input": "85",
+        "output": "B"
+      }
+    ],
+    "starters": {
+      "python": "# Input comes from the keyboard (standard input). print() shows your answer.\nscore = int(input())  # reads one whole number\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "// Input comes from standard input. console.log() shows your answer.\nconst fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst score = parseInt(lines[0]);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    long long score;\n    cin >> score;\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "95",
+        "output": "A",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "85",
+        "output": "B",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "72",
+        "output": "C",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "65",
+        "output": "D",
+        "is_sample": false
+      },
+      {
+        "order": 5,
+        "input": "40",
+        "output": "F",
+        "is_sample": false
+      },
+      {
+        "order": 6,
+        "input": "90",
+        "output": "A",
+        "is_sample": false
+      },
+      {
+        "order": 7,
+        "input": "59",
+        "output": "F",
+        "is_sample": false
+      },
+      {
+        "order": 8,
+        "input": "100",
+        "output": "A",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "print-1-to-n",
+    "title": "Print 1 to N",
+    "chapter": "b05-repetition",
+    "stage": "beginner",
+    "display_order": 21,
+    "difficulty": "easy",
+    "challenge_level": 1,
+    "xp_reward": 15,
+    "tag_slugs": [
+      "basics",
+      "loops"
+    ],
+    "description": "Read a number `n` and print every whole number from 1 to `n`, each on its own line.",
+    "input_format": "One integer `n`.",
+    "output_format": "`n` lines: the numbers 1, 2, ..., n.",
+    "constraints": "1 <= n <= 50",
+    "examples": [
+      {
+        "input": "5",
+        "output": "1\n2\n3\n4\n5",
+        "explanation": "Print 1, 2, 3, 4 and 5 on separate lines."
+      },
+      {
+        "input": "1",
+        "output": "1"
+      }
+    ],
+    "starters": {
+      "python": "# A loop repeats code. Python: for i in range(1, n + 1). JavaScript and C++: for (let i = 1; i <= n; i++).\n# Input comes from the keyboard (standard input). print() shows your answer.\nn = int(input())  # reads one whole number\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "// A loop repeats code. Python: for i in range(1, n + 1). JavaScript and C++: for (let i = 1; i <= n; i++).\n// Input comes from standard input. console.log() shows your answer.\nconst fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst n = parseInt(lines[0]);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    // A loop repeats code. Python: for i in range(1, n + 1). JavaScript and C++: for (let i = 1; i <= n; i++).\n    long long n;\n    cin >> n;\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "5",
+        "output": "1\n2\n3\n4\n5",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "1",
+        "output": "1",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "12",
+        "output": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "50",
+        "output": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n41\n42\n43\n44\n45\n46\n47\n48\n49\n50",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "sum-1-to-n",
+    "title": "Sum from 1 to N",
+    "chapter": "b05-repetition",
+    "stage": "beginner",
+    "display_order": 22,
+    "difficulty": "easy",
+    "challenge_level": 1,
+    "xp_reward": 15,
+    "tag_slugs": [
+      "basics",
+      "loops",
+      "math"
+    ],
+    "description": "Read a number `n` and print the sum 1 + 2 + 3 + ... + n.",
+    "input_format": "One integer `n`.",
+    "output_format": "One integer: the sum.",
+    "constraints": "1 <= n <= 100000",
+    "examples": [
+      {
+        "input": "10",
+        "output": "55",
+        "explanation": "1 + 2 + ... + 10 = 55."
+      },
+      {
+        "input": "1",
+        "output": "1"
+      }
+    ],
+    "starters": {
+      "python": "# Input comes from the keyboard (standard input). print() shows your answer.\nn = int(input())  # reads one whole number\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "// Input comes from standard input. console.log() shows your answer.\nconst fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst n = parseInt(lines[0]);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    long long n;\n    cin >> n;\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "10",
+        "output": "55",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "1",
+        "output": "1",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "100",
+        "output": "5050",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "100000",
+        "output": "5000050000",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "multiplication-table",
+    "title": "Multiplication Table",
+    "chapter": "b05-repetition",
+    "stage": "beginner",
+    "display_order": 23,
+    "difficulty": "easy",
+    "challenge_level": 1,
+    "xp_reward": 15,
+    "tag_slugs": [
+      "basics",
+      "loops",
+      "math"
+    ],
+    "description": "Read a number `n` and print its multiplication table from 1 to 10, one line per row, in the format `n x i = result`.",
+    "input_format": "One integer `n`.",
+    "output_format": "10 lines in the format `n x i = result`.",
+    "constraints": "1 <= n <= 100",
+    "examples": [
+      {
+        "input": "5",
+        "output": "5 x 1 = 5\n5 x 2 = 10\n5 x 3 = 15\n5 x 4 = 20\n5 x 5 = 25\n5 x 6 = 30\n5 x 7 = 35\n5 x 8 = 40\n5 x 9 = 45\n5 x 10 = 50",
+        "explanation": "The first row is 5 x 1 = 5."
+      },
+      {
+        "input": "1",
+        "output": "1 x 1 = 1\n1 x 2 = 2\n1 x 3 = 3\n1 x 4 = 4\n1 x 5 = 5\n1 x 6 = 6\n1 x 7 = 7\n1 x 8 = 8\n1 x 9 = 9\n1 x 10 = 10"
+      }
+    ],
+    "starters": {
+      "python": "# Input comes from the keyboard (standard input). print() shows your answer.\nn = int(input())  # reads one whole number\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "// Input comes from standard input. console.log() shows your answer.\nconst fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst n = parseInt(lines[0]);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    long long n;\n    cin >> n;\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "5",
+        "output": "5 x 1 = 5\n5 x 2 = 10\n5 x 3 = 15\n5 x 4 = 20\n5 x 5 = 25\n5 x 6 = 30\n5 x 7 = 35\n5 x 8 = 40\n5 x 9 = 45\n5 x 10 = 50",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "1",
+        "output": "1 x 1 = 1\n1 x 2 = 2\n1 x 3 = 3\n1 x 4 = 4\n1 x 5 = 5\n1 x 6 = 6\n1 x 7 = 7\n1 x 8 = 8\n1 x 9 = 9\n1 x 10 = 10",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "12",
+        "output": "12 x 1 = 12\n12 x 2 = 24\n12 x 3 = 36\n12 x 4 = 48\n12 x 5 = 60\n12 x 6 = 72\n12 x 7 = 84\n12 x 8 = 96\n12 x 9 = 108\n12 x 10 = 120",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "100",
+        "output": "100 x 1 = 100\n100 x 2 = 200\n100 x 3 = 300\n100 x 4 = 400\n100 x 5 = 500\n100 x 6 = 600\n100 x 7 = 700\n100 x 8 = 800\n100 x 9 = 900\n100 x 10 = 1000",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "factorial",
+    "title": "Factorial",
+    "chapter": "b05-repetition",
+    "stage": "beginner",
+    "display_order": 24,
+    "difficulty": "easy",
+    "challenge_level": 1,
+    "xp_reward": 15,
+    "tag_slugs": [
+      "basics",
+      "loops",
+      "math"
+    ],
+    "description": "The factorial of `n` (written n!) is 1 x 2 x 3 x ... x n. By definition 0! = 1. Read `n` and print n!.",
+    "input_format": "One integer `n`.",
+    "output_format": "One integer: n!.",
+    "constraints": "0 <= n <= 15",
+    "examples": [
+      {
+        "input": "5",
+        "output": "120",
+        "explanation": "5! = 1 x 2 x 3 x 4 x 5 = 120."
+      },
+      {
+        "input": "0",
+        "output": "1"
+      }
+    ],
+    "starters": {
+      "python": "# Input comes from the keyboard (standard input). print() shows your answer.\nn = int(input())  # reads one whole number\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "// Input comes from standard input. console.log() shows your answer.\nconst fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst n = parseInt(lines[0]);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    long long n;\n    cin >> n;\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "5",
+        "output": "120",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "0",
+        "output": "1",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "10",
+        "output": "3628800",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "15",
+        "output": "1307674368000",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "count-down",
+    "title": "Count Down",
+    "chapter": "b05-repetition",
+    "stage": "beginner",
+    "display_order": 25,
+    "difficulty": "easy",
+    "challenge_level": 1,
+    "xp_reward": 15,
+    "tag_slugs": [
+      "basics",
+      "loops"
+    ],
+    "description": "Read a number `n`. Count down from `n` to 1, one number per line, then print `Liftoff!`.",
+    "input_format": "One integer `n`.",
+    "output_format": "`n` lines counting down, then the line `Liftoff!`.",
+    "constraints": "1 <= n <= 50",
+    "examples": [
+      {
+        "input": "5",
+        "output": "5\n4\n3\n2\n1\nLiftoff!",
+        "explanation": "Count 5, 4, 3, 2, 1 and then launch."
+      },
+      {
+        "input": "1",
+        "output": "1\nLiftoff!"
+      }
+    ],
+    "starters": {
+      "python": "# Input comes from the keyboard (standard input). print() shows your answer.\nn = int(input())  # reads one whole number\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "// Input comes from standard input. console.log() shows your answer.\nconst fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst n = parseInt(lines[0]);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    long long n;\n    cin >> n;\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "5",
+        "output": "5\n4\n3\n2\n1\nLiftoff!",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "1",
+        "output": "1\nLiftoff!",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "10",
+        "output": "10\n9\n8\n7\n6\n5\n4\n3\n2\n1\nLiftoff!",
+        "is_sample": false
+      }
+    ]
+  }
+]

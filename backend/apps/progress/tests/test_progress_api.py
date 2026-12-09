@@ -1,11 +1,12 @@
 from datetime import timedelta
 
 import pytest
+from django.core.management import call_command
 from django.utils import timezone
 from rest_framework.test import APIClient
 
 from apps.accounts.models import User, UserProfile
-from apps.problems.models import Category, DifficultyXPConfig, Problem
+from apps.problems.models import Category, Problem
 from apps.progress.models import LevelRequirement
 from apps.progress.services.leveling import calculate_level
 from apps.progress.services.progress_services import record_problem_solved
@@ -29,7 +30,6 @@ def student_user(db):
 
 @pytest.fixture
 def sample_problem(db):
-    DifficultyXPConfig.objects.get_or_create(difficulty="easy", defaults={"xp_reward": 50})
     category, _ = Category.objects.get_or_create(name="Algorithms", slug="algorithms")
     return Problem.objects.create(
         title="Test Prog Problem",
@@ -82,17 +82,81 @@ class TestProgressAPI:
         assert student_user.profile.problems_solved_count == 1
 
     def test_level_calculation_thresholds(self, db):
-        LevelRequirement.objects.update_or_create(level=1, defaults={"xp_threshold": 0, "title": "Apprentice"})
-        LevelRequirement.objects.update_or_create(level=2, defaults={"xp_threshold": 100, "title": "Junior Coder"})
+        call_command("seed_levels")
 
-        res1 = calculate_level(50)
-        assert res1["level"] == 1
-        assert res1["title"] == "Apprentice"
-        assert res1["progress_percent"] == 50.0
+        boundaries = [
+            (0, 1, "Apprentice"),
+            (149, 1, "Apprentice"),
+            (150, 2, "Junior Coder"),
+            (299, 2, "Junior Coder"),
+            (300, 3, "Practitioner"),
+            (824, 3, "Practitioner"),
+            (825, 4, "Specialist"),
+            (1749, 4, "Specialist"),
+            (1750, 5, "Architect"),
+            (3049, 5, "Architect"),
+            (3050, 6, "Grandmaster"),
+            (5499, 6, "Grandmaster"),
+            (5500, 7, "Legend"),
+            (8725, 7, "Legend"),
+        ]
+        for xp, expected_lvl, expected_title in boundaries:
+            res = calculate_level(xp)
+            assert res["level"] == expected_lvl
+            assert res["title"] == expected_title
 
-        res2 = calculate_level(150)
-        assert res2["level"] == 2
-        assert res2["title"] == "Junior Coder"
+        mid = calculate_level(225)
+        assert mid["current_level_base_xp"] == 150
+        assert mid["next_level_xp"] == 300
+        assert mid["progress_percent"] == 50.0
+
+        top = calculate_level(8725)
+        assert top["next_level_xp"] is None
+        assert top["progress_percent"] == 100.0
+
+    def test_default_levels_fallback_boundaries(self, db):
+        LevelRequirement.objects.all().delete()
+        assert calculate_level(149)["level"] == 1
+        assert calculate_level(150)["level"] == 2
+        assert calculate_level(299)["level"] == 2
+        assert calculate_level(300)["level"] == 3
+        assert calculate_level(824)["level"] == 3
+        assert calculate_level(825)["level"] == 4
+        assert calculate_level(1749)["level"] == 4
+        assert calculate_level(1750)["level"] == 5
+        assert calculate_level(3049)["level"] == 5
+        assert calculate_level(3050)["level"] == 6
+        assert calculate_level(5499)["level"] == 6
+        assert calculate_level(5500)["level"] == 7
+
+    def test_seed_levels_rebalances_old_thresholds_without_collision(self, db):
+        old_levels = [
+            (1, 0, "Apprentice"),
+            (2, 100, "Junior Coder"),
+            (3, 250, "Practitioner"),
+            (4, 500, "Specialist"),
+            (5, 1000, "Architect"),
+            (6, 1750, "Grandmaster"),
+            (7, 2750, "Legend"),
+        ]
+        LevelRequirement.objects.all().delete()
+        for lvl, xp, title in old_levels:
+            LevelRequirement.objects.create(level=lvl, xp_threshold=xp, title=title)
+
+        call_command("seed_levels")
+
+        rebalanced = list(
+            LevelRequirement.objects.order_by("level").values_list("level", "xp_threshold", "title")
+        )
+        assert rebalanced == [
+            (1, 0, "Apprentice"),
+            (2, 150, "Junior Coder"),
+            (3, 300, "Practitioner"),
+            (4, 825, "Specialist"),
+            (5, 1750, "Architect"),
+            (6, 3050, "Grandmaster"),
+            (7, 5500, "Legend"),
+        ]
 
     def test_solved_problems_endpoint(self, api_client, student_user, sample_problem):
         api_client.force_authenticate(user=student_user)
