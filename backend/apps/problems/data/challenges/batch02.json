@@ -1,0 +1,1688 @@
+[
+  {
+    "base_slug": "length-of-a-word",
+    "title": "Length of a Word",
+    "chapter": "b06-text",
+    "stage": "beginner",
+    "display_order": 26,
+    "difficulty": "easy",
+    "challenge_level": 2,
+    "xp_reward": 20,
+    "tag_slugs": [
+      "strings",
+      "basics"
+    ],
+    "description": "Read a single word (no spaces) and print how many characters it has.",
+    "input_format": "One line containing a word `s`.",
+    "output_format": "One integer: the length of `s`.",
+    "constraints": "1 <= length of s <= 1000",
+    "examples": [
+      {
+        "input": "skill",
+        "output": "5",
+        "explanation": "\"skill\" has 5 characters."
+      },
+      {
+        "input": "a",
+        "output": "1"
+      }
+    ],
+    "starters": {
+      "python": "s = input()\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst s = lines[0];\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string s;\n    getline(cin >> ws, s);\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "skill",
+        "output": "5",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "a",
+        "output": "1",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "programming",
+        "output": "11",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "OpenAI123",
+        "output": "9",
+        "is_sample": false
+      },
+      {
+        "order": 5,
+        "input": "zzzzzzzzzz",
+        "output": "10",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "reverse-a-word",
+    "title": "Reverse a Word",
+    "chapter": "b06-text",
+    "stage": "beginner",
+    "display_order": 27,
+    "difficulty": "easy",
+    "challenge_level": 2,
+    "xp_reward": 20,
+    "tag_slugs": [
+      "strings",
+      "loops"
+    ],
+    "description": "Read a single word and print its characters in reverse order.",
+    "input_format": "One line containing a word `s`.",
+    "output_format": "One line: the reversed word.",
+    "constraints": "1 <= length of s <= 1000",
+    "examples": [
+      {
+        "input": "hello",
+        "output": "olleh",
+        "explanation": "\"hello\" backwards is \"olleh\"."
+      },
+      {
+        "input": "SkillForge",
+        "output": "egroFllikS"
+      }
+    ],
+    "starters": {
+      "python": "s = input()\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst s = lines[0];\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string s;\n    getline(cin >> ws, s);\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "hello",
+        "output": "olleh",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "SkillForge",
+        "output": "egroFllikS",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "a",
+        "output": "a",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "racecar",
+        "output": "racecar",
+        "is_sample": false
+      },
+      {
+        "order": 5,
+        "input": "12345",
+        "output": "54321",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "count-the-vowels",
+    "title": "Count the Vowels",
+    "chapter": "b06-text",
+    "stage": "beginner",
+    "display_order": 28,
+    "difficulty": "easy",
+    "challenge_level": 2,
+    "xp_reward": 20,
+    "tag_slugs": [
+      "strings",
+      "loops"
+    ],
+    "description": "Read a line of text and count how many vowels (`a`, `e`, `i`, `o`, `u`, either lowercase or uppercase) appear in it.",
+    "input_format": "One line of text `s`.",
+    "output_format": "One integer: the number of vowels.",
+    "constraints": "1 <= length of s <= 1000",
+    "examples": [
+      {
+        "input": "SkillForge",
+        "output": "3",
+        "explanation": "\"SkillForge\" has i, o, and e -> 3 vowels."
+      },
+      {
+        "input": "AEIOU xyz",
+        "output": "5"
+      }
+    ],
+    "starters": {
+      "python": "s = input()\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst s = lines[0];\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string s;\n    getline(cin >> ws, s);\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "SkillForge",
+        "output": "3",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "AEIOU xyz",
+        "output": "5",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "rhythm",
+        "output": "0",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "Hello World!",
+        "output": "3",
+        "is_sample": false
+      },
+      {
+        "order": 5,
+        "input": "aEiOu",
+        "output": "5",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "change-the-case",
+    "title": "Change the Case",
+    "chapter": "b06-text",
+    "stage": "beginner",
+    "display_order": 29,
+    "difficulty": "easy",
+    "challenge_level": 2,
+    "xp_reward": 20,
+    "tag_slugs": [
+      "strings",
+      "loops"
+    ],
+    "description": "Read a line of text and swap the case of every letter: lowercase letters become uppercase, and uppercase letters become lowercase. Non-letter characters stay unchanged.",
+    "input_format": "One line of text `s`.",
+    "output_format": "The transformed line of text.",
+    "constraints": "1 <= length of s <= 1000",
+    "examples": [
+      {
+        "input": "Hello World!",
+        "output": "hELLO wORLD!",
+        "explanation": "\"H\" becomes \"h\", \"e\" becomes \"E\", and spaces/punctuation stay as they are."
+      },
+      {
+        "input": "PyThOn 3.8",
+        "output": "pYtHoN 3.8"
+      }
+    ],
+    "starters": {
+      "python": "s = input()\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst s = lines[0];\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string s;\n    getline(cin >> ws, s);\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "Hello World!",
+        "output": "hELLO wORLD!",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "PyThOn 3.8",
+        "output": "pYtHoN 3.8",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "12345",
+        "output": "12345",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "aBcDeF",
+        "output": "AbCdEf",
+        "is_sample": false
+      },
+      {
+        "order": 5,
+        "input": "SKILLforge",
+        "output": "skillFORGE",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "is-it-a-palindrome",
+    "title": "Is It a Palindrome?",
+    "chapter": "b06-text",
+    "stage": "beginner",
+    "display_order": 30,
+    "difficulty": "easy",
+    "challenge_level": 2,
+    "xp_reward": 20,
+    "tag_slugs": [
+      "strings",
+      "loops"
+    ],
+    "description": "A word is a palindrome if it reads the same forwards and backwards (ignoring letter case, so `Level` counts as a palindrome). Read a single word and print `Yes` or `No`.",
+    "input_format": "One line containing a word `s`.",
+    "output_format": "Print `Yes` if `s` is a palindrome (case-insensitive), otherwise `No`.",
+    "constraints": "1 <= length of s <= 1000",
+    "examples": [
+      {
+        "input": "Level",
+        "output": "Yes",
+        "explanation": "\"Level\" in lowercase is \"level\", which equals its reverse."
+      },
+      {
+        "input": "hello",
+        "output": "No"
+      }
+    ],
+    "starters": {
+      "python": "s = input()\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst s = lines[0];\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string s;\n    getline(cin >> ws, s);\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "Level",
+        "output": "Yes",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "hello",
+        "output": "No",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "RaceCar",
+        "output": "Yes",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "a",
+        "output": "Yes",
+        "is_sample": false
+      },
+      {
+        "order": 5,
+        "input": "ab",
+        "output": "No",
+        "is_sample": false
+      },
+      {
+        "order": 6,
+        "input": "noon",
+        "output": "Yes",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "sum-of-a-list",
+    "title": "Sum of a List",
+    "chapter": "b07-lists",
+    "stage": "beginner",
+    "display_order": 31,
+    "difficulty": "easy",
+    "challenge_level": 2,
+    "xp_reward": 20,
+    "tag_slugs": [
+      "arrays",
+      "loops"
+    ],
+    "description": "Read `n` followed by `n` integers, and print their sum.",
+    "input_format": "Line 1: integer `n`.\nLine 2: `n` space-separated integers.",
+    "output_format": "One integer: the sum of the `n` numbers.",
+    "constraints": "1 <= n <= 1000\n-10^6 <= nums[i] <= 10^6",
+    "examples": [
+      {
+        "input": "4\n3 5 -2 4",
+        "output": "10",
+        "explanation": "3 + 5 + (-2) + 4 = 10."
+      },
+      {
+        "input": "1\n42",
+        "output": "42"
+      }
+    ],
+    "starters": {
+      "python": "n = int(input())\nnums = list(map(int, input().split()))\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst n = parseInt(lines[0], 10);\nconst nums = (lines[1] || \"\").trim().split(/\\s+/).filter(Boolean).map(Number);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    long long n;\n    cin >> n;\n    vector<long long> nums(n);\n    for (long long i = 0; i < n; i++) cin >> nums[i];\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "4\n3 5 -2 4",
+        "output": "10",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "1\n42",
+        "output": "42",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "5\n0 0 0 0 0",
+        "output": "0",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "3\n-10 -20 -30",
+        "output": "-60",
+        "is_sample": false
+      },
+      {
+        "order": 5,
+        "input": "6\n1000000 1000000 1000000 1000000 1000000 1000000",
+        "output": "6000000",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "largest-in-a-list",
+    "title": "Largest in a List",
+    "chapter": "b07-lists",
+    "stage": "beginner",
+    "display_order": 32,
+    "difficulty": "easy",
+    "challenge_level": 2,
+    "xp_reward": 20,
+    "tag_slugs": [
+      "arrays",
+      "loops"
+    ],
+    "description": "Read `n` integers and print the largest value in the list.",
+    "input_format": "Line 1: integer `n`.\nLine 2: `n` space-separated integers.",
+    "output_format": "One integer: the maximum element.",
+    "constraints": "1 <= n <= 1000\n-10^9 <= nums[i] <= 10^9",
+    "examples": [
+      {
+        "input": "5\n3 9 2 7 5",
+        "output": "9",
+        "explanation": "Among 3, 9, 2, 7, 5, the largest is 9."
+      },
+      {
+        "input": "3\n-10 -4 -25",
+        "output": "-4"
+      }
+    ],
+    "starters": {
+      "python": "n = int(input())\nnums = list(map(int, input().split()))\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst n = parseInt(lines[0], 10);\nconst nums = (lines[1] || \"\").trim().split(/\\s+/).filter(Boolean).map(Number);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    long long n;\n    cin >> n;\n    vector<long long> nums(n);\n    for (long long i = 0; i < n; i++) cin >> nums[i];\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "5\n3 9 2 7 5",
+        "output": "9",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "3\n-10 -4 -25",
+        "output": "-4",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "1\n0",
+        "output": "0",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "4\n7 7 7 7",
+        "output": "7",
+        "is_sample": false
+      },
+      {
+        "order": 5,
+        "input": "4\n-1000000000 1000000000 0 5",
+        "output": "1000000000",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "count-positive-numbers",
+    "title": "Count Positive Numbers",
+    "chapter": "b07-lists",
+    "stage": "beginner",
+    "display_order": 33,
+    "difficulty": "easy",
+    "challenge_level": 2,
+    "xp_reward": 20,
+    "tag_slugs": [
+      "arrays",
+      "loops",
+      "conditionals"
+    ],
+    "description": "Read `n` integers and count how many of them are strictly greater than zero (`> 0`). Zero and negative numbers are not positive.",
+    "input_format": "Line 1: integer `n`.\nLine 2: `n` space-separated integers.",
+    "output_format": "One integer: the count of positive numbers.",
+    "constraints": "1 <= n <= 1000\n-10^6 <= nums[i] <= 10^6",
+    "examples": [
+      {
+        "input": "5\n-2 0 4 7 -1",
+        "output": "2",
+        "explanation": "4 and 7 are strictly greater than 0 -> count is 2."
+      },
+      {
+        "input": "3\n0 -5 -9",
+        "output": "0"
+      }
+    ],
+    "starters": {
+      "python": "n = int(input())\nnums = list(map(int, input().split()))\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst n = parseInt(lines[0], 10);\nconst nums = (lines[1] || \"\").trim().split(/\\s+/).filter(Boolean).map(Number);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    long long n;\n    cin >> n;\n    vector<long long> nums(n);\n    for (long long i = 0; i < n; i++) cin >> nums[i];\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "5\n-2 0 4 7 -1",
+        "output": "2",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "3\n0 -5 -9",
+        "output": "0",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "4\n1 2 3 4",
+        "output": "4",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "1\n0",
+        "output": "0",
+        "is_sample": false
+      },
+      {
+        "order": 5,
+        "input": "1\n10",
+        "output": "1",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "print-list-backwards",
+    "title": "Print a List Backwards",
+    "chapter": "b07-lists",
+    "stage": "beginner",
+    "display_order": 34,
+    "difficulty": "easy",
+    "challenge_level": 2,
+    "xp_reward": 20,
+    "tag_slugs": [
+      "arrays",
+      "loops"
+    ],
+    "description": "Read `n` integers and print them in reverse order on a single line, separated by spaces.",
+    "input_format": "Line 1: integer `n`.\nLine 2: `n` space-separated integers.",
+    "output_format": "One line with the `n` integers in reverse order.",
+    "constraints": "1 <= n <= 1000\n-10^6 <= nums[i] <= 10^6",
+    "examples": [
+      {
+        "input": "4\n10 20 30 40",
+        "output": "40 30 20 10",
+        "explanation": "10 20 30 40 reversed is 40 30 20 10."
+      },
+      {
+        "input": "1\n99",
+        "output": "99"
+      }
+    ],
+    "starters": {
+      "python": "n = int(input())\nnums = list(map(int, input().split()))\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst n = parseInt(lines[0], 10);\nconst nums = (lines[1] || \"\").trim().split(/\\s+/).filter(Boolean).map(Number);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    long long n;\n    cin >> n;\n    vector<long long> nums(n);\n    for (long long i = 0; i < n; i++) cin >> nums[i];\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "4\n10 20 30 40",
+        "output": "40 30 20 10",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "1\n99",
+        "output": "99",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "3\n-1 0 1",
+        "output": "1 0 -1",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "5\n5 4 3 2 1",
+        "output": "1 2 3 4 5",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "every-second-element",
+    "title": "Every Second Element",
+    "chapter": "b07-lists",
+    "stage": "beginner",
+    "display_order": 35,
+    "difficulty": "easy",
+    "challenge_level": 2,
+    "xp_reward": 20,
+    "tag_slugs": [
+      "arrays",
+      "loops"
+    ],
+    "description": "Read a list of `n` integers and print the elements at even 0-based positions: index `0`, index `2`, index `4`, and so on (that is, the 1st, 3rd, 5th, ... items), separated by spaces.",
+    "input_format": "Line 1: integer `n`.\nLine 2: `n` space-separated integers.",
+    "output_format": "One line containing the selected elements separated by spaces.",
+    "constraints": "1 <= n <= 1000\n-10^6 <= nums[i] <= 10^6",
+    "examples": [
+      {
+        "input": "5\n10 20 30 40 50",
+        "output": "10 30 50",
+        "explanation": "Indices 0, 2, 4 give 10, 30, 50."
+      },
+      {
+        "input": "4\n7 8 9 10",
+        "output": "7 9"
+      }
+    ],
+    "starters": {
+      "python": "n = int(input())\nnums = list(map(int, input().split()))\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst n = parseInt(lines[0], 10);\nconst nums = (lines[1] || \"\").trim().split(/\\s+/).filter(Boolean).map(Number);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    long long n;\n    cin >> n;\n    vector<long long> nums(n);\n    for (long long i = 0; i < n; i++) cin >> nums[i];\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "5\n10 20 30 40 50",
+        "output": "10 30 50",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "4\n7 8 9 10",
+        "output": "7 9",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "1\n42",
+        "output": "42",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "2\n5 99",
+        "output": "5",
+        "is_sample": false
+      },
+      {
+        "order": 5,
+        "input": "6\n-1 -2 -3 -4 -5 -6",
+        "output": "-1 -3 -5",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "right-triangle-stars",
+    "title": "Right Triangle of Stars",
+    "chapter": "b08-patterns",
+    "stage": "beginner",
+    "display_order": 36,
+    "difficulty": "easy",
+    "challenge_level": 2,
+    "xp_reward": 20,
+    "tag_slugs": [
+      "patterns",
+      "loops"
+    ],
+    "description": "Read an integer `n` and print a left-aligned triangle of stars with `n` rows: row 1 has 1 star (`*`), row 2 has 2 stars (`**`), up to row `n` with `n` stars.",
+    "input_format": "One integer `n`.",
+    "output_format": "`n` lines forming the triangle.",
+    "constraints": "1 <= n <= 20",
+    "examples": [
+      {
+        "input": "4",
+        "output": "*\n**\n***\n****",
+        "explanation": "For n=4, print 1, 2, 3, then 4 stars."
+      },
+      {
+        "input": "1",
+        "output": "*"
+      }
+    ],
+    "starters": {
+      "python": "n = int(input())\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst n = parseInt(lines[0]);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    long long n;\n    cin >> n;\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "4",
+        "output": "*\n**\n***\n****",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "1",
+        "output": "*",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "2",
+        "output": "*\n**",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "7",
+        "output": "*\n**\n***\n****\n*****\n******\n*******",
+        "is_sample": false
+      },
+      {
+        "order": 5,
+        "input": "10",
+        "output": "*\n**\n***\n****\n*****\n******\n*******\n********\n*********\n**********",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "square-of-stars",
+    "title": "Square of Stars",
+    "chapter": "b08-patterns",
+    "stage": "beginner",
+    "display_order": 37,
+    "difficulty": "easy",
+    "challenge_level": 2,
+    "xp_reward": 20,
+    "tag_slugs": [
+      "patterns",
+      "loops"
+    ],
+    "description": "Read an integer `n` and print a solid `n x n` square of `*` characters (`n` lines, each with `n` stars).",
+    "input_format": "One integer `n`.",
+    "output_format": "`n` lines of `n` stars each.",
+    "constraints": "1 <= n <= 20",
+    "examples": [
+      {
+        "input": "3",
+        "output": "***\n***\n***",
+        "explanation": "A 3x3 square has 3 rows of \"***\"."
+      },
+      {
+        "input": "1",
+        "output": "*"
+      }
+    ],
+    "starters": {
+      "python": "n = int(input())\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst n = parseInt(lines[0]);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    long long n;\n    cin >> n;\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "3",
+        "output": "***\n***\n***",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "1",
+        "output": "*",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "2",
+        "output": "**\n**",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "5",
+        "output": "*****\n*****\n*****\n*****\n*****",
+        "is_sample": false
+      },
+      {
+        "order": 5,
+        "input": "8",
+        "output": "********\n********\n********\n********\n********\n********\n********\n********",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "multiplication-square",
+    "title": "Multiplication Square",
+    "chapter": "b08-patterns",
+    "stage": "beginner",
+    "display_order": 38,
+    "difficulty": "easy",
+    "challenge_level": 2,
+    "xp_reward": 20,
+    "tag_slugs": [
+      "patterns",
+      "loops",
+      "math"
+    ],
+    "description": "Read `n` and print an `n x n` multiplication grid. Row `r` (from 1 to `n`) prints `r * 1`, `r * 2`, ..., `r * n`, separated by single spaces.",
+    "input_format": "One integer `n`.",
+    "output_format": "`n` lines, each containing `n` space-separated integers.",
+    "constraints": "1 <= n <= 12",
+    "examples": [
+      {
+        "input": "3",
+        "output": "1 2 3\n2 4 6\n3 6 9",
+        "explanation": "Row 1 is 1 2 3, row 2 is 2 4 6, row 3 is 3 6 9."
+      },
+      {
+        "input": "1",
+        "output": "1"
+      }
+    ],
+    "starters": {
+      "python": "n = int(input())\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst n = parseInt(lines[0]);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    long long n;\n    cin >> n;\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "3",
+        "output": "1 2 3\n2 4 6\n3 6 9",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "1",
+        "output": "1",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "4",
+        "output": "1 2 3 4\n2 4 6 8\n3 6 9 12\n4 8 12 16",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "5",
+        "output": "1 2 3 4 5\n2 4 6 8 10\n3 6 9 12 15\n4 8 12 16 20\n5 10 15 20 25",
+        "is_sample": false
+      },
+      {
+        "order": 5,
+        "input": "10",
+        "output": "1 2 3 4 5 6 7 8 9 10\n2 4 6 8 10 12 14 16 18 20\n3 6 9 12 15 18 21 24 27 30\n4 8 12 16 20 24 28 32 36 40\n5 10 15 20 25 30 35 40 45 50\n6 12 18 24 30 36 42 48 54 60\n7 14 21 28 35 42 49 56 63 70\n8 16 24 32 40 48 56 64 72 80\n9 18 27 36 45 54 63 72 81 90\n10 20 30 40 50 60 70 80 90 100",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "hollow-rectangle",
+    "title": "Hollow Rectangle",
+    "chapter": "b08-patterns",
+    "stage": "beginner",
+    "display_order": 39,
+    "difficulty": "easy",
+    "challenge_level": 2,
+    "xp_reward": 20,
+    "tag_slugs": [
+      "patterns",
+      "loops",
+      "conditionals"
+    ],
+    "description": "Read two integers `r` (rows) and `c` (columns). Print a hollow rectangle of `*` with height `r` and width `c`: the outer border is `*` and the inside is spaces.",
+    "input_format": "One line with two integers `r` and `c`.",
+    "output_format": "`r` lines of length `c` forming the hollow rectangle.",
+    "constraints": "2 <= r, c <= 20",
+    "examples": [
+      {
+        "input": "3 5",
+        "output": "*****\n*   *\n*****",
+        "explanation": "Top and bottom rows are \"*****\", middle row is \"*   *\"."
+      },
+      {
+        "input": "2 2",
+        "output": "**\n**"
+      }
+    ],
+    "starters": {
+      "python": "r, c = map(int, input().split())\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst [r, c] = lines[0].split(' ').map(Number);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    long long r, c;\n    cin >> r >> c;\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "3 5",
+        "output": "*****\n*   *\n*****",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "2 2",
+        "output": "**\n**",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "4 4",
+        "output": "****\n*  *\n*  *\n****",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "5 3",
+        "output": "***\n* *\n* *\n* *\n***",
+        "is_sample": false
+      },
+      {
+        "order": 5,
+        "input": "6 8",
+        "output": "********\n*      *\n*      *\n*      *\n*      *\n********",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "staircase",
+    "title": "Staircase",
+    "chapter": "b08-patterns",
+    "stage": "beginner",
+    "display_order": 40,
+    "difficulty": "easy",
+    "challenge_level": 2,
+    "xp_reward": 20,
+    "tag_slugs": [
+      "patterns",
+      "loops"
+    ],
+    "description": "Read an integer `n` and print a right-aligned staircase of `#` symbols with `n` rows. Row `i` (from 1 to `n`) has `n - i` spaces followed by `i` `#` symbols.",
+    "input_format": "One integer `n`.",
+    "output_format": "`n` lines forming the right-aligned staircase.",
+    "constraints": "1 <= n <= 20",
+    "examples": [
+      {
+        "input": "4",
+        "output": "   #\n  ##\n ###\n####",
+        "explanation": "Row 1 has 3 spaces and 1 #, ending at row 4 with ####."
+      },
+      {
+        "input": "1",
+        "output": "#"
+      }
+    ],
+    "starters": {
+      "python": "n = int(input())\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst n = parseInt(lines[0]);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    long long n;\n    cin >> n;\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "4",
+        "output": "   #\n  ##\n ###\n####",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "1",
+        "output": "#",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "2",
+        "output": " #\n##",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "6",
+        "output": "     #\n    ##\n   ###\n  ####\n #####\n######",
+        "is_sample": false
+      },
+      {
+        "order": 5,
+        "input": "8",
+        "output": "       #\n      ##\n     ###\n    ####\n   #####\n  ######\n #######\n########",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "square-function",
+    "title": "Square Function",
+    "chapter": "b09-functions",
+    "stage": "beginner",
+    "display_order": 41,
+    "difficulty": "easy",
+    "challenge_level": 2,
+    "xp_reward": 20,
+    "tag_slugs": [
+      "functions",
+      "math"
+    ],
+    "description": "Write a function `square(n)` that returns `n * n`. Read an integer `n`, call your function, and print the result.",
+    "input_format": "One integer `n`.",
+    "output_format": "One integer: `n * n`.",
+    "constraints": "-10^6 <= n <= 10^6",
+    "examples": [
+      {
+        "input": "5",
+        "output": "25",
+        "explanation": "5 squared is 25."
+      },
+      {
+        "input": "-7",
+        "output": "49"
+      }
+    ],
+    "starters": {
+      "python": "n = int(input())\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst n = parseInt(lines[0]);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    long long n;\n    cin >> n;\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "5",
+        "output": "25",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "-7",
+        "output": "49",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "0",
+        "output": "0",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "1",
+        "output": "1",
+        "is_sample": false
+      },
+      {
+        "order": 5,
+        "input": "1000000",
+        "output": "1000000000000",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "maximum-of-three",
+    "title": "Maximum of Three",
+    "chapter": "b09-functions",
+    "stage": "beginner",
+    "display_order": 42,
+    "difficulty": "easy",
+    "challenge_level": 2,
+    "xp_reward": 20,
+    "tag_slugs": [
+      "functions",
+      "conditionals"
+    ],
+    "description": "Write a helper function that takes three integers and returns the largest one. Read `a`, `b`, `c` and print the maximum.",
+    "input_format": "One line with three integers `a`, `b`, `c`.",
+    "output_format": "One integer: the largest of the three.",
+    "constraints": "-10^9 <= a, b, c <= 10^9",
+    "examples": [
+      {
+        "input": "3 9 5",
+        "output": "9",
+        "explanation": "The largest of 3, 9, and 5 is 9."
+      },
+      {
+        "input": "-10 -3 -20",
+        "output": "-3"
+      }
+    ],
+    "starters": {
+      "python": "a, b, c = map(int, input().split())\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst [a, b, c] = lines[0].split(' ').map(Number);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    long long a, b, c;\n    cin >> a >> b >> c;\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "3 9 5",
+        "output": "9",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "-10 -3 -20",
+        "output": "-3",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "7 7 2",
+        "output": "7",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "0 0 0",
+        "output": "0",
+        "is_sample": false
+      },
+      {
+        "order": 5,
+        "input": "1000000000 -1000000000 500",
+        "output": "1000000000",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "is-it-prime",
+    "title": "Is It Prime?",
+    "chapter": "b09-functions",
+    "stage": "beginner",
+    "display_order": 43,
+    "difficulty": "easy",
+    "challenge_level": 2,
+    "xp_reward": 20,
+    "tag_slugs": [
+      "functions",
+      "math",
+      "loops"
+    ],
+    "description": "A prime number is an integer greater than 1 whose only positive divisors are 1 and itself. Write a function `is_prime(n)` and print `Yes` if `n` is prime, otherwise `No`.",
+    "input_format": "One integer `n`.",
+    "output_format": "Print `Yes` or `No`.",
+    "constraints": "1 <= n <= 10^6",
+    "examples": [
+      {
+        "input": "7",
+        "output": "Yes",
+        "explanation": "7 is greater than 1 and only divisible by 1 and 7."
+      },
+      {
+        "input": "1",
+        "output": "No"
+      }
+    ],
+    "starters": {
+      "python": "n = int(input())\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst n = parseInt(lines[0]);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    long long n;\n    cin >> n;\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "7",
+        "output": "Yes",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "1",
+        "output": "No",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "2",
+        "output": "Yes",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "9",
+        "output": "No",
+        "is_sample": false
+      },
+      {
+        "order": 5,
+        "input": "97",
+        "output": "Yes",
+        "is_sample": false
+      },
+      {
+        "order": 6,
+        "input": "999983",
+        "output": "Yes",
+        "is_sample": false
+      },
+      {
+        "order": 7,
+        "input": "1000000",
+        "output": "No",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "greatest-common-divisor",
+    "title": "Greatest Common Divisor",
+    "chapter": "b09-functions",
+    "stage": "beginner",
+    "display_order": 44,
+    "difficulty": "easy",
+    "challenge_level": 2,
+    "xp_reward": 20,
+    "tag_slugs": [
+      "functions",
+      "math"
+    ],
+    "description": "Write a function that finds the greatest common divisor (GCD) of two positive integers `a` and `b` — the largest integer that divides both without a remainder.",
+    "input_format": "One line with two integers `a` and `b`.",
+    "output_format": "One integer: `gcd(a, b)`.",
+    "constraints": "1 <= a, b <= 10^9",
+    "examples": [
+      {
+        "input": "12 18",
+        "output": "6",
+        "explanation": "The divisors of 12 and 18 share 6 as their largest common divisor."
+      },
+      {
+        "input": "17 13",
+        "output": "1"
+      }
+    ],
+    "starters": {
+      "python": "a, b = map(int, input().split())\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst [a, b] = lines[0].split(' ').map(Number);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    long long a, b;\n    cin >> a >> b;\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "12 18",
+        "output": "6",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "17 13",
+        "output": "1",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "100 25",
+        "output": "25",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "1 999999999",
+        "output": "1",
+        "is_sample": false
+      },
+      {
+        "order": 5,
+        "input": "48 18",
+        "output": "6",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "count-the-digits",
+    "title": "Count the Digits",
+    "chapter": "b09-functions",
+    "stage": "beginner",
+    "display_order": 45,
+    "difficulty": "easy",
+    "challenge_level": 2,
+    "xp_reward": 20,
+    "tag_slugs": [
+      "functions",
+      "math",
+      "loops"
+    ],
+    "description": "Write a function that counts how many digits a non-negative integer `n` has. Note that `0` has `1` digit.",
+    "input_format": "One integer `n`.",
+    "output_format": "One integer: the number of digits in `n`.",
+    "constraints": "0 <= n <= 10^12",
+    "examples": [
+      {
+        "input": "4096",
+        "output": "4",
+        "explanation": "4096 has 4 digits."
+      },
+      {
+        "input": "0",
+        "output": "1"
+      }
+    ],
+    "starters": {
+      "python": "n = int(input())\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst n = parseInt(lines[0]);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    long long n;\n    cin >> n;\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "4096",
+        "output": "4",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "0",
+        "output": "1",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "7",
+        "output": "1",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "1000000000000",
+        "output": "13",
+        "is_sample": false
+      },
+      {
+        "order": 5,
+        "input": "99",
+        "output": "2",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "fizzbuzz",
+    "title": "FizzBuzz",
+    "chapter": "b10-practice-mix",
+    "stage": "beginner",
+    "display_order": 46,
+    "difficulty": "easy",
+    "challenge_level": 2,
+    "xp_reward": 25,
+    "tag_slugs": [
+      "loops",
+      "conditionals",
+      "math"
+    ],
+    "description": "Print the numbers from 1 to `n`, one per line, except:\n- if a number is divisible by both 3 and 5, print `FizzBuzz`\n- if divisible by 3 only, print `Fizz`\n- if divisible by 5 only, print `Buzz`",
+    "input_format": "One integer `n`.",
+    "output_format": "`n` lines following the FizzBuzz rules.",
+    "constraints": "1 <= n <= 100",
+    "examples": [
+      {
+        "input": "5",
+        "output": "1\n2\nFizz\n4\nBuzz",
+        "explanation": "For n=5: 1, 2, Fizz, 4, Buzz."
+      },
+      {
+        "input": "15",
+        "output": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz"
+      }
+    ],
+    "starters": {
+      "python": "n = int(input())\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst n = parseInt(lines[0]);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    long long n;\n    cin >> n;\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "5",
+        "output": "1\n2\nFizz\n4\nBuzz",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "15",
+        "output": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "1",
+        "output": "1",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "3",
+        "output": "1\n2\nFizz",
+        "is_sample": false
+      },
+      {
+        "order": 5,
+        "input": "30",
+        "output": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz\n16\n17\nFizz\n19\nBuzz\nFizz\n22\n23\nFizz\nBuzz\n26\nFizz\n28\n29\nFizzBuzz",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "nth-fibonacci-number",
+    "title": "The N-th Fibonacci Number",
+    "chapter": "b10-practice-mix",
+    "stage": "beginner",
+    "display_order": 47,
+    "difficulty": "easy",
+    "challenge_level": 2,
+    "xp_reward": 25,
+    "tag_slugs": [
+      "loops",
+      "math"
+    ],
+    "description": "The Fibonacci sequence starts with `F(0) = 0` and `F(1) = 1`. Every later number is the sum of the two before it: `F(n) = F(n - 1) + F(n - 2)`. Read `n` and print `F(n)`.",
+    "input_format": "One integer `n`.",
+    "output_format": "One integer: `F(n)`.",
+    "constraints": "0 <= n <= 45",
+    "examples": [
+      {
+        "input": "6",
+        "output": "8",
+        "explanation": "Sequence: 0, 1, 1, 2, 3, 5, 8 -> F(6) = 8."
+      },
+      {
+        "input": "0",
+        "output": "0"
+      }
+    ],
+    "starters": {
+      "python": "n = int(input())\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst n = parseInt(lines[0]);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    long long n;\n    cin >> n;\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "6",
+        "output": "8",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "0",
+        "output": "0",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "1",
+        "output": "1",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "10",
+        "output": "55",
+        "is_sample": false
+      },
+      {
+        "order": 5,
+        "input": "45",
+        "output": "1134903170",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "count-divisors",
+    "title": "Count Divisors",
+    "chapter": "b10-practice-mix",
+    "stage": "beginner",
+    "display_order": 48,
+    "difficulty": "easy",
+    "challenge_level": 2,
+    "xp_reward": 25,
+    "tag_slugs": [
+      "math",
+      "loops"
+    ],
+    "description": "Read a positive integer `n` and count how many positive integers divide `n` evenly (including `1` and `n`).",
+    "input_format": "One integer `n`.",
+    "output_format": "One integer: the total number of positive divisors of `n`.",
+    "constraints": "1 <= n <= 10^9",
+    "examples": [
+      {
+        "input": "12",
+        "output": "6",
+        "explanation": "12 has 6 divisors: 1, 2, 3, 4, 6, 12."
+      },
+      {
+        "input": "1",
+        "output": "1"
+      }
+    ],
+    "starters": {
+      "python": "n = int(input())\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst n = parseInt(lines[0]);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    long long n;\n    cin >> n;\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "12",
+        "output": "6",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "1",
+        "output": "1",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "7",
+        "output": "2",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "36",
+        "output": "9",
+        "is_sample": false
+      },
+      {
+        "order": 5,
+        "input": "1000000000",
+        "output": "100",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "reverse-an-integer",
+    "title": "Reverse an Integer",
+    "chapter": "b10-practice-mix",
+    "stage": "beginner",
+    "display_order": 49,
+    "difficulty": "easy",
+    "challenge_level": 2,
+    "xp_reward": 25,
+    "tag_slugs": [
+      "math",
+      "loops"
+    ],
+    "description": "Read an integer `n` and print the integer formed by reversing its digits. Keep the minus sign if `n` is negative, and drop any leading zeros in the result (for example, `1200` becomes `21`, and `0` stays `0`).",
+    "input_format": "One integer `n`.",
+    "output_format": "One integer: `n` with its digits reversed.",
+    "constraints": "-10^9 <= n <= 10^9",
+    "examples": [
+      {
+        "input": "1234",
+        "output": "4321",
+        "explanation": "1234 reversed is 4321."
+      },
+      {
+        "input": "-450",
+        "output": "-54"
+      }
+    ],
+    "starters": {
+      "python": "n = int(input())\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst n = parseInt(lines[0]);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    long long n;\n    cin >> n;\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "1234",
+        "output": "4321",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "-450",
+        "output": "-54",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "0",
+        "output": "0",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "1200",
+        "output": "21",
+        "is_sample": false
+      },
+      {
+        "order": 5,
+        "input": "-7",
+        "output": "-7",
+        "is_sample": false
+      },
+      {
+        "order": 6,
+        "input": "1000000000",
+        "output": "1",
+        "is_sample": false
+      }
+    ]
+  },
+  {
+    "base_slug": "perfect-number",
+    "title": "Perfect Number",
+    "chapter": "b10-practice-mix",
+    "stage": "beginner",
+    "display_order": 50,
+    "difficulty": "easy",
+    "challenge_level": 2,
+    "xp_reward": 25,
+    "tag_slugs": [
+      "math",
+      "loops"
+    ],
+    "description": "A positive integer is called a **perfect number** if it equals the sum of all its positive divisors smaller than itself (for example, `6 = 1 + 2 + 3`). Read `n` and print `Yes` if `n` is a perfect number, otherwise `No`.",
+    "input_format": "One integer `n`.",
+    "output_format": "Print `Yes` or `No`.",
+    "constraints": "1 <= n <= 10^7",
+    "examples": [
+      {
+        "input": "28",
+        "output": "Yes",
+        "explanation": "The proper divisors of 28 are 1 + 2 + 4 + 7 + 14 = 28."
+      },
+      {
+        "input": "12",
+        "output": "No"
+      }
+    ],
+    "starters": {
+      "python": "n = int(input())\n\n# Write your code below. Use print(...) to show your answer.\n",
+      "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync('/dev/stdin', 'utf8').split('\\n');\nconst n = parseInt(lines[0]);\n\n// Write your code below. Use console.log(...) to show your answer.\n",
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    long long n;\n    cin >> n;\n\n    // Write your code below. Use cout << ... << endl; to show your answer.\n\n    return 0;\n}\n"
+    },
+    "test_cases": [
+      {
+        "order": 1,
+        "input": "28",
+        "output": "Yes",
+        "is_sample": true
+      },
+      {
+        "order": 2,
+        "input": "12",
+        "output": "No",
+        "is_sample": true
+      },
+      {
+        "order": 3,
+        "input": "1",
+        "output": "No",
+        "is_sample": false
+      },
+      {
+        "order": 4,
+        "input": "6",
+        "output": "Yes",
+        "is_sample": false
+      },
+      {
+        "order": 5,
+        "input": "496",
+        "output": "Yes",
+        "is_sample": false
+      },
+      {
+        "order": 6,
+        "input": "8128",
+        "output": "Yes",
+        "is_sample": false
+      },
+      {
+        "order": 7,
+        "input": "10000000",
+        "output": "No",
+        "is_sample": false
+      }
+    ]
+  }
+]
