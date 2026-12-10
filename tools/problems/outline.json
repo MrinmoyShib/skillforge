@@ -456,7 +456,7 @@
     "tier": 3,
     "xp": 30,
     "title": "Linear Search",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 52,
@@ -465,7 +465,7 @@
     "tier": 3,
     "xp": 30,
     "title": "Binary Search",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 53,
@@ -474,7 +474,7 @@
     "tier": 3,
     "xp": 30,
     "title": "Count Occurrences",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 54,
@@ -483,7 +483,7 @@
     "tier": 3,
     "xp": 30,
     "title": "Smallest and Largest",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 55,
@@ -492,7 +492,7 @@
     "tier": 3,
     "xp": 30,
     "title": "Remove Duplicates from Sorted Array",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 56,
@@ -501,7 +501,7 @@
     "tier": 3,
     "xp": 35,
     "title": "Sort the Numbers",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 57,
@@ -510,7 +510,7 @@
     "tier": 3,
     "xp": 35,
     "title": "Bubble Sort Swaps",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 58,
@@ -519,7 +519,7 @@
     "tier": 3,
     "xp": 35,
     "title": "Merge Two Sorted Arrays",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 59,
@@ -528,7 +528,7 @@
     "tier": 3,
     "xp": 35,
     "title": "Median of an Array",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 60,
@@ -537,7 +537,7 @@
     "tier": 3,
     "xp": 35,
     "title": "K-th Smallest Element",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 61,
@@ -546,7 +546,7 @@
     "tier": 3,
     "xp": 35,
     "title": "Valid Anagram",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 62,
@@ -555,7 +555,7 @@
     "tier": 3,
     "xp": 35,
     "title": "Longest Word in a Sentence",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 63,
@@ -564,7 +564,7 @@
     "tier": 3,
     "xp": 35,
     "title": "Caesar Cipher",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 64,
@@ -573,7 +573,7 @@
     "tier": 3,
     "xp": 35,
     "title": "Run-Length Encoding",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 65,
@@ -582,7 +582,7 @@
     "tier": 3,
     "xp": 35,
     "title": "Longest Common Prefix",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 66,
@@ -591,7 +591,7 @@
     "tier": 3,
     "xp": 40,
     "title": "Pair With Given Sum",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 67,
@@ -600,7 +600,7 @@
     "tier": 3,
     "xp": 40,
     "title": "First Non-Repeating Character",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 68,
@@ -609,7 +609,7 @@
     "tier": 3,
     "xp": 40,
     "title": "Most Frequent Element",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 69,
@@ -618,7 +618,7 @@
     "tier": 3,
     "xp": 40,
     "title": "Count Distinct Elements",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 70,
@@ -627,7 +627,7 @@
     "tier": 3,
     "xp": 40,
     "title": "Isomorphic Strings",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 71,
@@ -636,7 +636,7 @@
     "tier": 3,
     "xp": 45,
     "title": "Two Sum on a Sorted Array",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 72,
@@ -645,7 +645,7 @@
     "tier": 3,
     "xp": 45,
     "title": "Maximum Sum of K Consecutive Elements",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 73,
@@ -654,7 +654,7 @@
     "tier": 3,
     "xp": 45,
     "title": "Longest Substring Without Repeats",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 74,
@@ -663,7 +663,7 @@
     "tier": 3,
     "xp": 45,
     "title": "Container With Most Water",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 75,
@@ -672,7 +672,7 @@
     "tier": 3,
     "xp": 45,
     "title": "Move Zeroes to the End",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 76,
