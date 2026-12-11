@@ -6,6 +6,10 @@ from rest_framework import serializers
 from ..models import Category, Chapter, Problem, Tag
 
 
+class ChapterListInputSerializer(serializers.Serializer):
+    track = serializers.SlugField(required=False, default='python', help_text="Track/category slug")
+
+
 class ProblemFilterInputSerializer(serializers.Serializer):
     difficulty = serializers.ChoiceField(choices=Problem.DIFFICULTY_CHOICES, required=False)
     category = serializers.CharField(required=False, help_text="Category slug")

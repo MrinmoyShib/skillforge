@@ -11,6 +11,25 @@ class ChapterSummaryOutputSerializer(serializers.Serializer):
     order = serializers.IntegerField()
 
 
+class ChapterProgressOutputSerializer(serializers.Serializer):
+    slug = serializers.CharField()
+    title = serializers.CharField()
+    stage = serializers.CharField()
+    order = serializers.IntegerField()
+    summary = serializers.CharField(allow_blank=True)
+    total = serializers.IntegerField()
+    first_problem_slug = serializers.CharField(allow_null=True)
+    solved = serializers.IntegerField(allow_null=True)
+    first_unsolved_problem_slug = serializers.CharField(allow_null=True)
+
+
+class ProblemSiblingOutputSerializer(serializers.Serializer):
+    slug = serializers.CharField()
+    language = serializers.CharField()
+    track_slug = serializers.CharField(allow_blank=True)
+    track_name = serializers.CharField(allow_blank=True)
+
+
 class CategoryOutputSerializer(serializers.Serializer):
     id = serializers.IntegerField()
     name = serializers.CharField()
@@ -89,6 +108,9 @@ class ProblemDetailOutputSerializer(serializers.Serializer):
     time_limit_seconds = serializers.FloatField()
     memory_limit_kb = serializers.IntegerField()
     sample_test_cases = SampleTestCaseOutputSerializer(many=True)
+    prev_problem_slug = serializers.CharField(allow_null=True, required=False, default=None)
+    next_problem_slug = serializers.CharField(allow_null=True, required=False, default=None)
+    siblings = ProblemSiblingOutputSerializer(many=True, required=False, default=list)
     created_at = serializers.DateTimeField()
 
 
