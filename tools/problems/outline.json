@@ -1131,7 +1131,7 @@
     "tier": 5,
     "xp": 110,
     "title": "Climbing Stairs",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 127,
@@ -1140,7 +1140,7 @@
     "tier": 5,
     "xp": 110,
     "title": "House Robber",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 128,
@@ -1149,7 +1149,7 @@
     "tier": 5,
     "xp": 110,
     "title": "Minimum Coins",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 129,
@@ -1158,7 +1158,7 @@
     "tier": 5,
     "xp": 110,
     "title": "Longest Increasing Subsequence",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 130,
@@ -1167,7 +1167,7 @@
     "tier": 5,
     "xp": 110,
     "title": "Maximum Subarray Sum",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 131,
@@ -1176,7 +1176,7 @@
     "tier": 5,
     "xp": 125,
     "title": "0/1 Knapsack",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 132,
@@ -1185,7 +1185,7 @@
     "tier": 5,
     "xp": 125,
     "title": "Longest Common Subsequence",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 133,
@@ -1194,7 +1194,7 @@
     "tier": 5,
     "xp": 125,
     "title": "Edit Distance",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 134,
@@ -1203,7 +1203,7 @@
     "tier": 5,
     "xp": 125,
     "title": "Grid Paths With Obstacles",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 135,
@@ -1212,7 +1212,7 @@
     "tier": 5,
     "xp": 125,
     "title": "Equal Subset Sum Partition",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 136,
@@ -1221,7 +1221,7 @@
     "tier": 5,
     "xp": 130,
     "title": "All Subsets",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 137,
@@ -1230,7 +1230,7 @@
     "tier": 5,
     "xp": 130,
     "title": "All Permutations",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 138,
@@ -1239,7 +1239,7 @@
     "tier": 5,
     "xp": 130,
     "title": "N-Queens Count",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 139,
@@ -1248,7 +1248,7 @@
     "tier": 5,
     "xp": 130,
     "title": "Combination Sum",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 140,
@@ -1257,7 +1257,7 @@
     "tier": 5,
     "xp": 130,
     "title": "Traveling Salesman (Bitmask)",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 141,
@@ -1266,7 +1266,7 @@
     "tier": 5,
     "xp": 130,
     "title": "K-th Largest Element",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 142,
@@ -1275,7 +1275,7 @@
     "tier": 5,
     "xp": 130,
     "title": "Merge Intervals",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 143,
@@ -1284,7 +1284,7 @@
     "tier": 5,
     "xp": 130,
     "title": "Meeting Rooms II",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 144,
@@ -1293,7 +1293,7 @@
     "tier": 5,
     "xp": 130,
     "title": "Sliding Window Maximum",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 145,
@@ -1302,7 +1302,7 @@
     "tier": 5,
     "xp": 130,
     "title": "Running Median",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 146,
@@ -1311,7 +1311,7 @@
     "tier": 5,
     "xp": 150,
     "title": "KMP Pattern Search",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 147,
@@ -1320,7 +1320,7 @@
     "tier": 5,
     "xp": 150,
     "title": "Longest Palindromic Substring",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 148,
@@ -1329,7 +1329,7 @@
     "tier": 5,
     "xp": 150,
     "title": "Prefix Count with a Trie",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 149,
@@ -1338,7 +1338,7 @@
     "tier": 5,
     "xp": 150,
     "title": "Fenwick Tree Range Sum",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 150,
@@ -1347,6 +1347,6 @@
     "tier": 5,
     "xp": 150,
     "title": "Trapping Rain Water",
-    "status": "planned"
+    "status": "ready"
   }
 ]
