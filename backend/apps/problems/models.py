@@ -1,6 +1,7 @@
 """
 Models for Coding Problems, Categories, Tags, and TestCases.
 """
+from django.core.validators import RegexValidator
 from django.db import models
 
 from apps.core.models import TimeStampedModel
@@ -157,6 +158,65 @@ class Problem(TimeStampedModel):
 
     def __str__(self):
         return f"[{self.get_difficulty_display()}] {self.title}"
+
+
+class ChapterVideo(TimeStampedModel):
+    """
+    Curated YouTube tutorial link scoped to a chapter (and optionally a track language).
+    """
+    LANGUAGE_ALL = ''
+    LANGUAGE_PYTHON = 'python'
+    LANGUAGE_JAVASCRIPT = 'javascript'
+    LANGUAGE_CPP = 'cpp'
+
+    LANGUAGE_CHOICES = [
+        (LANGUAGE_ALL, 'All Languages'),
+        (LANGUAGE_PYTHON, 'Python'),
+        (LANGUAGE_JAVASCRIPT, 'JavaScript'),
+        (LANGUAGE_CPP, 'C++'),
+    ]
+
+    chapter = models.ForeignKey(Chapter, on_delete=models.CASCADE, related_name='videos')
+    language = models.CharField(
+        max_length=20,
+        choices=LANGUAGE_CHOICES,
+        blank=True,
+        default='',
+        db_index=True,
+    )
+    youtube_id = models.CharField(
+        max_length=11,
+        validators=[
+            RegexValidator(
+                regex=r'^[A-Za-z0-9_-]{11}$',
+                message="YouTube ID must be 11 valid characters.",
+            )
+        ],
+    )
+    title = models.CharField(max_length=255)
+    channel_name = models.CharField(max_length=255, blank=True, default='')
+    start_seconds = models.PositiveIntegerField(default=0)
+    end_seconds = models.PositiveIntegerField(null=True, blank=True)
+    is_active = models.BooleanField(default=True, db_index=True)
+    report_count = models.PositiveIntegerField(default=0)
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ['order', 'id']
+        constraints = [
+            models.UniqueConstraint(
+                fields=['chapter', 'language', 'youtube_id'],
+                name='unique_chapter_language_youtube_id',
+            )
+        ]
+
+    @property
+    def watch_url(self) -> str:
+        return f"https://www.youtube.com/watch?v={self.youtube_id}&t={self.start_seconds}s"
+
+    def __str__(self):
+        lang = self.language or 'all'
+        return f"{self.chapter.slug} [{lang}]: {self.title}"
 
 
 class TestCase(TimeStampedModel):

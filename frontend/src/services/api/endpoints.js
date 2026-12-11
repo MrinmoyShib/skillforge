@@ -21,6 +21,7 @@ export const ENDPOINTS = {
   },
   PROBLEMS: '/problems/',
   CHAPTERS: '/problems/chapters/',
+  VIDEO_REPORT: (videoId) => `/problems/videos/${videoId}/report/`,
   SUBMISSIONS: '/submissions/',
   DASHBOARD: '/dashboard/',
   LEADERBOARD: '/leaderboard/',
