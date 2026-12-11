@@ -6,12 +6,20 @@ import { accountService } from '../services/api/accountService';
 import Spinner from '../components/feedback/Spinner';
 
 const PRESET_AVATARS = [
-  'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
-  'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
-  'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150&auto=format&fit=crop&q=80',
-  'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=150&auto=format&fit=crop&q=80',
-  'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=150&auto=format&fit=crop&q=80',
-  'https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=150&auto=format&fit=crop&q=80',
+  // Male anime characters
+  { name: 'Satoru Gojou', group: 'male', url: 'https://s4.anilist.co/file/anilistcdn/character/medium/b127691-9zqh1xpIubn7.png' },
+  { name: 'Levi Ackerman', group: 'male', url: 'https://s4.anilist.co/file/anilistcdn/character/medium/b45627-CR68RyZmddGG.png' },
+  { name: 'Monkey D. Luffy', group: 'male', url: 'https://s4.anilist.co/file/anilistcdn/character/medium/b40-MNypXsxSRb1R.png' },
+  { name: 'Roronoa Zoro', group: 'male', url: 'https://s4.anilist.co/file/anilistcdn/character/medium/b62-S7oAeA9WInjV.png' },
+  { name: 'Killua Zoldyck', group: 'male', url: 'https://s4.anilist.co/file/anilistcdn/character/medium/b27-Z5O02kQUydpT.jpg' },
+  { name: 'Kakashi Hatake', group: 'male', url: 'https://s4.anilist.co/file/anilistcdn/character/medium/b85-mkVBh2yjxjmx.png' },
+  // Female anime characters
+  { name: 'Mikasa Ackerman', group: 'female', url: 'https://s4.anilist.co/file/anilistcdn/character/medium/b40881-F3gr1PkreDvj.png' },
+  { name: 'Frieren', group: 'female', url: 'https://s4.anilist.co/file/anilistcdn/character/medium/b176754-PCnpqIOkjhFk.png' },
+  { name: 'Violet Evergarden', group: 'female', url: 'https://s4.anilist.co/file/anilistcdn/character/medium/b90169-4wr1Zehnsac8.png' },
+  { name: 'Kurisu Makise', group: 'female', url: 'https://s4.anilist.co/file/anilistcdn/character/medium/b34470-Jw2LXZBL5R8i.png' },
+  { name: 'Makima', group: 'female', url: 'https://s4.anilist.co/file/anilistcdn/character/medium/b137080-UHcynYNjb5ZU.png' },
+  { name: 'Kaguya Shinomiya', group: 'female', url: 'https://s4.anilist.co/file/anilistcdn/character/medium/b120649-NPaWaIpWy60E.png' },
 ];
 
 const extractErrorMessage = (err, defaultMessage) => {
@@ -385,33 +393,44 @@ export default function SettingsPage() {
                 </div>
 
                 {/* Preset Avatars */}
-                <div>
-                  <span className="block text-[11px] font-mono text-slate-500 mb-1.5">
-                    Or choose a preset avatar:
-                  </span>
-                  <div className="flex items-center gap-2.5 flex-wrap">
-                    {PRESET_AVATARS.map((url, i) => (
-                      <button
-                        key={i}
-                        type="button"
-                        onClick={() => setProfileForm({ ...profileForm, avatar_url: url })}
-                        className={`w-9 h-9 rounded-xl overflow-hidden border-2 transition-all ${profileForm.avatar_url === url
-                          ? 'border-indigo-500 scale-105 shadow-md shadow-indigo-500/30'
-                          : 'border-slate-800 opacity-70 hover:opacity-100 hover:border-slate-600'
-                          }`}
-                      >
-                        <img src={url} alt={`Preset ${i + 1}`} className="w-full h-full object-cover" />
-                      </button>
-                    ))}
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <span className="block text-[11px] font-mono text-slate-400">
+                      Or choose a famous anime avatar:
+                    </span>
                     {profileForm.avatar_url && (
                       <button
                         type="button"
                         onClick={() => setProfileForm({ ...profileForm, avatar_url: '' })}
-                        className="text-[11px] text-slate-400 hover:text-white underline ml-2"
+                        className="text-[11px] text-slate-400 hover:text-white underline"
                       >
                         Reset
                       </button>
                     )}
+                  </div>
+                  <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
+                    {PRESET_AVATARS.map((avatar) => (
+                      <button
+                        key={avatar.name}
+                        type="button"
+                        title={avatar.name}
+                        aria-label={avatar.name}
+                        onClick={() => setProfileForm({ ...profileForm, avatar_url: avatar.url })}
+                        className={`group flex flex-col items-center gap-1 p-1 rounded-xl border-2 transition-all ${profileForm.avatar_url === avatar.url
+                          ? 'border-indigo-500 bg-indigo-500/10 scale-[1.03] shadow-md shadow-indigo-500/30'
+                          : 'border-slate-800 bg-slate-950/60 opacity-80 hover:opacity-100 hover:border-slate-600'
+                          }`}
+                      >
+                        <img
+                          src={avatar.url}
+                          alt={avatar.name}
+                          className="w-11 h-11 rounded-lg object-cover object-top"
+                        />
+                        <span className="text-[10px] text-slate-300 truncate max-w-full leading-tight">
+                          {avatar.name.split(' ')[0]}
+                        </span>
+                      </button>
+                    ))}
                   </div>
                 </div>
               </div>

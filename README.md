@@ -37,16 +37,26 @@
 
 ## ⚡ Core Features
 
-### 1. 🐍 Multi-Language Tracks (Python, JavaScript, C++)
-- **3 Dedicated Tracks** (Judge0 CE runtimes: Python 3.8.1, Node.js 12.14.0, GCC 9.2.0):
-  - **Python 3 (`python`)**: Data structures, recursion, list comprehensions, algorithmic patterns.
-  - **JavaScript (`javascript`)**: Array transformations, hashing, recursion, algorithmic logic.
-  - **C++ (`cpp`)**: High-performance systems programming, STL containers, and competitive programming.
-- **100 Unique Challenges × 3 Language Tracks (300 `Problem` Rows)**:
-  - Spans 5 challenge tiers (Levels 1–5) from basic syntax to advanced dynamic programming and graphs.
-- **400 Unique Test Cases × 3 Tracks (1,200 `TestCase` Rows)**:
-  - 2 visible sample test cases per problem for rapid in-browser testing.
-  - 2 hidden evaluation test cases per problem with anti-leak protection (inputs, expected/actual outputs, and stderr are masked from student API responses).
+### 1. 🐍 Multi-Language Tracks & 30-Chapter Roadmap
+- **3 Dedicated Tracks** (Judge0 CE 1.13.x runtimes — see [Learner Runtime Compatibility](#learner-runtime-compatibility)):
+  - **Python 3 (`python`)**: Fundamentals, recursion, hashing, trees, graphs, and dynamic programming.
+  - **JavaScript (`javascript`)**: Algorithms, sliding windows, data structures, and graph traversal in Node.js.
+  - **C++ (`cpp`)**: High-performance STL containers, bitmask DP, and competitive programming.
+- **150 Unique Challenges × 3 Language Tracks (450 `Problem` Rows)**:
+  - Structured into **30 progressive chapters** (5 challenges each across `Beginner`, `Intermediate`, and `Expert` stages).
+  - Track-first catalog (`/problems`) remembering the active language in `localStorage`, plus a public guided roadmap at `/learn/:track` with chapter progress bars and **Continue** links.
+- **930 Unique Test Cases × 3 Tracks (2,790 `TestCase` Rows)**:
+  - Up to 2 visible sample test cases per problem for rapid in-browser testing.
+  - Hidden evaluation test cases per problem with anti-leak protection (inputs, expected/actual outputs, and stderr are masked from student API responses).
+- **Beginner Input/Output Guide & Chapter Help Videos**:
+  - Public `/guide/input-output` guide covering standard input/output across Python, JavaScript, and C++.
+  - Optional chapter-level **Need help?** YouTube lesson links (`ChapterVideo`, imported safely via CSV) opening in a new tab with zero third-party iframes.
+
+#### Learner Runtime Compatibility
+Because submissions run inside **Judge0 CE 1.13.x** (`isolate` sandboxes), keep learner solutions compatible with these exact compiler/interpreter versions:
+- **Python `3.8.1`**: Avoid Python 3.9+ syntax such as `match`/`case`, `X | Y` union type hints, or runtime `list[int]` generics.
+- **JavaScript `Node.js 12.14.0`**: Avoid ES2020+ syntax such as optional chaining (`?.`), nullish coalescing (`??`), `String.prototype.replaceAll()`, `Array.prototype.at()`, or `Object.hasOwn()`. Keep integer arithmetic below `2^53` (`~9 × 10^15`).
+- **C++ `GCC 9.2.0` (`-std=c++17`)**: Standard C++17 headers and STL containers are available.
 
 ### 2. 🛡️ Isolated Sandboxed Execution (Judge0 CE)
 - **Self-Hosted Linux `isolate` Sandbox**: Evaluates untrusted code in hardened Linux cgroups with strict memory, process, and CPU wall-clock limits.
@@ -59,11 +69,11 @@
 - Interactive test case drawer supporting custom inputs, sample execution, and execution telemetry (runtime in ms, memory in KB).
 - Formatted compile error and runtime diagnostics rendered cleanly in the console output pane.
 
-### 4. 📈 Anti-Farming XP Engine & Progression Tiers
-- **Calibrated XP Formula**: Earn XP per problem (50 XP at Tier 1 up to 200 XP at Tier 5).
+### 4. 📈 Anti-Farming XP Engine & Progression Levels
+- **Calibrated Stage & Chapter XP**: Earn **10–15 XP** in Tier 1 (`b01–b05`), **20–25 XP** in Tier 2 (`b06–b10`), **30–45 XP** in Tier 3 (`i01–i05`), **45–60 XP** in Tier 4 (`i06–i10`), and **80–150 XP** in Tier 5 (`e01–e10`), totaling **8,725 XP per track** (each track awards XP independently).
 - **Anti-Farming DB Protection**: Composite database uniqueness constraints prevent users from repeatedly farming XP on already-solved problems within a track.
 - **Activity Audit Trail**: Every submission, solve verdict, XP delta, and level-up is logged with timestamps.
-- **7 User Mastery Levels**: *Apprentice* (0 XP) → *Junior Coder* (100 XP) → *Practitioner* (250 XP) → *Specialist* (500 XP) → *Architect* (1000 XP) → *Grandmaster* (1750 XP) → *Legend* (2750 XP).
+- **7 User Mastery Levels**: *Apprentice* (0 XP) → *Junior Coder* (150 XP) → *Practitioner* (300 XP) → *Specialist* (825 XP) → *Architect* (1,750 XP) → *Grandmaster* (3,050 XP) → *Legend* (5,500 XP).
 
 ### 5. 🛠️ Guided Engineering Projects & Labs
 - Step beyond one-off algorithmic puzzles into **6 multi-milestone software engineering projects** (2 per language track).
@@ -100,16 +110,26 @@
 
 ## 📊 Curriculum & Track Matrix
 
-SkillForge features **100 unique challenges** across **3 language tracks** (**300 total `Problem` rows**):
+SkillForge features **150 unique challenges** organized into **30 chapters** across **3 language tracks** (**450 total `Problem` rows**, **8,725 XP per track**). See [`docs/curriculum.md`](docs/curriculum.md) for the complete challenge-by-challenge listing.
 
-| Challenge Tier | Unique Problems | Total Rows (×3 Tracks) | XP / Problem | Core Topics Covered |
-|:---:|:---:|:---:|:---:|:---|
-| **Tier 1** | 20 | 60 | 50 XP | Variables, I/O, conditionals, arithmetic, loops, basic math |
-| **Tier 2** | 20 | 60 | 50–100 XP | Two-pointers, hash maps, prefix sums, binary search, basic strings |
-| **Tier 3** | 25 | 75 | 100 XP | Sliding window, intervals, stacks, queues, recursion, basic DP |
-| **Tier 4** | 20 | 60 | 100 XP | Trees, BST, graph BFS/DFS, topological sort, heaps, LCS |
-| **Tier 5** | 15 | 45 | 200 XP | Dynamic programming, bitmask DP, shortest paths, advanced graphs |
-| **Total** | **100** | **300** | — | **400 Unique Test Cases (1,200 Total Rows)** |
+| Stage | Chapters | Tier | Challenges | Total Rows (×3 Tracks) | XP / Challenge | Core Topics Covered |
+|:---:|:---:|:---:|:---:|:---:|:---:|---|
+| **Beginner** | `b01–b05` | Tier 1 | 25 | 75 | 10–15 XP | First output, variables & I/O, arithmetic, decisions, loops |
+| **Beginner** | `b06–b10` | Tier 2 | 25 | 75 | 20–25 XP | Strings, lists/arrays, nested patterns, functions, practice mix |
+| **Intermediate** | `i01–i05` | Tier 3 | 25 | 75 | 30–45 XP | Searching, sorting, string algorithms, hash maps, two pointers & windows |
+| **Intermediate** | `i06–i10` | Tier 4 | 25 | 75 | 45–60 XP | Prefix sums & grids, recursion, stacks & queues, number theory, greedy |
+| **Expert** | `e01–e10` | Tier 5 | 50 | 150 | 80–150 XP | Binary search on answer, trees, BFS/DFS, Dijkstra, DSU/MST, 1D/2D DP, backtracking/bitmasks, heaps/intervals, KMP/Trie/Fenwick |
+| **Total** | **30** | **1–5** | **150** | **450** | **8,725 XP / track** | **930 Unique Test Cases (2,790 Total Rows)** |
+
+| Mastery Level | Title | Minimum XP | Typical Curriculum Milestone |
+|:---:|---|---:|---|
+| **1** | Apprentice | 0 XP | Starting point |
+| **2** | Junior Coder | 150 XP | After chapter `b03` (15 challenges) |
+| **3** | Practitioner | 300 XP | Tier 1 complete (`b05`) |
+| **4** | Specialist | 825 XP | Beginner stage complete (`b10`) |
+| **5** | Architect | 1,750 XP | After chapter `i05` |
+| **6** | Grandmaster | 3,050 XP | Intermediate stage complete (`i10`) |
+| **7** | Legend | 5,500 XP | After chapter `e05` |
 
 ---
 
@@ -213,6 +233,9 @@ docker exec -it skillforge-django python manage.py seed_levels
 docker exec -it skillforge-django python manage.py seed_challenges --replace --yes
 docker exec -it skillforge-django python manage.py seed_achievements
 docker exec -it skillforge-django python manage.py seed_projects
+
+# Optional: import verified chapter help videos once YouTube URLs are filled in backend/data/chapter_videos.csv
+docker exec -it skillforge-django python manage.py import_chapter_videos /app/data/chapter_videos.csv --dry-run
 ```
 *(To wipe a local dev database completely and start fresh instead of `--replace`, run `docker compose -f docker/docker-compose.yml down -v` and bring the stack back up.)*
 
@@ -282,8 +305,10 @@ docker exec -it skillforge-django python manage.py seed_projects
 | **`/auth/change-password/`** | `POST` | Authenticated | Change password and invalidate outstanding tokens |
 | **`/auth/request-email-change/`**| `POST` | Authenticated | Re-auth password and send OTP to new email |
 | **`/auth/confirm-email-change/`**| `POST` | Authenticated | Verify OTP, update email, and alert old email |
-| **`/problems/`** | `GET` | Public | List curated problems with track/tier filters |
-| **`/problems/:id/`** | `GET` | Public | Problem detail with sample test cases and boilerplate |
+| **`/problems/`** | `GET` | Public | List curated problems with track/level/search filters |
+| **`/problems/chapters/`** | `GET` | Public | List 30 chapters for a track with user progress and next unsolved slug |
+| **`/problems/:slug/`** | `GET` | Public | Problem detail with sample cases, prev/next/siblings, and chapter `help_videos` |
+| **`/problems/videos/:id/report/`** | `POST` | Authenticated | Throttled endpoint to report a broken chapter video link |
 | **`/submissions/`** | `POST` | Authenticated | Submit code for sandboxed Judge0 evaluation |
 | **`/submissions/:id/`** | `GET` | Authenticated | Poll execution verdict and telemetry |
 | **`/projects/`** | `GET, POST` | Authenticated | Browse guided projects and enroll |
@@ -316,26 +341,30 @@ SkillForge/
 │   │   ├── dashboard/          # Student telemetry, track mastery & recent activity
 │   │   ├── leaderboard/        # Dense rank global leaderboard & top 3 podium
 │   │   ├── portfolio/          # Public developer portfolios & social sharing links
-│   │   ├── problems/           # 300 problems across Python, JS, C++ (1,200 test cases)
+│   │   ├── problems/           # 450 problems (30 chapters × 3 tracks, 2,790 test cases), ChapterVideo
 │   │   ├── progress/           # Anti-farming XP engine, levels, activity audit logs
 │   │   ├── projects/           # Guided engineering labs & milestone test harnesses
 │   │   └── submissions/        # Judge0 CE integration & Celery async queue
 │   ├── config/                 # Project settings (base, dev, prod), URLs, Celery
+│   ├── data/
+│   │   └── chapter_videos.csv  # 58-row template for curated chapter tutorial videos
 │   ├── entrypoint.prod.sh      # Production backend container entrypoint
 │   ├── Dockerfile              # Development Dockerfile
 │   ├── Dockerfile.prod         # Production Gunicorn Dockerfile (unprivileged user)
 │   └── requirements/           # base.txt, dev.txt, prod.txt
 ├── frontend/                   # React 19 + Vite SPA (Tailwind CSS v4)
 │   ├── src/
-│   │   ├── components/         # Layouts, UI primitives, Monaco editor, Toast, Modals
+│   │   ├── components/         # Layouts, UI primitives, Monaco editor, HelpVideosButton, Modals
 │   │   ├── context/            # AuthContext with silent token refresh
-│   │   ├── pages/              # Dashboard, Challenges, Projects, Leaderboard, Admin, Settings
+│   │   ├── pages/              # Roadmap, InputOutputGuide, Problems, ProblemDetail, Dashboard, Admin
 │   │   ├── routes/             # AppRoutes (lazy loaded), ProtectedRoute, AdminRoute
 │   │   ├── services/           # Axios client & domain API services
-│   │   └── utils/              # Formatters, constants, language utilities
+│   │   └── utils/              # Stage labels (tiers.js), formatters, constants, language utilities
 │   ├── Dockerfile              # Development Dockerfile
 │   ├── Dockerfile.prod         # Multi-stage production Dockerfile (Nginx + static build)
 │   └── nginx.conf              # Production Nginx SPA routing & security headers
+├── tools/
+│   └── problems/               # Cross-language authoring & verification toolchain (build.py, specs, docs generator)
 ├── docker/
 │   ├── docker-compose.yml      # Development Compose stack
 │   ├── docker-compose.prod.yml # Production Compose stack (Gunicorn + Nginx)
@@ -344,7 +373,8 @@ SkillForge/
 │   └── nginx/
 │       └── nginx.prod.conf     # Production Nginx reverse proxy & caching configuration
 ├── docs/
-│   └── architecture.md         # Key architecture decisions and rationale
+│   ├── architecture.md         # Key architecture decisions and rationale
+│   └── curriculum.md           # Auto-generated 150-challenge curriculum catalog
 ├── CONTRIBUTING.md             # Developer setup and contribution guidelines
 ├── SECURITY.md                 # Vulnerability reporting and disclosure policy
 ├── CHANGELOG.md                # Keep a Changelog version history
@@ -397,13 +427,28 @@ docker exec -it skillforge-frontend npm test -- --ci
 docker exec -it skillforge-frontend npm run build
 ```
 
+### Curriculum Authoring & Verification Toolchain (`tools/problems`)
+All 150 challenges are authored in Python spec modules (`tools/problems/specs/batch01.py` through `batch06.py`) and verified by `tools/problems/build.py`:
+- Runs reference Python, JavaScript, and C++17 solutions on every test input and requires identical normalized output across all three languages.
+- Checks Python 3.8 AST grammar and blocks Node > 12 JS features (`?.`, `??`, `replaceAll`, `.at()`, `Object.hasOwn`).
+- Syntax-checks generated starter code and enforces optional `brute` Python solutions to exceed 10 seconds on large Tier-5 inputs.
+```bash
+# Verify every spec matches committed batch JSON (also runs in CI)
+for f in tools/problems/specs/batch*.py; do python tools/problems/build.py "$f" --check; done
+
+# Run build tool unit tests & regenerate docs/curriculum.md
+pytest tools/problems/test_build.py -v
+python tools/problems/generate_curriculum_docs.py
+```
+
 ### Automated GitHub Actions CI
 On every `push` and `pull_request` to `main`, [`.github/workflows/ci.yml`](.github/workflows/ci.yml) automatically:
 1. Provisions PostgreSQL 16 and Redis 7 service containers in GitHub Actions.
 2. Runs `ruff check`, Django system checks, and database migrations.
 3. Runs security scans via `pip-audit` and `npm audit`.
-4. Runs the `pytest` suite (`apps/`).
-5. Performs a clean `npm ci`, verifies the frontend production build, and runs Jest unit tests (`npm test -- --ci`).
+4. Runs the `pytest` suite (`apps/`, including 150-challenge / 450-problem curriculum integrity tests).
+5. Runs `verify-challenges` (`pytest tools/problems/test_build.py` and `build.py --check` across all 6 batches).
+6. Performs a clean `npm ci`, verifies the frontend production build, and runs Jest unit tests (`npm test -- --ci`).
 
 ---
 
