@@ -681,7 +681,7 @@
     "tier": 4,
     "xp": 45,
     "title": "Range Sum Queries",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 77,
@@ -690,7 +690,7 @@
     "tier": 4,
     "xp": 45,
     "title": "Subarray Sum Equals K",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 78,
@@ -699,7 +699,7 @@
     "tier": 4,
     "xp": 45,
     "title": "Matrix Transpose",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 79,
@@ -708,7 +708,7 @@
     "tier": 4,
     "xp": 45,
     "title": "Spiral Order",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 80,
@@ -717,7 +717,7 @@
     "tier": 4,
     "xp": 45,
     "title": "Rotate a Matrix",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 81,
@@ -726,7 +726,7 @@
     "tier": 4,
     "xp": 50,
     "title": "Digit Sum (Recursive)",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 82,
@@ -735,7 +735,7 @@
     "tier": 4,
     "xp": 50,
     "title": "Fibonacci with Memoization",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 83,
@@ -744,7 +744,7 @@
     "tier": 4,
     "xp": 50,
     "title": "Fast Power",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 84,
@@ -753,7 +753,7 @@
     "tier": 4,
     "xp": 50,
     "title": "Binary Strings of Length N",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 85,
@@ -762,7 +762,7 @@
     "tier": 4,
     "xp": 50,
     "title": "Tower of Hanoi",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 86,
@@ -771,7 +771,7 @@
     "tier": 4,
     "xp": 50,
     "title": "Valid Parentheses",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 87,
@@ -780,7 +780,7 @@
     "tier": 4,
     "xp": 50,
     "title": "Next Greater Element",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 88,
@@ -789,7 +789,7 @@
     "tier": 4,
     "xp": 50,
     "title": "Evaluate a Postfix Expression",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 89,
@@ -798,7 +798,7 @@
     "tier": 4,
     "xp": 50,
     "title": "Simulate a Queue",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 90,
@@ -807,7 +807,7 @@
     "tier": 4,
     "xp": 50,
     "title": "Daily Temperatures",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 91,
@@ -816,7 +816,7 @@
     "tier": 4,
     "xp": 55,
     "title": "Count Primes with a Sieve",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 92,
@@ -825,7 +825,7 @@
     "tier": 4,
     "xp": 55,
     "title": "Prime Factorization",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 93,
@@ -834,7 +834,7 @@
     "tier": 4,
     "xp": 55,
     "title": "LCM of an Array",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 94,
@@ -843,7 +843,7 @@
     "tier": 4,
     "xp": 55,
     "title": "Modular Exponentiation",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 95,
@@ -852,7 +852,7 @@
     "tier": 4,
     "xp": 55,
     "title": "Trailing Zeros of a Factorial",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 96,
@@ -861,7 +861,7 @@
     "tier": 4,
     "xp": 60,
     "title": "Greedy Coin Change",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 97,
@@ -870,7 +870,7 @@
     "tier": 4,
     "xp": 60,
     "title": "Activity Selection",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 98,
@@ -879,7 +879,7 @@
     "tier": 4,
     "xp": 60,
     "title": "Jump Game",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 99,
@@ -888,7 +888,7 @@
     "tier": 4,
     "xp": 60,
     "title": "Josephus Problem",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 100,
@@ -897,7 +897,7 @@
     "tier": 4,
     "xp": 60,
     "title": "Gas Station",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 101,
