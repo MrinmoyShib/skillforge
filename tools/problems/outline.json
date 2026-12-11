@@ -906,7 +906,7 @@
     "tier": 5,
     "xp": 80,
     "title": "Integer Square Root",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 102,
@@ -915,7 +915,7 @@
     "tier": 5,
     "xp": 80,
     "title": "Split Array Largest Sum",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 103,
@@ -924,7 +924,7 @@
     "tier": 5,
     "xp": 80,
     "title": "Eating Speed",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 104,
@@ -933,7 +933,7 @@
     "tier": 5,
     "xp": 80,
     "title": "Aggressive Cows",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 105,
@@ -942,7 +942,7 @@
     "tier": 5,
     "xp": 80,
     "title": "Ship Packages in D Days",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 106,
@@ -951,7 +951,7 @@
     "tier": 5,
     "xp": 90,
     "title": "Inorder Traversal",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 107,
@@ -960,7 +960,7 @@
     "tier": 5,
     "xp": 90,
     "title": "Maximum Depth",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 108,
@@ -969,7 +969,7 @@
     "tier": 5,
     "xp": 90,
     "title": "Level Order Traversal",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 109,
@@ -978,7 +978,7 @@
     "tier": 5,
     "xp": 90,
     "title": "Is It a Binary Search Tree?",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 110,
@@ -987,7 +987,7 @@
     "tier": 5,
     "xp": 90,
     "title": "Diameter of a Tree",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 111,
@@ -996,7 +996,7 @@
     "tier": 5,
     "xp": 100,
     "title": "Connected Components",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 112,
@@ -1005,7 +1005,7 @@
     "tier": 5,
     "xp": 100,
     "title": "Number of Islands",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 113,
@@ -1014,7 +1014,7 @@
     "tier": 5,
     "xp": 100,
     "title": "Shortest Path in an Unweighted Graph",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 114,
@@ -1023,7 +1023,7 @@
     "tier": 5,
     "xp": 100,
     "title": "Detect a Cycle in an Undirected Graph",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 115,
@@ -1032,7 +1032,7 @@
     "tier": 5,
     "xp": 100,
     "title": "Bipartite Check",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 116,
@@ -1041,7 +1041,7 @@
     "tier": 5,
     "xp": 110,
     "title": "Dijkstra Shortest Path",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 117,
@@ -1050,7 +1050,7 @@
     "tier": 5,
     "xp": 110,
     "title": "Lexicographically Smallest Topological Order",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 118,
@@ -1059,7 +1059,7 @@
     "tier": 5,
     "xp": 110,
     "title": "Course Schedule",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 119,
@@ -1068,7 +1068,7 @@
     "tier": 5,
     "xp": 110,
     "title": "Cheapest Flight Within K Stops",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 120,
@@ -1077,7 +1077,7 @@
     "tier": 5,
     "xp": 110,
     "title": "All-Pairs Shortest Path Queries",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 121,
@@ -1086,7 +1086,7 @@
     "tier": 5,
     "xp": 110,
     "title": "Union-Find Queries",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 122,
@@ -1095,7 +1095,7 @@
     "tier": 5,
     "xp": 110,
     "title": "Minimum Spanning Tree (Kruskal)",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 123,
@@ -1104,7 +1104,7 @@
     "tier": 5,
     "xp": 110,
     "title": "Redundant Connection",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 124,
@@ -1113,7 +1113,7 @@
     "tier": 5,
     "xp": 110,
     "title": "Largest Component Size",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 125,
@@ -1122,7 +1122,7 @@
     "tier": 5,
     "xp": 110,
     "title": "Connect All Points (Prim)",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 126,
