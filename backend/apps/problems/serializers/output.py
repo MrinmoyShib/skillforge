@@ -30,6 +30,16 @@ class ProblemSiblingOutputSerializer(serializers.Serializer):
     track_name = serializers.CharField(allow_blank=True)
 
 
+class ChapterVideoOutputSerializer(serializers.Serializer):
+    id = serializers.IntegerField()
+    title = serializers.CharField()
+    channel_name = serializers.CharField(allow_blank=True)
+    watch_url = serializers.CharField()
+    start_seconds = serializers.IntegerField()
+    end_seconds = serializers.IntegerField(allow_null=True)
+    language = serializers.CharField(allow_blank=True)
+
+
 class CategoryOutputSerializer(serializers.Serializer):
     id = serializers.IntegerField()
     name = serializers.CharField()
@@ -111,6 +121,7 @@ class ProblemDetailOutputSerializer(serializers.Serializer):
     prev_problem_slug = serializers.CharField(allow_null=True, required=False, default=None)
     next_problem_slug = serializers.CharField(allow_null=True, required=False, default=None)
     siblings = ProblemSiblingOutputSerializer(many=True, required=False, default=list)
+    help_videos = ChapterVideoOutputSerializer(many=True, required=False, default=list)
     created_at = serializers.DateTimeField()
 
 

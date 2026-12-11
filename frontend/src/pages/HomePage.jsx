@@ -117,9 +117,9 @@ export default function HomePage() {
         {/* Announcement Pill */}
         <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-slate-800/80 border border-slate-700/80 text-xs text-slate-300 mb-6 sm:mb-8 backdrop-blur-md shadow-inner max-w-full">
           <span className="flex h-2 w-2 rounded-full bg-cyan-400 animate-ping shrink-0" />
-          <span className="font-semibold text-white">SkillForge v1.1</span>
+          <span className="font-semibold text-white">SkillForge v1.2</span>
           <span className="hidden sm:inline text-slate-500">•</span>
-          <span className="hidden sm:inline">300 Challenges • Python, JavaScript &amp; C++</span>
+          <span className="hidden sm:inline">150 Challenges × 3 Tracks • Python, JavaScript &amp; C++</span>
         </div>
 
         {/* Main Headline */}
@@ -171,7 +171,7 @@ export default function HomePage() {
         {/* Feature badges row */}
         <div className="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 text-slate-400 text-xs font-medium">
           <div className="flex items-center justify-center gap-2">
-            <span className="text-emerald-400">✓</span> 300 Curated Challenges (3 Tracks)
+            <span className="text-emerald-400">✓</span> 150 Curated Challenges × 3 Tracks
           </div>
           <div className="flex items-center justify-center gap-2">
             <span className="text-emerald-400">✓</span> Judge0 Isolated Sandboxes
@@ -265,7 +265,7 @@ export default function HomePage() {
                   <span>🎉</span> Problem Mastered!
                 </div>
                 <p className="text-[11px] text-slate-400 mt-1">
-                  Awarded +50 XP on {currentSample.name}. Level progress: 450 / 500 XP to Level 4.
+                  Awarded +50 XP on {currentSample.name}. Level progress: 450 / 825 XP to Specialist.
                 </p>
               </div>
             </div>
@@ -283,7 +283,7 @@ export default function HomePage() {
             Choose Your Preferred Tech Track
           </p>
           <p className="text-slate-400 text-sm mt-2 max-w-xl mx-auto">
-            Each track contains 100 progressive problems calibrated from beginner fundamentals to grandmaster system challenges.
+            Each track contains 150 progressive problems across 30 chapters, calibrated from beginner fundamentals to expert algorithms.
           </p>
         </div>
 
@@ -293,7 +293,7 @@ export default function HomePage() {
             <div className="flex items-center justify-between mb-4">
               <span className="text-3xl">🐍</span>
               <span className="px-2.5 py-1 rounded-full text-xs font-bold font-mono bg-yellow-500/10 text-yellow-400 border border-yellow-500/30">
-                100 Problems
+                150 Problems
               </span>
             </div>
             <h3 className="text-xl font-bold text-white mb-2 group-hover:text-yellow-300 transition">Python 3 Track</h3>
@@ -301,9 +301,9 @@ export default function HomePage() {
               Data structures, algorithms, list comprehensions, generators, and clean idiomatic code. Ideal for backend engineers, data science, and technical interviews.
             </p>
             <div className="text-xs text-slate-400 font-mono space-y-1">
-              <div>• Level 1-2: Math, strings, hash tables</div>
-              <div>• Level 3-4: DFS/BFS, heaps, intervals</div>
-              <div>• Level 5: Dynamic programming, hard graphs</div>
+              <div>• Beginner (b01–b10): I/O, loops, strings, lists</div>
+              <div>• Intermediate (i01–i10): Search, hashing, recursion</div>
+              <div>• Expert (e01–e10): Trees, graphs, DP, heaps</div>
             </div>
           </div>
 
@@ -312,7 +312,7 @@ export default function HomePage() {
             <div className="flex items-center justify-between mb-4">
               <span className="text-3xl">🟨</span>
               <span className="px-2.5 py-1 rounded-full text-xs font-bold font-mono bg-amber-500/10 text-amber-400 border border-amber-500/30">
-                100 Problems
+                150 Problems
               </span>
             </div>
             <h3 className="text-xl font-bold text-white mb-2 group-hover:text-amber-300 transition">JavaScript Track</h3>
@@ -320,9 +320,9 @@ export default function HomePage() {
               Modern ES6+, functional algorithms, closures, asynchronous logic, and web-oriented data transformations for full-stack and frontend specialists.
             </p>
             <div className="text-xs text-slate-400 font-mono space-y-1">
-              <div>• Level 1-2: Array methods, objects, recursion</div>
-              <div>• Level 3-4: Sliding window, trees, queues</div>
-              <div>• Level 5: Advanced memoization &amp; DP</div>
+              <div>• Beginner (b01–b10): Control flow, arrays, functions</div>
+              <div>• Intermediate (i01–i10): Maps/Sets, sliding window</div>
+              <div>• Expert (e01–e10): Graphs, greedy, memoization &amp; DP</div>
             </div>
           </div>
 
@@ -331,7 +331,7 @@ export default function HomePage() {
             <div className="flex items-center justify-between mb-4">
               <span className="text-3xl">⚡</span>
               <span className="px-2.5 py-1 rounded-full text-xs font-bold font-mono bg-blue-500/10 text-blue-400 border border-blue-500/30">
-                100 Problems
+                150 Problems
               </span>
             </div>
             <h3 className="text-xl font-bold text-white mb-2 group-hover:text-blue-300 transition">C++ Track</h3>
@@ -339,9 +339,9 @@ export default function HomePage() {
               High-performance systems programming, STL algorithms, memory layouts, pointer manipulation, and competitive programming mastery.
             </p>
             <div className="text-xs text-slate-400 font-mono space-y-1">
-              <div>• Level 1-2: Vectors, pointers, fast I/O</div>
-              <div>• Level 3-4: Binary search trees, graph theory</div>
-              <div>• Level 5: Bitmask DP, shortest paths</div>
+              <div>• Beginner (b01–b10): I/O, arrays, functions</div>
+              <div>• Intermediate (i01–i10): STL sort, unordered_map, stacks</div>
+              <div>• Expert (e01–e10): Bitmask DP, Dijkstra, Fenwick trees</div>
             </div>
           </div>
         </div>
@@ -400,39 +400,39 @@ export default function HomePage() {
           <div>
             <span className="text-xs uppercase tracking-widest font-bold text-indigo-400">Structured Path</span>
             <h2 className="text-2xl sm:text-3xl font-black text-white mt-1">
-              300 Progressive Coding Challenges
+              450 Progressive Challenges (150 Per Track)
             </h2>
           </div>
           <p className="text-sm text-slate-400 max-w-md">
-            Difficulty ramps gradually so beginners can start confidently while advanced developers can tackle hard graphs and dynamic programming.
+            Difficulty ramps gradually across 30 chapters so beginners can start confidently while advanced developers tackle hard graphs and dynamic programming.
           </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           <div className="p-5 rounded-xl bg-slate-950 border border-slate-800">
-            <span className="text-emerald-400 text-xs font-bold font-mono">Level 1 • 60 Problems</span>
-            <h4 className="text-base font-bold text-white mt-2">Apprentice</h4>
-            <p className="text-xs text-slate-400 mt-2">Variables, I/O, conditionals, arithmetic, basic loops across Python, JS &amp; C++.</p>
+            <span className="text-emerald-400 text-xs font-bold font-mono">Beginner I • 25 Challenges</span>
+            <h4 className="text-base font-bold text-white mt-2">Chapters b01–b05</h4>
+            <p className="text-xs text-slate-400 mt-2">First output, variables, user input, arithmetic, conditionals, and loops.</p>
           </div>
           <div className="p-5 rounded-xl bg-slate-950 border border-slate-800">
-            <span className="text-emerald-400 text-xs font-bold font-mono">Level 2 • 60 Problems</span>
-            <h4 className="text-base font-bold text-white mt-2">Scout</h4>
-            <p className="text-xs text-slate-400 mt-2">Two-pointers, hash maps, prefix sums, binary search, basic strings.</p>
+            <span className="text-emerald-400 text-xs font-bold font-mono">Beginner II • 25 Challenges</span>
+            <h4 className="text-base font-bold text-white mt-2">Chapters b06–b10</h4>
+            <p className="text-xs text-slate-400 mt-2">Strings, lists and arrays, nested loop patterns, functions, and practice mixes.</p>
           </div>
           <div className="p-5 rounded-xl bg-slate-950 border border-slate-800">
-            <span className="text-cyan-400 text-xs font-bold font-mono">Level 3 • 60 Problems</span>
-            <h4 className="text-base font-bold text-white mt-2">Craftsman</h4>
-            <p className="text-xs text-slate-400 mt-2">Sliding window, intervals, stacks, queues, backtracking, basic DP.</p>
+            <span className="text-amber-400 text-xs font-bold font-mono">Intermediate I • 25 Challenges</span>
+            <h4 className="text-base font-bold text-white mt-2">Chapters i01–i05</h4>
+            <p className="text-xs text-slate-400 mt-2">Binary search, sorting, string algorithms, hash maps/sets, and two pointers.</p>
           </div>
           <div className="p-5 rounded-xl bg-slate-950 border border-slate-800">
-            <span className="text-indigo-400 text-xs font-bold font-mono">Level 4 • 60 Problems</span>
-            <h4 className="text-base font-bold text-white mt-2">Architect</h4>
-            <p className="text-xs text-slate-400 mt-2">Trees, BST, graph BFS/DFS, topological sort, heaps, LCS.</p>
+            <span className="text-amber-400 text-xs font-bold font-mono">Intermediate II • 25 Challenges</span>
+            <h4 className="text-base font-bold text-white mt-2">Chapters i06–i10</h4>
+            <p className="text-xs text-slate-400 mt-2">Prefix sums, 2D grids, recursion, stacks, queues, number theory, and greedy.</p>
           </div>
           <div className="p-5 rounded-xl bg-slate-950 border border-slate-800">
-            <span className="text-amber-400 text-xs font-bold font-mono">Level 5 • 60 Problems</span>
-            <h4 className="text-base font-bold text-white mt-2">Grandmaster</h4>
-            <p className="text-xs text-slate-400 mt-2">Bitmask DP, shortest path algorithms, hard graphs, advanced data structures.</p>
+            <span className="text-rose-400 text-xs font-bold font-mono">Expert • 50 Challenges</span>
+            <h4 className="text-base font-bold text-white mt-2">Chapters e01–e10</h4>
+            <p className="text-xs text-slate-400 mt-2">Binary trees, graph traversal, shortest paths, Union-Find, DP, heaps, and tries.</p>
           </div>
         </div>
       </section>

@@ -133,3 +133,75 @@ jobs:
       - name: Run Frontend Tests with Coverage
         working-directory: frontend
         run: npm test -- --ci --coverage
+
+  # ============================================================================
+  # 3. Curriculum Verification: Reference Solutions & Generated Batch JSON
+  # ============================================================================
+  verify-challenges:
+    name: Verify Curriculum Challenges
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Codebase
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Verify Toolchain Availability
+        run: |
+          python --version
+          node --version
+          g++ --version
+
+      - name: Run Challenge Build Tool Unit Tests
+        run: |
+          pip install pytest
+          pytest tools/problems/test_build.py -v
+
+      - name: Verify All Specs Match Committed Batch JSON
+        run: |
+          set -e
+          for spec in tools/problems/specs/batch*.py; do
+            echo "Verifying $spec..."
+            python tools/problems/build.py "$spec" --check
+          done
+
+  verify-challenges-legacy-runtimes:
+    name: Verify Legacy Runtime Compatibility (Optional)
+    runs-on: ubuntu-22.04
+    continue-on-error: true
+
+    steps:
+      - name: Checkout Codebase
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.8
+        id: py38
+        continue-on-error: true
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.8'
+
+      - name: Set up Node.js 12
+        id: node12
+        continue-on-error: true
+        uses: actions/setup-node@v7
+        with:
+          node-version: '12'
+
+      - name: Verify Reference Solutions on Legacy Runtimes
+        if: steps.py38.outcome == 'success' && steps.node12.outcome == 'success'
+        run: |
+          set -e
+          for spec in tools/problems/specs/batch*.py; do
+            echo "Legacy runtime check: $spec..."
+            python tools/problems/build.py "$spec" --check
+          done

@@ -5,7 +5,7 @@ from typing import Any, Dict, Optional
 
 from django.db.models import Count, Q, QuerySet
 
-from ..models import Category, Chapter, Problem, Tag, TestCase
+from ..models import Category, Chapter, ChapterVideo, Problem, Tag, TestCase
 
 
 def problem_list(*, filters: Optional[Dict[str, Any]] = None, is_admin: bool = False) -> QuerySet[Problem]:
@@ -95,7 +95,27 @@ def problem_get_by_slug(*, slug: str, is_admin: bool = False) -> Optional[Proble
     else:
         problem.siblings = []
 
+    problem.help_videos = help_videos_for_problem(problem)
+
     return problem
+
+
+def help_videos_for_problem(problem: Problem) -> list[ChapterVideo]:
+    """
+    Returns active tutorial videos for the problem's chapter matching its language
+    or language-neutral, ordered language-specific first.
+    """
+    if not problem.chapter_id:
+        return []
+
+    videos = list(
+        ChapterVideo.objects.filter(
+            chapter_id=problem.chapter_id,
+            is_active=True,
+        ).filter(Q(language=problem.language) | Q(language=ChapterVideo.LANGUAGE_ALL))
+    )
+    videos.sort(key=lambda v: (0 if v.language == problem.language else 1, v.order, v.id))
+    return videos
 
 
 def problem_get_by_id(*, problem_id: int) -> Optional[Problem]:

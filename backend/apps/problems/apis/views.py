@@ -1,15 +1,18 @@
 """
 Public API views for browsing and retrieving coding problems.
 """
+from django.db.models import F
 from drf_spectacular.utils import extend_schema
 from rest_framework import status
 from rest_framework.exceptions import NotFound
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
+from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
 from apps.core.pagination import StandardPagination
 
+from ..models import ChapterVideo
 from ..selectors.problem_selectors import (
     category_list,
     chapter_list_for_track,
@@ -135,4 +138,27 @@ class TagListAPI(APIView):
         tags = tag_list()
         serializer = TagOutputSerializer(tags, many=True)
         return Response(serializer.data, status=status.HTTP_200_OK)
+
+
+class ChapterVideoReportAPI(APIView):
+    """
+    Allows authenticated learners to report a broken chapter help video link.
+    """
+    permission_classes = [IsAuthenticated]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'video_report'
+
+    @extend_schema(
+        summary="Report Broken Chapter Video",
+        description="Increments report_count for an active chapter video.",
+        responses={200: {'type': 'object'}},
+    )
+    def post(self, request, video_id):
+        updated = ChapterVideo.objects.filter(id=video_id, is_active=True).update(
+            report_count=F('report_count') + 1
+        )
+        if not updated:
+            raise NotFound("Chapter video not found.")
+        video = ChapterVideo.objects.only('id', 'report_count').get(id=video_id)
+        return Response({'id': video.id, 'report_count': video.report_count}, status=status.HTTP_200_OK)
 

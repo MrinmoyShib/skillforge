@@ -456,7 +456,7 @@
     "tier": 3,
     "xp": 30,
     "title": "Linear Search",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 52,
@@ -465,7 +465,7 @@
     "tier": 3,
     "xp": 30,
     "title": "Binary Search",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 53,
@@ -474,7 +474,7 @@
     "tier": 3,
     "xp": 30,
     "title": "Count Occurrences",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 54,
@@ -483,7 +483,7 @@
     "tier": 3,
     "xp": 30,
     "title": "Smallest and Largest",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 55,
@@ -492,7 +492,7 @@
     "tier": 3,
     "xp": 30,
     "title": "Remove Duplicates from Sorted Array",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 56,
@@ -501,7 +501,7 @@
     "tier": 3,
     "xp": 35,
     "title": "Sort the Numbers",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 57,
@@ -510,7 +510,7 @@
     "tier": 3,
     "xp": 35,
     "title": "Bubble Sort Swaps",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 58,
@@ -519,7 +519,7 @@
     "tier": 3,
     "xp": 35,
     "title": "Merge Two Sorted Arrays",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 59,
@@ -528,7 +528,7 @@
     "tier": 3,
     "xp": 35,
     "title": "Median of an Array",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 60,
@@ -537,7 +537,7 @@
     "tier": 3,
     "xp": 35,
     "title": "K-th Smallest Element",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 61,
@@ -546,7 +546,7 @@
     "tier": 3,
     "xp": 35,
     "title": "Valid Anagram",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 62,
@@ -555,7 +555,7 @@
     "tier": 3,
     "xp": 35,
     "title": "Longest Word in a Sentence",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 63,
@@ -564,7 +564,7 @@
     "tier": 3,
     "xp": 35,
     "title": "Caesar Cipher",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 64,
@@ -573,7 +573,7 @@
     "tier": 3,
     "xp": 35,
     "title": "Run-Length Encoding",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 65,
@@ -582,7 +582,7 @@
     "tier": 3,
     "xp": 35,
     "title": "Longest Common Prefix",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 66,
@@ -591,7 +591,7 @@
     "tier": 3,
     "xp": 40,
     "title": "Pair With Given Sum",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 67,
@@ -600,7 +600,7 @@
     "tier": 3,
     "xp": 40,
     "title": "First Non-Repeating Character",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 68,
@@ -609,7 +609,7 @@
     "tier": 3,
     "xp": 40,
     "title": "Most Frequent Element",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 69,
@@ -618,7 +618,7 @@
     "tier": 3,
     "xp": 40,
     "title": "Count Distinct Elements",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 70,
@@ -627,7 +627,7 @@
     "tier": 3,
     "xp": 40,
     "title": "Isomorphic Strings",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 71,
@@ -636,7 +636,7 @@
     "tier": 3,
     "xp": 45,
     "title": "Two Sum on a Sorted Array",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 72,
@@ -645,7 +645,7 @@
     "tier": 3,
     "xp": 45,
     "title": "Maximum Sum of K Consecutive Elements",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 73,
@@ -654,7 +654,7 @@
     "tier": 3,
     "xp": 45,
     "title": "Longest Substring Without Repeats",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 74,
@@ -663,7 +663,7 @@
     "tier": 3,
     "xp": 45,
     "title": "Container With Most Water",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 75,
@@ -672,7 +672,7 @@
     "tier": 3,
     "xp": 45,
     "title": "Move Zeroes to the End",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 76,
@@ -681,7 +681,7 @@
     "tier": 4,
     "xp": 45,
     "title": "Range Sum Queries",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 77,
@@ -690,7 +690,7 @@
     "tier": 4,
     "xp": 45,
     "title": "Subarray Sum Equals K",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 78,
@@ -699,7 +699,7 @@
     "tier": 4,
     "xp": 45,
     "title": "Matrix Transpose",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 79,
@@ -708,7 +708,7 @@
     "tier": 4,
     "xp": 45,
     "title": "Spiral Order",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 80,
@@ -717,7 +717,7 @@
     "tier": 4,
     "xp": 45,
     "title": "Rotate a Matrix",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 81,
@@ -726,7 +726,7 @@
     "tier": 4,
     "xp": 50,
     "title": "Digit Sum (Recursive)",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 82,
@@ -735,7 +735,7 @@
     "tier": 4,
     "xp": 50,
     "title": "Fibonacci with Memoization",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 83,
@@ -744,7 +744,7 @@
     "tier": 4,
     "xp": 50,
     "title": "Fast Power",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 84,
@@ -753,7 +753,7 @@
     "tier": 4,
     "xp": 50,
     "title": "Binary Strings of Length N",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 85,
@@ -762,7 +762,7 @@
     "tier": 4,
     "xp": 50,
     "title": "Tower of Hanoi",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 86,
@@ -771,7 +771,7 @@
     "tier": 4,
     "xp": 50,
     "title": "Valid Parentheses",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 87,
@@ -780,7 +780,7 @@
     "tier": 4,
     "xp": 50,
     "title": "Next Greater Element",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 88,
@@ -789,7 +789,7 @@
     "tier": 4,
     "xp": 50,
     "title": "Evaluate a Postfix Expression",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 89,
@@ -798,7 +798,7 @@
     "tier": 4,
     "xp": 50,
     "title": "Simulate a Queue",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 90,
@@ -807,7 +807,7 @@
     "tier": 4,
     "xp": 50,
     "title": "Daily Temperatures",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 91,
@@ -816,7 +816,7 @@
     "tier": 4,
     "xp": 55,
     "title": "Count Primes with a Sieve",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 92,
@@ -825,7 +825,7 @@
     "tier": 4,
     "xp": 55,
     "title": "Prime Factorization",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 93,
@@ -834,7 +834,7 @@
     "tier": 4,
     "xp": 55,
     "title": "LCM of an Array",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 94,
@@ -843,7 +843,7 @@
     "tier": 4,
     "xp": 55,
     "title": "Modular Exponentiation",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 95,
@@ -852,7 +852,7 @@
     "tier": 4,
     "xp": 55,
     "title": "Trailing Zeros of a Factorial",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 96,
@@ -861,7 +861,7 @@
     "tier": 4,
     "xp": 60,
     "title": "Greedy Coin Change",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 97,
@@ -870,7 +870,7 @@
     "tier": 4,
     "xp": 60,
     "title": "Activity Selection",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 98,
@@ -879,7 +879,7 @@
     "tier": 4,
     "xp": 60,
     "title": "Jump Game",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 99,
@@ -888,7 +888,7 @@
     "tier": 4,
     "xp": 60,
     "title": "Josephus Problem",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 100,
@@ -897,7 +897,7 @@
     "tier": 4,
     "xp": 60,
     "title": "Gas Station",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 101,
@@ -906,7 +906,7 @@
     "tier": 5,
     "xp": 80,
     "title": "Integer Square Root",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 102,
@@ -915,7 +915,7 @@
     "tier": 5,
     "xp": 80,
     "title": "Split Array Largest Sum",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 103,
@@ -924,7 +924,7 @@
     "tier": 5,
     "xp": 80,
     "title": "Eating Speed",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 104,
@@ -933,7 +933,7 @@
     "tier": 5,
     "xp": 80,
     "title": "Aggressive Cows",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 105,
@@ -942,7 +942,7 @@
     "tier": 5,
     "xp": 80,
     "title": "Ship Packages in D Days",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 106,
@@ -951,7 +951,7 @@
     "tier": 5,
     "xp": 90,
     "title": "Inorder Traversal",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 107,
@@ -960,7 +960,7 @@
     "tier": 5,
     "xp": 90,
     "title": "Maximum Depth",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 108,
@@ -969,7 +969,7 @@
     "tier": 5,
     "xp": 90,
     "title": "Level Order Traversal",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 109,
@@ -978,7 +978,7 @@
     "tier": 5,
     "xp": 90,
     "title": "Is It a Binary Search Tree?",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 110,
@@ -987,7 +987,7 @@
     "tier": 5,
     "xp": 90,
     "title": "Diameter of a Tree",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 111,
@@ -996,7 +996,7 @@
     "tier": 5,
     "xp": 100,
     "title": "Connected Components",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 112,
@@ -1005,7 +1005,7 @@
     "tier": 5,
     "xp": 100,
     "title": "Number of Islands",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 113,
@@ -1014,7 +1014,7 @@
     "tier": 5,
     "xp": 100,
     "title": "Shortest Path in an Unweighted Graph",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 114,
@@ -1023,7 +1023,7 @@
     "tier": 5,
     "xp": 100,
     "title": "Detect a Cycle in an Undirected Graph",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 115,
@@ -1032,7 +1032,7 @@
     "tier": 5,
     "xp": 100,
     "title": "Bipartite Check",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 116,
@@ -1041,7 +1041,7 @@
     "tier": 5,
     "xp": 110,
     "title": "Dijkstra Shortest Path",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 117,
@@ -1050,7 +1050,7 @@
     "tier": 5,
     "xp": 110,
     "title": "Lexicographically Smallest Topological Order",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 118,
@@ -1059,7 +1059,7 @@
     "tier": 5,
     "xp": 110,
     "title": "Course Schedule",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 119,
@@ -1068,7 +1068,7 @@
     "tier": 5,
     "xp": 110,
     "title": "Cheapest Flight Within K Stops",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 120,
@@ -1077,7 +1077,7 @@
     "tier": 5,
     "xp": 110,
     "title": "All-Pairs Shortest Path Queries",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 121,
@@ -1086,7 +1086,7 @@
     "tier": 5,
     "xp": 110,
     "title": "Union-Find Queries",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 122,
@@ -1095,7 +1095,7 @@
     "tier": 5,
     "xp": 110,
     "title": "Minimum Spanning Tree (Kruskal)",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 123,
@@ -1104,7 +1104,7 @@
     "tier": 5,
     "xp": 110,
     "title": "Redundant Connection",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 124,
@@ -1113,7 +1113,7 @@
     "tier": 5,
     "xp": 110,
     "title": "Largest Component Size",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 125,
@@ -1122,7 +1122,7 @@
     "tier": 5,
     "xp": 110,
     "title": "Connect All Points (Prim)",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 126,
@@ -1131,7 +1131,7 @@
     "tier": 5,
     "xp": 110,
     "title": "Climbing Stairs",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 127,
@@ -1140,7 +1140,7 @@
     "tier": 5,
     "xp": 110,
     "title": "House Robber",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 128,
@@ -1149,7 +1149,7 @@
     "tier": 5,
     "xp": 110,
     "title": "Minimum Coins",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 129,
@@ -1158,7 +1158,7 @@
     "tier": 5,
     "xp": 110,
     "title": "Longest Increasing Subsequence",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 130,
@@ -1167,7 +1167,7 @@
     "tier": 5,
     "xp": 110,
     "title": "Maximum Subarray Sum",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 131,
@@ -1176,7 +1176,7 @@
     "tier": 5,
     "xp": 125,
     "title": "0/1 Knapsack",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 132,
@@ -1185,7 +1185,7 @@
     "tier": 5,
     "xp": 125,
     "title": "Longest Common Subsequence",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 133,
@@ -1194,7 +1194,7 @@
     "tier": 5,
     "xp": 125,
     "title": "Edit Distance",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 134,
@@ -1203,7 +1203,7 @@
     "tier": 5,
     "xp": 125,
     "title": "Grid Paths With Obstacles",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 135,
@@ -1212,7 +1212,7 @@
     "tier": 5,
     "xp": 125,
     "title": "Equal Subset Sum Partition",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 136,
@@ -1221,7 +1221,7 @@
     "tier": 5,
     "xp": 130,
     "title": "All Subsets",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 137,
@@ -1230,7 +1230,7 @@
     "tier": 5,
     "xp": 130,
     "title": "All Permutations",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 138,
@@ -1239,7 +1239,7 @@
     "tier": 5,
     "xp": 130,
     "title": "N-Queens Count",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 139,
@@ -1248,7 +1248,7 @@
     "tier": 5,
     "xp": 130,
     "title": "Combination Sum",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 140,
@@ -1257,7 +1257,7 @@
     "tier": 5,
     "xp": 130,
     "title": "Traveling Salesman (Bitmask)",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 141,
@@ -1266,7 +1266,7 @@
     "tier": 5,
     "xp": 130,
     "title": "K-th Largest Element",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 142,
@@ -1275,7 +1275,7 @@
     "tier": 5,
     "xp": 130,
     "title": "Merge Intervals",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 143,
@@ -1284,7 +1284,7 @@
     "tier": 5,
     "xp": 130,
     "title": "Meeting Rooms II",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 144,
@@ -1293,7 +1293,7 @@
     "tier": 5,
     "xp": 130,
     "title": "Sliding Window Maximum",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 145,
@@ -1302,7 +1302,7 @@
     "tier": 5,
     "xp": 130,
     "title": "Running Median",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 146,
@@ -1311,7 +1311,7 @@
     "tier": 5,
     "xp": 150,
     "title": "KMP Pattern Search",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 147,
@@ -1320,7 +1320,7 @@
     "tier": 5,
     "xp": 150,
     "title": "Longest Palindromic Substring",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 148,
@@ -1329,7 +1329,7 @@
     "tier": 5,
     "xp": 150,
     "title": "Prefix Count with a Trie",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 149,
@@ -1338,7 +1338,7 @@
     "tier": 5,
     "xp": 150,
     "title": "Fenwick Tree Range Sum",
-    "status": "planned"
+    "status": "ready"
   },
   {
     "global_order": 150,
@@ -1347,6 +1347,6 @@
     "tier": 5,
     "xp": 150,
     "title": "Trapping Rain Water",
-    "status": "planned"
+    "status": "ready"
   }
 ]
