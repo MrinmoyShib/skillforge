@@ -136,12 +136,16 @@ class TestImportChapterVideosCommand:
         assert vid.title == 'Updated Title'
 
 
-def test_committed_chapter_videos_csv_template():
+def test_committed_chapter_videos_csv_data():
     assert CSV_TEMPLATE.exists()
     with CSV_TEMPLATE.open('r', encoding='utf-8', newline='') as fh:
         rows = list(csv.DictReader(fh))
     assert len(rows) == 58
-    assert all(row['youtube_url'] == '' for row in rows)
+    for row in rows:
+        youtube_id, _ = parse_youtube_url(row['youtube_url'])
+        assert len(youtube_id) == 11
+        assert row['channel_name'].strip()
+        assert row['video_title'].strip()
     lang_specific = [r for r in rows if r['language'] in ('python', 'javascript', 'cpp')]
     lang_neutral = [r for r in rows if r['language'] == '']
     assert len(lang_specific) == 42
