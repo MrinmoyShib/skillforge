@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2026-12-11
+
+### Breaking Changes
+- **Replaced legacy problem set:** Removed the old 100-challenge (`seed_problems`, `level1.py`–`level5.py`, `catalog.py`, `DifficultyXPConfig`) catalog and replaced it via `seed_challenges --replace --yes` with a structured 150-challenge curriculum across 30 chapters and 3 tracks (450 `Problem` rows).
+- **Rebalanced XP and Mastery Levels:** Updated level thresholds (`0 / 150 / 300 / 825 / 1,750 / 3,050 / 5,500 XP`), problem XP rewards (`10–150 XP`, totaling `8,725 XP` per track), and achievement thresholds.
+
+### Added
+- **Curriculum Data Model & Ordering:** Added `Chapter`, `Problem.chapter`, `Problem.display_order`, `Problem.base_slug`, blank-input `TestCase.input_data` support, and migrations with `base_slug` backfill.
+- **150 Verified Challenges (`batch01`–`batch06`):** Authored 50 Beginner (`b01`–`b10`), 50 Intermediate (`i01`–`i10`), and 50 Expert (`e01`–`e10`) challenges with 930 unique test cases (2,790 `TestCase` rows across Python, JavaScript, and C++), including large performance tests and brute-force separation checks in Tier 5.
+- **Cross-Language Toolchain & CI (`tools/problems`):** Added `build.py` verifying Python 3.8, Node 12, and C++17 parity and runtime limits, `outline.json`, `test_build.py`, `generate_curriculum_docs.py` + `docs/curriculum.md`, and the `verify-challenges` GitHub Actions job.
+- **Learner Roadmap & I/O Guide:** Added `GET /api/v1/problems/chapters/?track=...`, prev/next/sibling links on problem detail, public `/learn/:track` RoadmapPage, `/guide/input-output` switcher guide, stage labels helper (`tiers.js`), and `localStorage`-backed track-first `ProblemsPage`.
+- **Chapter Help Videos:** Added `ChapterVideo` model/admin, `parse_youtube_url`, `import_chapter_videos` command, 58-row `backend/data/chapter_videos.csv` template, `help_videos` serialization, throttled broken-link reporting endpoint, and `HelpVideosButton` modal UI.
+- **New Achievements:** Added **Chapter Complete** and **Track Master** achievements in `seed_achievements` and the achievement engine.
+
+### Changed
+- Renamed legacy "Master" stage references to "Expert" across dashboard APIs and frontend views.
+- Updated `DevFallbackEngine` and `Judge0Engine` to handle empty-stdin zero-input beginner problems cleanly.
+- Updated `README.md` and `docs/architecture.md` for SkillForge v2.0.0.
+
 ## [1.1.0] - 2026-09-19
 
 ### Security

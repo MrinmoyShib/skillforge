@@ -13,6 +13,9 @@ This document records the key architectural decisions made for SkillForge, inclu
 5. [Separate Docker Compose Stacks](#5-separate-docker-compose-stacks)
 6. [JavaScript (Not TypeScript)](#6-javascript-not-typescript)
 7. [Tailwind CSS v4](#7-tailwind-css-v4)
+8. [Chapter-Based Curriculum & Independent Language Tracks](#8-chapter-based-curriculum--independent-language-tracks)
+9. [Cross-Language Spec Verification Toolchain](#9-cross-language-spec-verification-toolchain)
+10. [Curated Chapter Help Videos](#10-curated-chapter-help-videos)
 
 ---
 
@@ -221,8 +224,44 @@ docker/
 - Tailwind v4 is newer, so community resources (tutorials, Stack Overflow answers) still primarily reference v3 syntax.
 - Some v3 plugins may not yet be compatible.
 
-**Alternatives considered:**
+- **Alternatives considered:**
 
 - Tailwind v3 — battle-tested, but the config-heavy approach is unnecessary boilerplate.
 - CSS Modules — good isolation, but verbose for rapid prototyping and lacks the utility-first speed.
 - shadcn/ui — considered for component primitives; may be adopted later for complex UI elements (modals, dropdowns) but not as the base styling system.
+
+---
+
+## 8. Chapter-Based Curriculum & Independent Language Tracks
+
+**Decision:** Model the curriculum as 30 ordered `Chapter` records (10 per stage: `beginner`, `intermediate`, `expert`, 5 challenges each) shared across three independent `Category` language tracks (`python`, `javascript`, `cpp`), linked via `Problem.chapter`, `Problem.display_order` (`1..150`), and `Problem.base_slug`.
+
+**Why:**
+
+- **Guided progression:** Learners follow a clear `/learn/:track` roadmap and track-first `/problems` catalog rather than browsing 450 ungrouped problems across mixed languages.
+- **Independent language mastery:** Each `(base_slug, track)` pair is its own `Problem` row, letting a learner build independent solve history and XP in Python, JavaScript, or C++ while still linking to sibling tracks via `base_slug`.
+- **Stage clarity:** Learner UI maps numeric `challenge_level` values (`1–5`) via `frontend/src/utils/tiers.js` into plain stage names (`Beginner`, `Intermediate`, `Expert`).
+
+---
+
+## 9. Cross-Language Spec Verification Toolchain
+
+**Decision:** Author all 150 challenges as Python spec modules in `tools/problems/specs/batch01.py`–`batch06.py`, build `backend/apps/problems/data/challenges/batch*.json` via `tools/problems/build.py` (standard library only), and gate PRs with `build.py --check` in `.github/workflows/ci.yml`.
+
+**Why:**
+
+- **Guaranteed multi-language parity:** `build.py` compiles and runs the Python, JavaScript, and C++17 reference solutions against every test case and rejects any discrepancy after trailing-whitespace normalization (`norm()`).
+- **Judge0 CE compatibility:** `compat_errors()` parses Python solutions and starters against Python `3.8` AST and blocks ES2020+ syntax missing in `Node.js 12`, preventing runtime surprises inside Judge0 containers.
+- **Performance separation:** Optional `brute` Python solutions in Expert batches (`e01–e10`) must time out (`> 10s`) on the large test case while reference solutions complete in `<= 1.5s`.
+
+---
+
+## 10. Curated Chapter Help Videos
+
+**Decision:** Store chapter-level YouTube tutorial references in `ChapterVideo` (identified by 11-character `youtube_id`, `start_seconds`, optional `end_seconds`, and blank or track-specific `language`), import them via `import_chapter_videos` from `backend/data/chapter_videos.csv`, construct `watch_url` strictly on the server, and open them via external links (`target="_blank" rel="noopener noreferrer"`) inside `HelpVideosButton`.
+
+**Why:**
+
+- **Zero CSP relaxation & zero embedded tracking:** Opening YouTube in a new tab avoids embedded `<iframe>` CSP exceptions while crediting the channel and jumping directly to the relevant chapter timestamp (`m:ss`).
+- **Safety:** `parse_youtube_url` rejects any non-YouTube domain or malformed video ID, and unverified URLs are never stored verbatim in the database.
+- **Moderation feedback:** Authenticated learners can flag broken links through the throttled `POST /api/v1/problems/videos/<id>/report/` endpoint (`video_report: 10/minute`).
