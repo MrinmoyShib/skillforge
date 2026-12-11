@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Category, Chapter, Problem, Tag, TestCase
+from .models import Category, Chapter, ChapterVideo, Problem, Tag, TestCase
 
 
 @admin.register(Chapter)
@@ -10,6 +10,24 @@ class ChapterAdmin(admin.ModelAdmin):
     search_fields = ('title', 'slug', 'summary')
     prepopulated_fields = {'slug': ('title',)}
     ordering = ('order', 'id')
+
+
+@admin.register(ChapterVideo)
+class ChapterVideoAdmin(admin.ModelAdmin):
+    list_display = (
+        'chapter',
+        'language',
+        'title',
+        'channel_name',
+        'is_active',
+        'report_count',
+        'start_seconds',
+        'order',
+    )
+    list_select_related = ('chapter',)
+    list_filter = ('language', 'is_active', 'chapter')
+    search_fields = ('title', 'channel_name', 'youtube_id', 'chapter__title', 'chapter__slug')
+    ordering = ('chapter__order', 'language', 'order', 'id')
 
 
 class TestCaseInline(admin.TabularInline):

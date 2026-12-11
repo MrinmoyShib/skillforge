@@ -119,6 +119,7 @@ REST_FRAMEWORK = {
         'user': '60/minute',
         'auth': '10/minute',
         'submissions': '30/minute',
+        'video_report': '10/minute',
     }
 }
 

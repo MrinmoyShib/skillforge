@@ -21,5 +21,9 @@ export const problemService = {
   getChapters: async (track = 'python') => {
     return await axiosClient.get(ENDPOINTS.CHAPTERS, { params: { track } });
   },
+
+  reportBrokenVideo: async (videoId) => {
+    return await axiosClient.post(ENDPOINTS.VIDEO_REPORT(videoId));
+  },
 };
 

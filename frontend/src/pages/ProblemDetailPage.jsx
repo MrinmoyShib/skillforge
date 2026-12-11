@@ -8,6 +8,7 @@ import { getLanguageInfo } from '../utils/languageUtils';
 import Spinner from '../components/feedback/Spinner';
 import { useToast } from '../components/feedback/Toast';
 import { DifficultyBadge } from '../components/ui';
+import HelpVideosButton from '../components/problems/HelpVideosButton';
 import { getStageLabel } from '../utils/tiers';
 
 const getDefaultStarterCode = (language) => {
@@ -257,8 +258,9 @@ export default function ProblemDetailPage() {
           </div>
         </div>
 
-        {/* Right Controls: Previous / Next + Tab Toggle */}
+        {/* Right Controls: Help Videos + Previous / Next + Tab Toggle */}
         <div className="flex flex-wrap items-center gap-3 self-start sm:self-auto">
+          <HelpVideosButton videos={problem.help_videos} canReport={Boolean(user)} />
           <div className="flex items-center gap-1.5">
             {problem.prev_problem_slug ? (
               <Link
