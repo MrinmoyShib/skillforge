@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [2.0.0] - 2026-12-11
+## [1.2.0] - 2026-12-11
 
 ### Breaking Changes
 - **Replaced legacy problem set:** Removed the old 100-challenge (`seed_problems`, `level1.py`–`level5.py`, `catalog.py`, `DifficultyXPConfig`) catalog and replaced it via `seed_challenges --replace --yes` with a structured 150-challenge curriculum across 30 chapters and 3 tracks (450 `Problem` rows).
@@ -22,7 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Renamed legacy "Master" stage references to "Expert" across dashboard APIs and frontend views.
 - Updated `DevFallbackEngine` and `Judge0Engine` to handle empty-stdin zero-input beginner problems cleanly.
-- Updated `README.md` and `docs/architecture.md` for SkillForge v2.0.0.
+- Updated `README.md` and `docs/architecture.md` for SkillForge v1.2.0.
 
 ## [1.1.0] - 2026-09-19
 

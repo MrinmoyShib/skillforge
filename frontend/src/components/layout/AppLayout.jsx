@@ -103,8 +103,16 @@ export default function AppLayout() {
                   title="View your public developer portfolio"
                   className="flex items-center gap-2 group hover:opacity-90 transition-opacity"
                 >
-                  <div className="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center text-white text-xs font-bold ring-2 ring-indigo-400/30 group-hover:ring-cyan-400/50 transition-all">
-                    {(user.profile?.display_name || user.username || 'U')[0].toUpperCase()}
+                  <div className="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center text-white text-xs font-bold ring-2 ring-indigo-400/30 group-hover:ring-cyan-400/50 transition-all overflow-hidden">
+                    {user.profile?.avatar_url ? (
+                      <img
+                        src={user.profile.avatar_url}
+                        alt={user.profile?.display_name || user.username}
+                        className="w-full h-full object-cover object-top"
+                      />
+                    ) : (
+                      (user.profile?.display_name || user.username || 'U')[0].toUpperCase()
+                    )}
                   </div>
                   <span className="hidden lg:inline text-sm font-medium text-slate-200 group-hover:text-white">
                     {user.profile?.display_name || user.username}
