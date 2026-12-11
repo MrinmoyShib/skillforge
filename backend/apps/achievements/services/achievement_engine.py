@@ -6,6 +6,7 @@ import logging
 from django.db import transaction
 from django.db.models import Count
 
+from apps.problems.models import Problem
 from apps.progress.models import ActivityLog, UserProgress
 from apps.progress.services.progress_services import award_profile_xp
 
@@ -40,13 +41,38 @@ def check_and_grant_achievements(user) -> list[Achievement]:
         streak_days = profile.current_streak_days
         current_level = profile.current_level
 
-        # Category solves map: {category_id: solved_count}
+        # Category totals and user solves map: {category_id: count}
+        cat_totals = {
+            item['category_id']: item['total']
+            for item in Problem.objects.filter(is_published=True)
+            .values('category_id')
+            .annotate(total=Count('id'))
+        }
         cat_counts = (
             UserProgress.objects.filter(user=user, solved=True, problem__is_published=True)
             .values('problem__category_id')
             .annotate(count=Count('id'))
         )
         category_solves_map = {item['problem__category_id']: item['count'] for item in cat_counts}
+
+        # Chapter-in-track totals and user solves map: {(chapter_id, category_id): count}
+        chapter_totals = {
+            (item['chapter_id'], item['category_id']): item['total']
+            for item in Problem.objects.filter(is_published=True, chapter__isnull=False)
+            .values('chapter_id', 'category_id')
+            .annotate(total=Count('id'))
+        }
+        chapter_solved = {
+            (item['problem__chapter_id'], item['problem__category_id']): item['count']
+            for item in UserProgress.objects.filter(
+                user=user,
+                solved=True,
+                problem__is_published=True,
+                problem__chapter__isnull=False,
+            )
+            .values('problem__chapter_id', 'problem__category_id')
+            .annotate(count=Count('id'))
+        }
 
         bonus_xp_total = 0
 
@@ -67,6 +93,16 @@ def check_and_grant_achievements(user) -> list[Achievement]:
             elif ach.criteria_type == Achievement.CriteriaType.CATEGORY_SOLVE:
                 cat_solved = category_solves_map.get(ach.criteria_category_id, 0)
                 eligible = cat_solved >= ach.criteria_value
+            elif ach.criteria_type == Achievement.CriteriaType.CHAPTER_COMPLETE:
+                eligible = any(
+                    total >= ach.criteria_value and total > 0 and chapter_solved.get(key, 0) >= total
+                    for key, total in chapter_totals.items()
+                )
+            elif ach.criteria_type == Achievement.CriteriaType.TRACK_COMPLETE:
+                eligible = any(
+                    total >= ach.criteria_value and total > 0 and category_solves_map.get(cat_id, 0) >= total
+                    for cat_id, total in cat_totals.items()
+                )
 
             if eligible:
                 user_achievements_to_create.append(UserAchievement(user=user, achievement=ach))

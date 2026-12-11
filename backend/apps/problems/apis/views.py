@@ -12,13 +12,15 @@ from apps.core.pagination import StandardPagination
 
 from ..selectors.problem_selectors import (
     category_list,
+    chapter_list_for_track,
     problem_get_by_slug,
     problem_list,
     tag_list,
 )
-from ..serializers.input import ProblemFilterInputSerializer
+from ..serializers.input import ChapterListInputSerializer, ProblemFilterInputSerializer
 from ..serializers.output import (
     CategoryOutputSerializer,
+    ChapterProgressOutputSerializer,
     ProblemDetailOutputSerializer,
     ProblemListOutputSerializer,
     TagOutputSerializer,
@@ -88,6 +90,33 @@ class CategoryListAPI(APIView):
     def get(self, request):
         categories = category_list()
         serializer = CategoryOutputSerializer(categories, many=True)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
+
+class ChapterListAPI(APIView):
+    """
+    Lists curriculum chapters for a track with problem totals and per-user solved progress.
+    """
+    permission_classes = [AllowAny]
+
+    @extend_schema(
+        summary="List Track Chapters",
+        description="Returns chapters in curriculum order with totals and authenticated user progress for the requested track.",
+        parameters=[ChapterListInputSerializer],
+        responses={200: ChapterProgressOutputSerializer(many=True)}
+    )
+    def get(self, request):
+        input_serializer = ChapterListInputSerializer(data=request.query_params)
+        input_serializer.is_valid(raise_exception=True)
+
+        chapters = chapter_list_for_track(
+            track_slug=input_serializer.validated_data['track'],
+            user=request.user,
+        )
+        if chapters is None:
+            raise NotFound("Track not found.")
+
+        serializer = ChapterProgressOutputSerializer(chapters, many=True)
         return Response(serializer.data, status=status.HTTP_200_OK)
 
 

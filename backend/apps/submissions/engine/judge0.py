@@ -114,8 +114,8 @@ class Judge0Engine(AbstractExecutionEngine):
         return {
             "source_code": _b64_encode(source_code),
             "language_id": lang_id,
-            "stdin": _b64_encode(stdin),
-            "expected_output": _b64_encode(expected_output.strip()),
+            "stdin": _b64_encode(stdin or ""),
+            "expected_output": _b64_encode((expected_output or "").strip()),
             "cpu_time_limit": time_limit,
             "wall_time_limit": time_limit * 2,
             "memory_limit": memory_limit,

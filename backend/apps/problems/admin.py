@@ -1,6 +1,15 @@
 from django.contrib import admin
 
-from .models import Category, DifficultyXPConfig, Problem, Tag, TestCase
+from .models import Category, Chapter, Problem, Tag, TestCase
+
+
+@admin.register(Chapter)
+class ChapterAdmin(admin.ModelAdmin):
+    list_display = ('order', 'title', 'slug', 'stage', 'challenge_level')
+    list_filter = ('stage', 'challenge_level')
+    search_fields = ('title', 'slug', 'summary')
+    prepopulated_fields = {'slug': ('title',)}
+    ordering = ('order', 'id')
 
 
 class TestCaseInline(admin.TabularInline):
@@ -11,10 +20,23 @@ class TestCaseInline(admin.TabularInline):
 
 @admin.register(Problem)
 class ProblemAdmin(admin.ModelAdmin):
-    list_display = ('title', 'language', 'difficulty', 'challenge_level', 'category', 'xp_reward', 'is_published', 'created_at')
-    list_select_related = ('category',)
-    list_filter = ('language', 'difficulty', 'challenge_level', 'category', 'is_published')
-    search_fields = ('title', 'description', 'slug')
+    list_display = (
+        'title',
+        'language',
+        'difficulty',
+        'challenge_level',
+        'chapter',
+        'display_order',
+        'base_slug',
+        'category',
+        'xp_reward',
+        'is_published',
+        'created_at',
+    )
+    list_select_related = ('category', 'chapter')
+    list_filter = ('language', 'difficulty', 'challenge_level', 'chapter', 'category', 'is_published')
+    search_fields = ('title', 'description', 'slug', 'base_slug')
+    ordering = ('display_order', 'id')
     prepopulated_fields = {'slug': ('title',)}
     filter_horizontal = ('tags',)
     inlines = [TestCaseInline]
@@ -46,9 +68,4 @@ class TestCaseAdmin(admin.ModelAdmin):
     list_display = ('id', 'problem', 'is_sample', 'order')
     list_select_related = ('problem',)
     list_filter = ('is_sample', 'problem')
-
-
-@admin.register(DifficultyXPConfig)
-class DifficultyXPConfigAdmin(admin.ModelAdmin):
-    list_display = ('difficulty', 'xp_reward')
 
