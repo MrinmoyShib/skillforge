@@ -281,11 +281,11 @@ def _make_trie_large():
 
 
 def _make_fenwick_large():
-    n, q = 8000, 8000
+    n, q = 20000, 10000
     arr = _rand_ints(n, -1000, 1000)
     ops = []
     for _ in range(q):
-        if _rng.random() < 0.25:
+        if _rng.random() < 0.15:
             ops.append(f'ADD {_rng.randint(1, n)} {_rng.randint(-500, 500)}')
         else:
             ops.append(f'SUM 1 {n - _rng.randint(0, 50)}')
@@ -293,12 +293,12 @@ def _make_fenwick_large():
 
 
 _large_rob = _rand_ints(10000, 0, 1000)
-_large_lis = _rand_ints(16000, -100000, 100000)
+_large_lis = _rand_ints(20000, -100000, 100000)
 _large_kadane = _rand_ints(18000, -1000, 1000)
 _large_coins = '50 10000\n' + ' '.join(str(x) for x in sorted(_rng.sample(range(1, 400), 50)))
 _large_str_800a = ''.join(_rng.choice('abcd') for _ in range(700))
 _large_str_800b = ''.join(_rng.choice('abcd') for _ in range(700))
-_large_window = f'20000 8000\n' + ' '.join(str(x) for x in _rand_ints(20000, -100000, 100000))
+_large_window = f'35000 17500\n' + ' '.join(str(x) for x in _rand_ints(35000, -100000, 100000))
 _large_rain = _rand_ints(18000, 0, 10000)
 
 PROBLEMS = [
@@ -634,7 +634,7 @@ P('kth-largest-element', 'K-th Largest Element', 'e09-heaps-and-intervals', 141,
   'Given `n` integers and an integer `k` (`1 <= k <= n`), find the **`k`-th largest** element in sorted descending order (counting duplicates).',
   'Line 1: two integers `n` and `k`.\nLine 2: `n` integers.',
   'One integer: the `k`-th largest value.',
-  '1 <= k <= n <= 2 * 10^4\n-10^9 <= nums[i] <= 10^9',
+  '1 <= k <= n <= 5 * 10^4\n-10^9 <= nums[i] <= 10^9',
   [],
   [
       '6 2\n3 2 1 5 6 4',
@@ -700,7 +700,7 @@ P('sliding-window-maximum', 'Sliding Window Maximum', 'e09-heaps-and-intervals',
   'Given `n` integers and window size `k`, slide a window of width `k` from left to right and output the **maximum element** in every window using a monotonic deque in `O(n)` time.',
   'Line 1: two integers `n` and `k`.\nLine 2: `n` integers.',
   'One line with `n - k + 1` space-separated window maxima.',
-  '1 <= k <= n <= 2 * 10^4\n-10^9 <= nums[i] <= 10^9',
+  '1 <= k <= n <= 5 * 10^4\n-10^9 <= nums[i] <= 10^9',
   [],
   [
       '8 3\n1 3 -1 -3 5 3 6 7',
@@ -810,7 +810,7 @@ P('fenwick-tree-range-sum', 'Fenwick Tree Range Sum', 'e10-advanced-strings-and-
   'Maintain an array of `n` integers (1-indexed from `1` to `n`) under `q` point-update and range-sum queries using a **Fenwick Tree (Binary Indexed Tree)**:\n- `ADD idx val`: add `val` to element `idx`\n- `SUM l r`: print the sum `a[l] + a[l + 1] + ... + a[r]`',
   'Line 1: two integers `n` and `q`.\nLine 2: `n` initial integers.\nNext `q` lines: either `ADD idx val` or `SUM l r`.',
   'One line per `SUM` query.',
-  '1 <= n, q <= 10^4\n1 <= idx <= n\n1 <= l <= r <= n\n-10^6 <= a[i], val <= 10^6',
+  '1 <= n, q <= 2 * 10^4\n1 <= idx <= n\n1 <= l <= r <= n\n-10^6 <= a[i], val <= 10^6',
   [],
   [
       '5 4\n1 2 3 4 5\nSUM 2 4\nADD 3 10\nSUM 1 5\nSUM 3 3',

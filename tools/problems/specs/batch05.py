@@ -396,11 +396,11 @@ def _make_apsp_large():
 
 
 def _make_dsu_queries_large():
-    n, q = 10000, 10000
+    n, q = 50000, 12000
     lines = [f'{n} {q}']
-    for i in range(8500):
+    for i in range(11000):
         lines.append(f'UNION {i + 1} {i + 2}')
-    for _ in range(1500):
+    for _ in range(1000):
         u = _rng.randint(1, n)
         v = _rng.randint(1, n)
         lines.append(f'CONNECTED {u} {v}')
@@ -871,7 +871,7 @@ P('union-find-queries', 'Union-Find Queries', 'e05-union-find-and-mst', 121, 110
   'Maintain `n` elements (`1` to `n`), initially each in its own singleton set, and process `q` queries:\n- `UNION u v`: merge the sets containing `u` and `v` (produces no output)\n- `CONNECTED u v`: print `Yes` if `u` and `v` belong to the same set, otherwise `No`',
   'Line 1: two integers `n` and `q`.\nNext `q` lines: either `UNION u v` or `CONNECTED u v`.',
   'One line (`Yes` or `No`) per `CONNECTED` query.',
-  '1 <= n, q <= 10^4\n1 <= u, v <= n',
+  '1 <= n, q <= 5 * 10^4\n1 <= u, v <= n',
   [],
   [
       '5 6\nCONNECTED 1 2\nUNION 1 2\nUNION 2 3\nCONNECTED 1 3\nCONNECTED 3 4\nUNION 4 5',
