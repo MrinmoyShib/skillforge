@@ -3,7 +3,6 @@ import { Link } from 'react-router';
 import { dashboardService } from '../services/api/dashboardService';
 import { useAuth } from '../context/AuthContext';
 import { getLanguageInfo } from '../utils/languageUtils';
-import { getStageLabel } from '../utils/tiers';
 import Spinner from '../components/feedback/Spinner';
 
 export default function DashboardPage() {
@@ -111,8 +110,8 @@ export default function DashboardPage() {
               Welcome back, {stats.display_name}!
             </h1>
             <p className="text-slate-400 text-xs sm:text-sm mt-2 max-w-xl leading-relaxed">
-              SkillForge features 150 structured challenges per language across Python, JavaScript, and C++.
-              Master programming from Beginner foundations to Expert algorithms.
+              SkillForge now features 100 curated challenges across Python, JavaScript, and C++.
+              Master algorithms from Beginner foundations to Grandmaster complexity with zero duplicate problems.
             </p>
           </div>
 
@@ -280,7 +279,7 @@ export default function DashboardPage() {
                           {cat.name}
                         </h3>
                         <p className="text-xs text-slate-400">
-                          {cat.name.replace(' Track', '')} {cat.solved_problems} / {cat.total_problems}
+                          {cat.total_problems} Curated Challenges
                         </p>
                       </div>
                     </div>
@@ -530,7 +529,7 @@ export default function DashboardPage() {
                           +{prob.xp_reward} XP
                         </span>
                         <span className="text-[10px] text-slate-400 font-mono">
-                          {getStageLabel(prob.challenge_level)}
+                          Tier {prob.challenge_level}
                         </span>
                       </div>
                       <Link

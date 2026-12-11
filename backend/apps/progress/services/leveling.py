@@ -7,12 +7,12 @@ from ..models import LevelRequirement
 
 DEFAULT_LEVELS = [
     (1, 0, "Apprentice"),
-    (2, 150, "Junior Coder"),
-    (3, 300, "Practitioner"),
-    (4, 825, "Specialist"),
-    (5, 1750, "Architect"),
-    (6, 3050, "Grandmaster"),
-    (7, 5500, "Legend"),
+    (2, 100, "Junior Coder"),
+    (3, 250, "Practitioner"),
+    (4, 500, "Specialist"),
+    (5, 1000, "Architect"),
+    (6, 1750, "Grandmaster"),
+    (7, 2750, "Legend"),
 ]
 
 

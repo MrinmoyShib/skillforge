@@ -25,15 +25,6 @@ class Command(BaseCommand):
                 "icon": "⚔️",
                 "criteria_type": Achievement.CriteriaType.FIRST_SOLVE,
                 "criteria_value": 1,
-                "xp_bonus": 15,
-            },
-            {
-                "name": "Chapter Complete",
-                "slug": "chapter-complete",
-                "description": "Complete all 5 challenges in any curriculum chapter.",
-                "icon": "📘",
-                "criteria_type": Achievement.CriteriaType.CHAPTER_COMPLETE,
-                "criteria_value": 5,
                 "xp_bonus": 25,
             },
             {
@@ -43,34 +34,25 @@ class Command(BaseCommand):
                 "icon": "🔥",
                 "criteria_type": Achievement.CriteriaType.STREAK_DAYS,
                 "criteria_value": 3,
-                "xp_bonus": 25,
+                "xp_bonus": 50,
             },
             {
                 "name": "Problem Solver",
                 "slug": "problem-solver",
-                "description": "Solve 10 coding challenges across SkillForge.",
+                "description": "Successfully master 5 unique coding challenges.",
                 "icon": "💡",
                 "criteria_type": Achievement.CriteriaType.PROBLEMS_COUNT,
-                "criteria_value": 10,
-                "xp_bonus": 25,
+                "criteria_value": 5,
+                "xp_bonus": 50,
             },
             {
                 "name": "Algorithm Apprentice",
                 "slug": "algorithm-apprentice",
-                "description": "Solve 25 coding challenges across the platform.",
+                "description": "Master 10 coding challenges across the platform.",
                 "icon": "🧠",
                 "criteria_type": Achievement.CriteriaType.PROBLEMS_COUNT,
-                "criteria_value": 25,
-                "xp_bonus": 50,
-            },
-            {
-                "name": "Halfway Explorer",
-                "slug": "halfway-explorer",
-                "description": "Solve 75 coding challenges across the platform.",
-                "icon": "🧭",
-                "criteria_type": Achievement.CriteriaType.PROBLEMS_COUNT,
-                "criteria_value": 75,
-                "xp_bonus": 75,
+                "criteria_value": 10,
+                "xp_bonus": 100,
             },
             {
                 "name": "Rising Star",
@@ -79,25 +61,16 @@ class Command(BaseCommand):
                 "icon": "⭐",
                 "criteria_type": Achievement.CriteriaType.LEVEL_REACHED,
                 "criteria_value": 2,
-                "xp_bonus": 25,
+                "xp_bonus": 50,
             },
             {
-                "name": "Track Architect",
+                "name": "Master Architect",
                 "slug": "master-architect",
-                "description": "Reach Level 5 (Architect) in the 150-challenge curriculum.",
+                "description": "Reach Level 5 (Architect) by mastering hard challenges.",
                 "icon": "👑",
                 "criteria_type": Achievement.CriteriaType.LEVEL_REACHED,
                 "criteria_value": 5,
-                "xp_bonus": 75,
-            },
-            {
-                "name": "Track Master",
-                "slug": "track-master",
-                "description": "Complete all 150 challenges in any single language track.",
-                "icon": "🏅",
-                "criteria_type": Achievement.CriteriaType.TRACK_COMPLETE,
-                "criteria_value": 150,
-                "xp_bonus": 100,
+                "xp_bonus": 200,
             },
         ]
 
@@ -105,36 +78,36 @@ class Command(BaseCommand):
             achievements_data.append({
                 "name": "Python Pioneer",
                 "slug": "python-pioneer",
-                "description": "Solve 25 challenges in the Python Track.",
+                "description": "Master 2 challenges in the Python Track.",
                 "icon": "🐍",
                 "criteria_type": Achievement.CriteriaType.CATEGORY_SOLVE,
-                "criteria_value": 25,
+                "criteria_value": 2,
                 "criteria_category": py_cat,
-                "xp_bonus": 40,
+                "xp_bonus": 50,
             })
 
         if js_cat:
             achievements_data.append({
                 "name": "JavaScript Ninja",
                 "slug": "javascript-ninja",
-                "description": "Solve 25 challenges in the JavaScript Track.",
+                "description": "Master 2 challenges in the JavaScript Track.",
                 "icon": "🟨",
                 "criteria_type": Achievement.CriteriaType.CATEGORY_SOLVE,
-                "criteria_value": 25,
+                "criteria_value": 2,
                 "criteria_category": js_cat,
-                "xp_bonus": 40,
+                "xp_bonus": 50,
             })
 
         if cpp_cat:
             achievements_data.append({
                 "name": "C++ Systems Veteran",
                 "slug": "cpp-veteran",
-                "description": "Solve 25 challenges in the C++ Track.",
+                "description": "Master 2 challenges in the C++ Track.",
                 "icon": "⚡",
                 "criteria_type": Achievement.CriteriaType.CATEGORY_SOLVE,
-                "criteria_value": 25,
+                "criteria_value": 2,
                 "criteria_category": cpp_cat,
-                "xp_bonus": 40,
+                "xp_bonus": 50,
             })
 
         created_count = 0

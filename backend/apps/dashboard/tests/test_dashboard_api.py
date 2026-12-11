@@ -2,7 +2,7 @@ import pytest
 from rest_framework.test import APIClient
 
 from apps.accounts.models import User, UserProfile
-from apps.problems.models import Category, Problem
+from apps.problems.models import Category, DifficultyXPConfig, Problem
 from apps.progress.services.progress_services import record_problem_solved
 
 
@@ -24,6 +24,7 @@ def student_user(db):
 
 @pytest.fixture
 def setup_catalog(db):
+    DifficultyXPConfig.objects.get_or_create(difficulty="easy", defaults={"xp_reward": 50})
     cat_arrays, _ = Category.objects.get_or_create(name="Arrays", slug="arrays", display_order=1)
     cat_strings, _ = Category.objects.get_or_create(name="Strings", slug="strings", display_order=2)
 
@@ -49,9 +50,9 @@ def setup_catalog(db):
         title="String Problem 1",
         slug="string-prob-1",
         description="First string problem",
-        difficulty="hard",
+        difficulty="easy",
         category=cat_strings,
-        challenge_level=5,
+        challenge_level=1,
         is_published=True
     )
     return {"cat_arrays": cat_arrays, "cat_strings": cat_strings, "prob1": prob1, "prob2": prob2, "prob3": prob3}
@@ -104,15 +105,6 @@ class TestDashboardAPI:
         assert arrays_mastery["remaining_problems"] == 1
         assert arrays_mastery["xp_earned"] == 50
         assert arrays_mastery["mastery_percent"] == 50.0
-        assert arrays_mastery["beginner_total"] == 2
-        assert arrays_mastery["beginner_solved"] == 1
-        assert arrays_mastery["expert_total"] == 0
-        assert "master_total" not in arrays_mastery
-        assert "master_solved" not in arrays_mastery
-
-        strings_mastery = next(c for c in data["category_mastery"] if c["slug"] == "strings")
-        assert strings_mastery["expert_total"] == 1
-        assert strings_mastery["expert_solved"] == 0
 
         # Check recommended problems no longer contains prob1
         rec_ids = [p["id"] for p in data["recommended_problems"]]

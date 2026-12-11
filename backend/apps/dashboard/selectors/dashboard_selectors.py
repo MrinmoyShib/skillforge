@@ -33,7 +33,7 @@ def get_aggregated_dashboard_data(user) -> dict:
         total=Count('id'),
         beginner_total=Count('id', filter=Q(challenge_level__in=[1, 2])),
         intermediate_total=Count('id', filter=Q(challenge_level__in=[3, 4])),
-        expert_total=Count('id', filter=Q(challenge_level=5)),
+        master_total=Count('id', filter=Q(challenge_level=5)),
         total_xp=Sum('xp_reward'),
     )
     track_stats_map = {item['category_id']: item for item in track_stats_qs}
@@ -44,7 +44,7 @@ def get_aggregated_dashboard_data(user) -> dict:
         solved=Count('id'),
         beginner_solved=Count('id', filter=Q(problem__challenge_level__in=[1, 2])),
         intermediate_solved=Count('id', filter=Q(problem__challenge_level__in=[3, 4])),
-        expert_solved=Count('id', filter=Q(problem__challenge_level=5)),
+        master_solved=Count('id', filter=Q(problem__challenge_level=5)),
         xp_earned=Sum('xp_awarded'),
     )
     solved_stats_map = {item['problem__category_id']: item for item in solved_stats_qs}
@@ -76,8 +76,8 @@ def get_aggregated_dashboard_data(user) -> dict:
         intermediate_total = track.get('intermediate_total', 0)
         intermediate_solved = solved_stat.get('intermediate_solved', 0)
 
-        expert_total = track.get('expert_total', 0)
-        expert_solved = solved_stat.get('expert_solved', 0)
+        master_total = track.get('master_total', 0)
+        master_solved = solved_stat.get('master_solved', 0)
 
         xp_earned = solved_stat.get('xp_earned', 0) or 0
         total_xp = track.get('total_xp', 0) or 0
@@ -99,8 +99,8 @@ def get_aggregated_dashboard_data(user) -> dict:
             "beginner_solved": beginner_solved,
             "intermediate_total": intermediate_total,
             "intermediate_solved": intermediate_solved,
-            "expert_total": expert_total,
-            "expert_solved": expert_solved,
+            "master_total": master_total,
+            "master_solved": master_solved,
             "next_unsolved_slug": next_unsolved.slug if next_unsolved else None,
         })
 

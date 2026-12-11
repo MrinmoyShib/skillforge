@@ -17,9 +17,5 @@ export const problemService = {
   getTags: async () => {
     return await axiosClient.get(ENDPOINTS.TAGS);
   },
-
-  getChapters: async (track = 'python') => {
-    return await axiosClient.get(ENDPOINTS.CHAPTERS, { params: { track } });
-  },
 };
 

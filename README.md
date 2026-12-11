@@ -208,13 +208,9 @@ docker exec -it skillforge-django python manage.py migrate
 # Seed default Admin and Student accounts
 docker exec -it skillforge-django python manage.py seed_dev_users
 
-# Seed progression levels, curriculum chapters/challenges, achievements, and projects
-docker exec -it skillforge-django python manage.py seed_levels
-docker exec -it skillforge-django python manage.py seed_challenges --replace --yes
-docker exec -it skillforge-django python manage.py seed_achievements
-docker exec -it skillforge-django python manage.py seed_projects
+# Seed all 300 problems and 1,200 test cases
+docker exec -it skillforge-django python manage.py seed_problems
 ```
-*(To wipe a local dev database completely and start fresh instead of `--replace`, run `docker compose -f docker/docker-compose.yml down -v` and bring the stack back up.)*
 
 ---
 

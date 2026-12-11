@@ -29,7 +29,7 @@ class AdminProblemViewSet(viewsets.ModelViewSet):
     permission_classes = [IsAdminUser]
 
     def get_queryset(self):
-        qs = Problem.objects.select_related('category', 'chapter').prefetch_related('tags', 'test_cases').annotate(
+        qs = Problem.objects.select_related('category').prefetch_related('tags', 'test_cases').annotate(
             test_cases_count=Count('test_cases', distinct=True),
             solves_count=Count('progress_records', filter=Q(progress_records__solved=True), distinct=True)
         )
@@ -150,7 +150,7 @@ class AdminProblemViewSet(viewsets.ModelViewSet):
             serializer.is_valid(raise_exception=True)
             tc = TestCase.objects.create(
                 problem=problem,
-                input_data=serializer.validated_data.get('input_data', '') or '',
+                input_data=serializer.validated_data.get('input_data', ''),
                 expected_output=serializer.validated_data.get('expected_output', ''),
                 is_sample=serializer.validated_data.get('is_sample', False),
                 order=serializer.validated_data.get('order', 1),

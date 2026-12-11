@@ -13,8 +13,6 @@ class Achievement(models.Model):
         CATEGORY_SOLVE = 'CATEGORY_SOLVE', 'Problems Solved in Category'
         STREAK_DAYS = 'STREAK_DAYS', 'Daily Streak Days'
         LEVEL_REACHED = 'LEVEL_REACHED', 'Skill Level Milestone'
-        CHAPTER_COMPLETE = 'CHAPTER_COMPLETE', 'Chapter Complete'
-        TRACK_COMPLETE = 'TRACK_COMPLETE', 'Track Master'
 
     name = models.CharField(max_length=128, unique=True)
     slug = models.SlugField(max_length=128, unique=True)

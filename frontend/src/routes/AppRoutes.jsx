@@ -13,8 +13,6 @@ const RegisterPage = React.lazy(() => import('../pages/RegisterPage'));
 const DashboardPage = React.lazy(() => import('../pages/DashboardPage'));
 const ProblemsPage = React.lazy(() => import('../pages/ProblemsPage'));
 const ProblemDetailPage = React.lazy(() => import('../pages/ProblemDetailPage'));
-const RoadmapPage = React.lazy(() => import('../pages/RoadmapPage'));
-const InputOutputGuidePage = React.lazy(() => import('../pages/InputOutputGuidePage'));
 const ProjectsPage = React.lazy(() => import('../pages/ProjectsPage'));
 const ProjectWorkspacePage = React.lazy(() => import('../pages/ProjectWorkspacePage'));
 const PortfolioPage = React.lazy(() => import('../pages/PortfolioPage'));
@@ -41,9 +39,6 @@ const router = createBrowserRouter([
       { path: "register", element: <RegisterPage /> },
       { path: "problems", element: <ProblemsPage /> },
       { path: "problems/:slug", element: <ProblemDetailPage /> },
-      { path: "learn", element: <RoadmapPage /> },
-      { path: "learn/:track", element: <RoadmapPage /> },
-      { path: "guide/input-output", element: <InputOutputGuidePage /> },
       { path: "projects", element: <ProjectsPage /> },
       { path: "projects/:slug", element: <ProjectWorkspacePage /> },
       { path: "portfolio/:username", element: <PortfolioPage /> },

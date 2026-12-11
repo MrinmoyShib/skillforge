@@ -1,11 +1,10 @@
 import pytest
-from django.core.management import call_command
 from rest_framework.test import APIClient
 
 from apps.accounts.models import User, UserProfile
 from apps.achievements.models import Achievement, UserAchievement
 from apps.achievements.services.achievement_engine import check_and_grant_achievements
-from apps.problems.models import Category, Chapter, Problem
+from apps.problems.models import Category, DifficultyXPConfig, Problem
 from apps.progress.services.progress_services import record_problem_solved
 
 
@@ -54,6 +53,7 @@ def seed_achievements_fixture(db):
 
 @pytest.fixture
 def sample_problem(db):
+    DifficultyXPConfig.objects.get_or_create(difficulty="easy", defaults={"xp_reward": 50})
     category, _ = Category.objects.get_or_create(name="Logic", slug="logic")
     return Problem.objects.create(
         title="Ach Test Problem",
@@ -106,19 +106,19 @@ class TestAchievementsAPI:
 
     def test_achievement_bonus_xp_recalculates_level_and_logs_level_up(self, student_user, seed_achievements_fixture):
         from apps.progress.models import ActivityLog
-        # User starts at 135 XP (Level 1, threshold for Level 2 is 150)
-        student_user.profile.total_xp = 135
+        # User starts at 80 XP (Level 1, threshold for Level 2 is 100)
+        student_user.profile.total_xp = 80
         student_user.profile.current_level = 1
         student_user.profile.problems_solved_count = 1
         student_user.profile.save()
 
-        # Grant first-blood (awards 25 XP bonus -> total 160 XP -> crosses into Level 2)
+        # Grant first-blood (awards 25 XP bonus -> total 105 XP -> crosses into Level 2)
         granted = check_and_grant_achievements(student_user)
         assert len(granted) == 1
         assert granted[0].slug == "first-blood"
 
         student_user.profile.refresh_from_db()
-        assert student_user.profile.total_xp == 160
+        assert student_user.profile.total_xp == 105
         assert student_user.profile.current_level == 2
 
         # Verify ActivityLog has LEVEL_UP
@@ -128,79 +128,4 @@ class TestAchievementsAPI:
         ).first()
         assert level_up_log is not None
         assert "Level 2" in level_up_log.description
-
-    def test_seed_achievements_thresholds_and_modest_xp_bonuses(self, db):
-        Category.objects.get_or_create(slug="python", defaults={"name": "Python Track", "display_order": 1})
-        Category.objects.get_or_create(slug="javascript", defaults={"name": "JavaScript Track", "display_order": 2})
-        Category.objects.get_or_create(slug="cpp", defaults={"name": "C++ Track", "display_order": 3})
-
-        call_command("seed_achievements")
-
-        chapter_ach = Achievement.objects.get(slug="chapter-complete")
-        assert chapter_ach.name == "Chapter Complete"
-        assert chapter_ach.criteria_type == Achievement.CriteriaType.CHAPTER_COMPLETE
-        assert chapter_ach.criteria_value == 5
-
-        track_ach = Achievement.objects.get(slug="track-master")
-        assert track_ach.name == "Track Master"
-        assert track_ach.criteria_type == Achievement.CriteriaType.TRACK_COMPLETE
-        assert track_ach.criteria_value == 150
-
-        # Ensure no single achievement bonus can skip a level (smallest gap is 150 XP)
-        for ach in Achievement.objects.all():
-            assert ach.xp_bonus < 150
-
-    def test_chapter_complete_and_track_master_unlock(self, student_user):
-        py_cat, _ = Category.objects.get_or_create(slug="python", defaults={"name": "Python Track", "display_order": 1})
-        ch = Chapter.objects.create(
-            slug="b01-first-output",
-            title="First Output",
-            stage=Chapter.STAGE_BEGINNER,
-            order=1,
-            summary="First output.",
-            challenge_level=1,
-        )
-        Achievement.objects.create(
-            name="Chapter Complete",
-            slug="chapter-complete",
-            description="Finish a chapter.",
-            criteria_type=Achievement.CriteriaType.CHAPTER_COMPLETE,
-            criteria_value=5,
-            xp_bonus=25,
-        )
-        Achievement.objects.create(
-            name="Track Master",
-            slug="track-master",
-            description="Finish a track.",
-            criteria_type=Achievement.CriteriaType.TRACK_COMPLETE,
-            criteria_value=5,
-            xp_bonus=50,
-        )
-
-        probs = [
-            Problem.objects.create(
-                title=f"P{i}",
-                slug=f"py-p{i}",
-                base_slug=f"p{i}",
-                description="desc",
-                difficulty="easy",
-                challenge_level=1,
-                display_order=i,
-                chapter=ch,
-                category=py_cat,
-                language="python",
-                xp_reward=10,
-                is_published=True,
-            )
-            for i in range(1, 6)
-        ]
-
-        for prob in probs[:4]:
-            record_problem_solved(user=student_user, problem=prob, submission=None)
-        assert not UserAchievement.objects.filter(user=student_user, achievement__slug="chapter-complete").exists()
-        assert not UserAchievement.objects.filter(user=student_user, achievement__slug="track-master").exists()
-
-        record_problem_solved(user=student_user, problem=probs[4], submission=None)
-        assert UserAchievement.objects.filter(user=student_user, achievement__slug="chapter-complete").exists()
-        assert UserAchievement.objects.filter(user=student_user, achievement__slug="track-master").exists()
 

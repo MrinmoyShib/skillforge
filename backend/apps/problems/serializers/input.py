@@ -3,11 +3,7 @@ Input serializers for filtering, creating, and updating coding problems.
 """
 from rest_framework import serializers
 
-from ..models import Category, Chapter, Problem, Tag
-
-
-class ChapterListInputSerializer(serializers.Serializer):
-    track = serializers.SlugField(required=False, default='python', help_text="Track/category slug")
+from ..models import Category, Problem, Tag
 
 
 class ProblemFilterInputSerializer(serializers.Serializer):
@@ -16,23 +12,14 @@ class ProblemFilterInputSerializer(serializers.Serializer):
     level = serializers.IntegerField(min_value=1, max_value=5, required=False)
     search = serializers.CharField(required=False, max_length=100)
     ordering = serializers.ChoiceField(
-        choices=[
-            'display_order',
-            '-display_order',
-            'challenge_level',
-            '-challenge_level',
-            'xp_reward',
-            '-xp_reward',
-            'created_at',
-            '-created_at',
-        ],
-        default='display_order',
+        choices=['challenge_level', '-challenge_level', 'xp_reward', '-xp_reward', 'created_at', '-created_at'],
+        default='challenge_level',
         required=False
     )
 
 
 class TestCaseCreateInputSerializer(serializers.Serializer):
-    input_data = serializers.CharField(required=False, allow_blank=True, default='')
+    input_data = serializers.CharField(allow_blank=True, default='')
     expected_output = serializers.CharField()
     is_sample = serializers.BooleanField(default=False)
     order = serializers.IntegerField(default=0)
@@ -47,12 +34,9 @@ class TestCaseUpdateInputSerializer(serializers.Serializer):
 
 class ProblemCreateInputSerializer(serializers.Serializer):
     title = serializers.CharField(max_length=255)
-    base_slug = serializers.SlugField(max_length=255, required=False, allow_blank=True, default='')
     description = serializers.CharField()
     difficulty = serializers.ChoiceField(choices=Problem.DIFFICULTY_CHOICES)
     challenge_level = serializers.IntegerField(min_value=1, max_value=5, default=1)
-    display_order = serializers.IntegerField(min_value=0, required=False, default=0)
-    chapter_id = serializers.IntegerField(required=False, allow_null=True)
     category_id = serializers.IntegerField(required=False)
     category_slug = serializers.CharField(required=False)
     tag_ids = serializers.ListField(child=serializers.IntegerField(), required=False, default=list)
@@ -67,11 +51,6 @@ class ProblemCreateInputSerializer(serializers.Serializer):
     time_limit_seconds = serializers.FloatField(default=2.0)
     memory_limit_kb = serializers.IntegerField(default=262144)
     is_published = serializers.BooleanField(default=False)
-
-    def validate_chapter_id(self, value):
-        if value is not None and not Chapter.objects.filter(id=value).exists():
-            raise serializers.ValidationError("Chapter does not exist.")
-        return value
 
     def validate_category_id(self, value):
         if value is not None and not Category.objects.filter(id=value).exists():
@@ -107,12 +86,9 @@ class ProblemCreateInputSerializer(serializers.Serializer):
 
 class ProblemUpdateInputSerializer(serializers.Serializer):
     title = serializers.CharField(max_length=255, required=False)
-    base_slug = serializers.SlugField(max_length=255, required=False, allow_blank=True)
     description = serializers.CharField(required=False)
     difficulty = serializers.ChoiceField(choices=Problem.DIFFICULTY_CHOICES, required=False)
     challenge_level = serializers.IntegerField(min_value=1, max_value=5, required=False)
-    display_order = serializers.IntegerField(min_value=0, required=False)
-    chapter_id = serializers.IntegerField(required=False, allow_null=True)
     category_id = serializers.IntegerField(required=False)
     tag_ids = serializers.ListField(child=serializers.IntegerField(), required=False)
     xp_reward = serializers.IntegerField(min_value=0, required=False)
@@ -125,11 +101,6 @@ class ProblemUpdateInputSerializer(serializers.Serializer):
     time_limit_seconds = serializers.FloatField(required=False)
     memory_limit_kb = serializers.IntegerField(required=False)
     is_published = serializers.BooleanField(required=False)
-
-    def validate_chapter_id(self, value):
-        if value is not None and not Chapter.objects.filter(id=value).exists():
-            raise serializers.ValidationError("Chapter does not exist.")
-        return value
 
     def validate_category_id(self, value):
         if value is not None and not Category.objects.filter(id=value).exists():

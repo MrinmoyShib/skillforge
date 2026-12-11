@@ -53,12 +53,6 @@ export default function AppLayout() {
                 </Link>
               )}
               <Link
-                to="/learn/python"
-                className={`transition-colors ${location.pathname.startsWith('/learn') ? 'text-white font-semibold' : 'text-[var(--color-text-secondary)] hover:text-white'}`}
-              >
-                Roadmap
-              </Link>
-              <Link
                 to="/problems"
                 className={`transition-colors ${location.pathname.startsWith('/problems') ? 'text-white font-semibold' : 'text-[var(--color-text-secondary)] hover:text-white'}`}
               >
@@ -224,17 +218,6 @@ export default function AppLayout() {
                   <span className="text-[11px] text-emerald-400 font-mono font-semibold">My Stats</span>
                 </Link>
               )}
-
-              <Link
-                to="/learn/python"
-                onClick={() => setMobileMenuOpen(false)}
-                className={`px-3 py-2.5 rounded-xl transition flex items-center justify-between text-sm ${location.pathname.startsWith('/learn') ? 'bg-indigo-600/20 border border-indigo-500/30 text-white font-bold' : 'text-slate-200 hover:bg-slate-800/80'}`}
-              >
-                <span className="flex items-center gap-2.5">
-                  <span>🗺️</span> Roadmap
-                </span>
-                <span className="text-[11px] text-slate-400 font-mono font-semibold">Chapters</span>
-              </Link>
 
               <Link
                 to="/problems"

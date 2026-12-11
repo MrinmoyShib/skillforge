@@ -8,7 +8,6 @@ import { getLanguageInfo } from '../utils/languageUtils';
 import Spinner from '../components/feedback/Spinner';
 import { useToast } from '../components/feedback/Toast';
 import { DifficultyBadge } from '../components/ui';
-import { getStageLabel } from '../utils/tiers';
 
 const getDefaultStarterCode = (language) => {
   const lang = (language || '').toLowerCase();
@@ -195,98 +194,32 @@ export default function ProblemDetailPage() {
     <div className="space-y-6 w-full min-w-0">
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
-        <div className="flex items-start gap-3">
-          <Link to={`/learn/${problem.category?.slug || problem.language || 'python'}`} className="text-slate-400 hover:text-white transition p-1.5 rounded-lg hover:bg-slate-800 mt-1">
+        <div className="flex items-center gap-3">
+          <Link to="/problems" className="text-slate-400 hover:text-white transition p-1.5 rounded-lg hover:bg-slate-800">
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
             </svg>
           </Link>
-          <div className="space-y-1">
-            {/* Breadcrumb: Track > Chapter */}
-            <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-slate-400">
-              <Link
-                to={`/learn/${problem.category?.slug || problem.language || 'python'}`}
-                className="hover:text-white transition-colors font-medium"
-              >
-                {problem.category?.name || langInfo.label}
-              </Link>
-              {problem.chapter?.title && (
-                <>
-                  <span aria-hidden="true">&gt;</span>
-                  <span className="text-slate-300 font-medium">{problem.chapter.title}</span>
-                </>
-              )}
-            </nav>
-
+          <div>
             <h1 className="text-2xl font-black text-white tracking-tight">{problem.title}</h1>
-            <div className="flex flex-wrap items-center gap-2 mt-1">
+            <div className="flex items-center gap-2 mt-1">
               <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${langInfo.badgeClass} flex items-center gap-1`}>
                 <span>{langInfo.icon}</span> {langInfo.label}
               </span>
               <DifficultyBadge difficulty={problem.difficulty} size="sm" />
               <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-800 border border-slate-700 text-slate-300">
-                {getStageLabel(problem.challenge_level)}
+                Tier {problem.challenge_level}
               </span>
               <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold text-amber-400 bg-amber-950/40 border border-amber-800/40">
                 +{problem.xp_reward} XP
               </span>
-              {problem.challenge_level === 1 && (
-                <Link
-                  to="/guide/input-output"
-                  className="text-xs text-indigo-400 hover:text-indigo-300 underline font-medium ml-1"
-                >
-                  New to input and output?
-                </Link>
-              )}
+              <span className="text-xs text-slate-400 font-medium">in {problem.category?.name}</span>
             </div>
-
-            {problem.siblings?.length > 0 && (
-              <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-slate-400">
-                <span>Same challenge in another language:</span>
-                {problem.siblings.map((sibling) => (
-                  <Link
-                    key={sibling.slug}
-                    to={`/problems/${sibling.slug}`}
-                    className="px-2 py-0.5 rounded bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-200 font-medium transition-colors"
-                  >
-                    {sibling.track_name ? sibling.track_name.replace(' Track', '') : sibling.language}
-                  </Link>
-                ))}
-              </div>
-            )}
           </div>
         </div>
 
-        {/* Right Controls: Previous / Next + Tab Toggle */}
-        <div className="flex flex-wrap items-center gap-3 self-start sm:self-auto">
-          <div className="flex items-center gap-1.5">
-            {problem.prev_problem_slug ? (
-              <Link
-                to={`/problems/${problem.prev_problem_slug}`}
-                className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 transition"
-              >
-                ← Previous
-              </Link>
-            ) : (
-              <span className="px-3 py-1.5 rounded-lg bg-slate-900/40 border border-slate-800 text-xs font-semibold text-slate-600 cursor-not-allowed">
-                ← Previous
-              </span>
-            )}
-            {problem.next_problem_slug ? (
-              <Link
-                to={`/problems/${problem.next_problem_slug}`}
-                className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 transition"
-              >
-                Next →
-              </Link>
-            ) : (
-              <span className="px-3 py-1.5 rounded-lg bg-slate-900/40 border border-slate-800 text-xs font-semibold text-slate-600 cursor-not-allowed">
-                Next →
-              </span>
-            )}
-          </div>
-
-          <div className="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800 text-xs font-semibold">
+        {/* Tab Toggle (Statement vs Submissions) */}
+        <div className="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800 self-start sm:self-auto text-xs font-semibold">
           <button
             onClick={() => setActiveTab('statement')}
             className={`px-3 py-1.5 rounded-lg transition ${activeTab === 'statement' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-400 hover:text-white'
@@ -301,7 +234,6 @@ export default function ProblemDetailPage() {
           >
             Submissions {history.length > 0 && `(${history.length})`}
           </button>
-          </div>
         </div>
       </div>
 
