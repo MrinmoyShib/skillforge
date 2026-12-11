@@ -267,6 +267,8 @@ def test_committed_curriculum_json_integrity():
     json_files = sorted(CHALLENGES_DIR.glob('*.json'))
     seen_slugs = set()
     seen_orders = set()
+    stage_counts = {'beginner': 0, 'intermediate': 0, 'expert': 0}
+    chapter_counts = {slug: 0 for slug in chapters_by_slug}
 
     for json_file in json_files:
         challenges = json.loads(json_file.read_text(encoding='utf-8'))
@@ -281,6 +283,8 @@ def test_committed_curriculum_json_integrity():
 
             chapter = chapters_by_slug[ch['chapter']]
             assert ch['xp_reward'] == chapter['xp_reward']
+            stage_counts[ch['stage']] += 1
+            chapter_counts[ch['chapter']] += 1
 
             starters = ch['starters']
             for lang in ('python', 'javascript', 'cpp'):
@@ -290,3 +294,22 @@ def test_committed_curriculum_json_integrity():
             assert any(tc['is_sample'] for tc in tcs)
             min_tests = 2 if ch['challenge_level'] == 1 else 4
             assert len(tcs) >= min_tests
+            for tc in tcs:
+                assert len(tc['input'].encode('utf-8')) <= 250 * 1024
+
+    assert len(seen_slugs) == 150
+    assert seen_orders == set(range(1, 151))
+    assert stage_counts == {'beginner': 50, 'intermediate': 50, 'expert': 50}
+    assert all(count == 5 for count in chapter_counts.values())
+
+
+@pytest.mark.django_db
+def test_seed_challenges_loads_complete_450_problem_curriculum():
+    call_command('seed_challenges', stdout=StringIO())
+    assert Chapter.objects.count() == 30
+    assert Category.objects.count() == 3
+    assert Problem.objects.count() == 450
+    assert Problem.objects.filter(category__slug='python').count() == 150
+    assert Problem.objects.filter(category__slug='javascript').count() == 150
+    assert Problem.objects.filter(category__slug='cpp').count() == 150
+
