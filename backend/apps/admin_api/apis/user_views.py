@@ -3,13 +3,14 @@ Admin User Management ViewSet with Student Telemetry and Manual XP Adjustment.
 """
 from django.db import transaction
 from django.db.models import Count, Q
+from django.utils import timezone
 from rest_framework import status, viewsets
 from rest_framework.decorators import action
 from rest_framework.permissions import IsAdminUser
 from rest_framework.response import Response
 
-from apps.accounts.models import User
-from apps.progress.models import ActivityLog
+from apps.accounts.models import User, UserProfile
+from apps.progress.models import StaffXPAuditLog
 from apps.progress.services.leveling import calculate_level
 
 from ..serializers.users import (
@@ -59,12 +60,26 @@ class AdminUserViewSet(viewsets.ModelViewSet):
             return AdminUserUpdateSerializer
         return AdminUserDetailSerializer
 
+    def perform_update(self, serializer):
+        previous_active = serializer.instance.is_active
+        instance = serializer.save()
+        if 'is_active' in serializer.validated_data or instance.is_active != previous_active:
+            update_fields = []
+            if instance.pending_email_verification:
+                instance.pending_email_verification = False
+                update_fields.append('pending_email_verification')
+            if instance.is_active and instance.email_verified_at is None:
+                instance.email_verified_at = timezone.now()
+                update_fields.append('email_verified_at')
+            if update_fields:
+                instance.save(update_fields=update_fields)
+
     @action(detail=True, methods=['post'], url_path='adjust-xp')
     def adjust_xp(self, request, pk=None):
         """
         POST /api/v1/admin/users/<id>/adjust-xp/
-        Manually adds or deducts XP for a user and re-computes their level atomically.
-        Logs an ActivityLog entry for auditing.
+        Manually adds or deducts XP for a user and re-computes their level atomically
+        under a profile row lock. Records the reason in StaffXPAuditLog only.
         """
         user = self.get_object()
         serializer = AdminAdjustXPInputSerializer(data=request.data)
@@ -74,23 +89,29 @@ class AdminUserViewSet(viewsets.ModelViewSet):
         reason = serializer.validated_data['reason']
 
         with transaction.atomic():
-            profile = user.profile
-            new_xp = max(0, profile.total_xp + xp_delta)
-            profile.total_xp = new_xp
+            profile, _ = UserProfile.objects.select_for_update().get_or_create(user=user)
+            previous_xp = profile.total_xp
+            new_xp = max(0, previous_xp + xp_delta)
+            applied_delta = new_xp - previous_xp
 
             lvl_info = calculate_level(new_xp)
             old_level = profile.current_level
+            profile.total_xp = new_xp
             profile.current_level = lvl_info['level']
             profile.save(update_fields=['total_xp', 'current_level', 'updated_at'])
 
-            # Log activity
-            action_desc = f"Admin XP Adjustment ({'+' if xp_delta >= 0 else ''}{xp_delta} XP): {reason}"
-            ActivityLog.objects.create(
+            StaffXPAuditLog.objects.create(
                 user=user,
-                activity_type=ActivityLog.ActivityType.LEVEL_UP if profile.current_level > old_level else ActivityLog.ActivityType.SUBMISSION,
-                description=action_desc,
-                metadata={"xp_delta": xp_delta, "reason": reason}
+                adjusted_by=request.user,
+                xp_delta=xp_delta,
+                applied_delta=applied_delta,
+                previous_xp=previous_xp,
+                new_xp=new_xp,
+                previous_level=old_level,
+                new_level=lvl_info['level'],
+                reason=reason,
             )
 
-        detail_serializer = AdminUserDetailSerializer(user)
+        refreshed_user = self.get_queryset().get(pk=user.pk)
+        detail_serializer = AdminUserDetailSerializer(refreshed_user)
         return Response(detail_serializer.data, status=status.HTTP_200_OK)

@@ -167,15 +167,17 @@ class TestAuthServices:
 
         from apps.accounts.models import EmailVerificationOTP
         from apps.accounts.tasks import cleanup_unverified_accounts_task
+        from apps.problems.models import Category, Problem
+        from apps.progress.models import UserProgress
+        from apps.submissions.models import Submission, SubmissionStatus
 
         now = timezone.now()
-        # Stale unverified user (even if they clicked resend and invalidated an earlier OTP)
-        stale_unverified = User.objects.create_user(
+        # Stale pending registration user (even if they clicked resend and invalidated an earlier OTP)
+        stale_unverified = user_register(
             username="stale_unverified",
             email="stale@example.com",
             password="Password123!",
             is_active=False,
-            email_verified_at=None,
         )
         EmailVerificationOTP.objects.create(
             user=stale_unverified,
@@ -192,7 +194,44 @@ class TestAuthServices:
             expires_at=now - timedelta(days=8),
         )
 
-        # Admin-deactivated user who previously verified email MUST NOT be deleted
+        # Suspended legacy/pre-0008 user (is_active=False, email_verified_at=None, last_login=None) with work MUST NOT be deleted
+        suspended_legacy = User.objects.create_user(
+            username="suspended_legacy",
+            email="suspended@example.com",
+            password="Password123!",
+            is_active=False,
+            email_verified_at=None,
+            pending_email_verification=False,
+        )
+        cat, _ = Category.objects.get_or_create(name="Python", slug="python")
+        prob = Problem.objects.create(
+            title="Legacy Prob",
+            slug="py-legacy-prob",
+            base_slug="legacy-prob",
+            description="d",
+            category=cat,
+            difficulty="easy",
+            challenge_level=1,
+            display_order=1,
+            language="python",
+            is_published=True,
+        )
+        sub = Submission.objects.create(
+            user=suspended_legacy,
+            problem=prob,
+            language="python",
+            source_code="print(1)",
+            status=SubmissionStatus.ACCEPTED,
+        )
+        UserProgress.objects.create(
+            user=suspended_legacy,
+            problem=prob,
+            solved=True,
+            xp_awarded=10,
+            best_submission=sub,
+        )
+
+        # Admin-deactivated verified user MUST NOT be deleted
         banned_user = User.objects.create_user(
             username="banned_verified",
             email="banned@example.com",
@@ -201,12 +240,11 @@ class TestAuthServices:
             email_verified_at=now - timedelta(days=10),
         )
 
-        recent_unverified = User.objects.create_user(
+        recent_unverified = user_register(
             username="recent_unverified",
             email="recent@example.com",
             password="Password123!",
             is_active=False,
-            email_verified_at=None,
         )
 
         stale_active = User.objects.create_user(
@@ -216,17 +254,133 @@ class TestAuthServices:
             is_active=True,
             email_verified_at=now - timedelta(days=10),
         )
-        User.objects.filter(id__in=[stale_unverified.id, banned_user.id, stale_active.id]).update(
-            date_joined=now - timedelta(days=10)
-        )
+        User.objects.filter(
+            id__in=[stale_unverified.id, suspended_legacy.id, banned_user.id, stale_active.id]
+        ).update(date_joined=now - timedelta(days=10))
         User.objects.filter(id=recent_unverified.id).update(
             date_joined=now - timedelta(days=1)
         )
 
+        # Dry run counts ONLY expired pending accounts (1) without deleting anything
+        dry_count = cleanup_unverified_accounts_task(older_than_days=7, dry_run=True)
+        assert dry_count == 1
+        assert User.objects.filter(id=stale_unverified.id).exists()
+
+        # Live cleanup deletes ONLY stale_unverified and reports account count separate from cascade totals
         deleted = cleanup_unverified_accounts_task(older_than_days=7)
-        assert deleted >= 1
+        assert deleted == 1
         assert not User.objects.filter(id=stale_unverified.id).exists()
+        assert User.objects.filter(id=suspended_legacy.id).exists()
+        assert Submission.objects.filter(id=sub.id).exists()
+        assert UserProgress.objects.filter(user=suspended_legacy).exists()
         assert User.objects.filter(id=banned_user.id).exists()
         assert User.objects.filter(id=recent_unverified.id).exists()
         assert User.objects.filter(id=stale_active.id).exists()
+
+    def test_registration_otp_failed_attempts_persist_and_lock_out(self):
+        from datetime import timedelta
+
+        from django.utils import timezone
+        from rest_framework.exceptions import ValidationError
+
+        from apps.accounts.models import EmailVerificationOTP
+        from apps.accounts.services.auth_services import user_resend_otp, user_verify_otp
+
+        user = user_register(
+            username="otp_lock_user",
+            email="otplock@example.com",
+            password="Password123!",
+            is_active=False,
+        )
+        otp = EmailVerificationOTP.objects.filter(user=user, purpose="registration", is_used=False).first()
+        otp.set_otp("654321")
+        otp.save(update_fields=["otp_code"])
+
+        # An unrelated email_change OTP must not interfere with registration verification
+        ec_otp = EmailVerificationOTP.objects.create(
+            user=user,
+            new_email="other@example.com",
+            purpose="email_change",
+            expires_at=timezone.now() + timedelta(minutes=10),
+        )
+        ec_otp.set_otp("111111")
+        ec_otp.save(update_fields=["otp_code"])
+
+        with pytest.raises(ValidationError):
+            user_verify_otp(email="otplock@example.com", otp_code="111111")
+
+        otp.refresh_from_db()
+        assert otp.attempts == 1
+
+        for expected_attempts in range(2, 6):
+            with pytest.raises(ValidationError):
+                user_verify_otp(email="otplock@example.com", otp_code="000000")
+            otp.refresh_from_db()
+            assert otp.attempts == expected_attempts
+
+        # After 5 wrong attempts, even the real code is rejected
+        with pytest.raises(ValidationError):
+            user_verify_otp(email="otplock@example.com", otp_code="654321")
+
+        # Bypass 60s cooldown for resend and verify newly issued code resets counter
+        EmailVerificationOTP.objects.filter(user=user, purpose="registration").update(
+            created_at=timezone.now() - timedelta(minutes=2)
+        )
+        user_resend_otp(email="otplock@example.com")
+        fresh_otp = EmailVerificationOTP.objects.filter(
+            user=user, purpose="registration", is_used=False
+        ).order_by("-created_at").first()
+        assert fresh_otp.id != otp.id
+        assert fresh_otp.attempts == 0
+        fresh_otp.set_otp("777888")
+        fresh_otp.save(update_fields=["otp_code"])
+
+        verified = user_verify_otp(email="otplock@example.com", otp_code="777888")
+        assert verified.is_active is True
+        assert verified.pending_email_verification is False
+
+    def test_email_change_otp_failed_attempts_persist_and_lock_out(self):
+        from rest_framework.exceptions import ValidationError
+
+        from apps.accounts.models import EmailVerificationOTP
+        from apps.accounts.services.auth_services import user_confirm_email_change, user_request_email_change
+
+        user = user_register(
+            username="ec_lock_user",
+            email="eclock@example.com",
+            password="Password123!",
+            is_active=True,
+        )
+        user_request_email_change(
+            user=user,
+            new_email="eclock_new@example.com",
+            current_password="Password123!",
+        )
+        otp = EmailVerificationOTP.objects.filter(
+            user=user,
+            purpose="email_change",
+            is_used=False,
+        ).first()
+        otp.set_otp("246810")
+        otp.save(update_fields=["otp_code"])
+
+        for expected_attempts in range(1, 6):
+            with pytest.raises(ValidationError):
+                user_confirm_email_change(
+                    user=user,
+                    new_email="eclock_new@example.com",
+                    otp_code="999999",
+                )
+            otp.refresh_from_db()
+            assert otp.attempts == expected_attempts
+
+        # After 5 failures, original code must be refused
+        with pytest.raises(ValidationError):
+            user_confirm_email_change(
+                user=user,
+                new_email="eclock_new@example.com",
+                otp_code="246810",
+            )
+        user.refresh_from_db()
+        assert user.email == "eclock@example.com"
 

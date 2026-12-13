@@ -128,9 +128,10 @@ def get_public_portfolio(username: str) -> Optional[Dict[str, Any]]:
         for ua in user_achievements
     ]
 
-    # 5. Proof of Work Activity Stream
+    # 5. Proof of Work Activity Stream (exclude internal staff/private entries before slicing)
     recent_activity = (
-        ActivityLog.objects.filter(user=user)
+        ActivityLog.objects.filter(user=user, is_public=True)
+        .exclude(description__startswith='Admin XP Adjustment')
         .order_by('-created_at')[:8]
     )
     activity_data = [

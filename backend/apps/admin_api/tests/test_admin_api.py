@@ -175,7 +175,7 @@ def test_admin_user_management_and_adjust_xp(api_client, admin_user, student_use
     assert detail_res.data['username'] == 'teststudent'
     assert 'track_breakdown' in detail_res.data
 
-    # Adjust XP
+    # Adjust XP (clamps negative adjustment at 0 and records StaffXPAuditLog)
     initial_xp = student_user.profile.total_xp
     xp_res = api_client.post(
         f'/api/v1/admin/users/{student_user.id}/adjust-xp/',
@@ -184,6 +184,57 @@ def test_admin_user_management_and_adjust_xp(api_client, admin_user, student_use
     )
     assert xp_res.status_code == 200
     assert xp_res.data['total_xp'] == initial_xp + 150
+    assert xp_res.data['xp_audit_logs'][0]['reason'] == 'Bonus for community contribution'
+    assert xp_res.data['xp_audit_logs'][0]['applied_delta'] == 150
+
+    # Concurrent update safeguard: simulate another transaction updating total_xp after get_object()
+    from unittest.mock import patch
+
+    from apps.admin_api.apis.user_views import AdminUserViewSet
+    orig_get_object = AdminUserViewSet.get_object
+
+    def _stale_get_object(self_vs, *args, **kwargs):
+        obj = orig_get_object(self_vs, *args, **kwargs)
+        # Read cached profile before concurrent DB bump
+        _ = obj.profile.total_xp
+        UserProfile.objects.filter(user=obj).update(total_xp=500)
+        return obj
+
+    with patch.object(AdminUserViewSet, 'get_object', _stale_get_object):
+        xp_res_concurrent = api_client.post(
+            f'/api/v1/admin/users/{student_user.id}/adjust-xp/',
+            {'xp_delta': 25, 'reason': 'Concurrent check'},
+            format='json'
+        )
+    assert xp_res_concurrent.status_code == 200
+    assert xp_res_concurrent.data['total_xp'] == 525
+
+    # Clamping below zero records actual applied_delta
+    clamp_res = api_client.post(
+        f'/api/v1/admin/users/{student_user.id}/adjust-xp/',
+        {'xp_delta': -9999, 'reason': 'Zero clamp check'},
+        format='json'
+    )
+    assert clamp_res.status_code == 200
+    assert clamp_res.data['total_xp'] == 0
+    assert clamp_res.data['xp_audit_logs'][0]['applied_delta'] == -525
+
+    # Admin suspending a pending user clears pending_email_verification so cleanup never deletes them
+    pending = User.objects.create_user(
+        username='pending_suspend_test',
+        email='pendingsuspend@test.com',
+        password='Password123!',
+        is_active=False,
+        pending_email_verification=True,
+    )
+    suspend_res = api_client.patch(
+        f'/api/v1/admin/users/{pending.id}/',
+        {'is_active': False},
+        format='json'
+    )
+    assert suspend_res.status_code == 200
+    pending.refresh_from_db()
+    assert pending.pending_email_verification is False
 
 
 @pytest.mark.django_db

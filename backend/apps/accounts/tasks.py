@@ -111,15 +111,18 @@ def send_email_changed_security_alert_task(self, old_email: str, username: str, 
 
 
 @shared_task
-def cleanup_unverified_accounts_task(older_than_days: int = 7) -> int:
+def cleanup_unverified_accounts_task(older_than_days: int = 7, dry_run: bool = False) -> int:
     """
-    Removes inactive, never-verified non-staff accounts older than `older_than_days`
-    so abandoned signups do not hold usernames indefinitely, while preserving
-    admin-deactivated/banned users (who have email_verified_at or last_login set).
+    Removes expired pending registration signups older than `older_than_days`
+    without touching admin-suspended or ambiguous legacy accounts.
+
+    Returns the number of User accounts deleted (or eligible in dry-run mode),
+    kept separate from Django's total cascade object count.
     """
     User = get_user_model()
     cutoff = timezone.now() - timedelta(days=older_than_days)
     qs = User.objects.filter(
+        pending_email_verification=True,
         is_active=False,
         is_staff=False,
         is_superuser=False,
@@ -127,7 +130,18 @@ def cleanup_unverified_accounts_task(older_than_days: int = 7) -> int:
         last_login__isnull=True,
         date_joined__lt=cutoff,
     )
-    deleted_count, _ = qs.delete()
-    if deleted_count:
-        logger.info(f"Cleaned up {deleted_count} stale unverified account record(s).")
-    return deleted_count
+    account_count = qs.count()
+    if account_count == 0 or dry_run:
+        if dry_run:
+            logger.info(
+                f"[DRY RUN] Found {account_count} expired pending registration account(s) eligible for cleanup."
+            )
+        return account_count
+
+    cascade_total, cascade_breakdown = qs.delete()
+    deleted_users = cascade_breakdown.get(User._meta.label, account_count)
+    logger.info(
+        f"Cleaned up {deleted_users} stale pending registration account(s) "
+        f"({cascade_total} total cascade row(s))."
+    )
+    return deleted_users
