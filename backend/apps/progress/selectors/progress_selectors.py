@@ -40,7 +40,11 @@ def get_user_solved_problem_ids(user) -> list[int]:
 
 def get_user_activity_feed(user, limit: int = 10):
     """
-    Returns the recent activity milestones for a user.
+    Returns recent public activity milestones for a user (excluding staff audit notes).
     """
-    return ActivityLog.objects.filter(user=user).order_by('-created_at')[:limit]
+    return (
+        ActivityLog.objects.filter(user=user, is_public=True)
+        .exclude(description__startswith='Admin XP Adjustment')
+        .order_by('-created_at')[:limit]
+    )
 

@@ -13,7 +13,15 @@ class UserProfileInline(admin.StackedInline):
 @admin.register(User)
 class UserAdmin(BaseUserAdmin):
     inlines = (UserProfileInline,)
-    list_display = ('username', 'email', 'is_staff', 'is_active', 'date_joined')
+    list_display = ('username', 'email', 'is_staff', 'is_active', 'pending_email_verification', 'date_joined')
+
+    def save_model(self, request, obj, form, change):
+        if change and 'is_active' in form.changed_data:
+            obj.pending_email_verification = False
+            if obj.is_active and obj.email_verified_at is None:
+                from django.utils import timezone
+                obj.email_verified_at = timezone.now()
+        super().save_model(request, obj, form, change)
 
 
 @admin.register(UserProfile)

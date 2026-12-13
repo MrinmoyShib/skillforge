@@ -6,6 +6,7 @@ from django.utils import timezone
 class User(AbstractUser):
     email = models.EmailField(unique=True)
     email_verified_at = models.DateTimeField(null=True, blank=True)
+    pending_email_verification = models.BooleanField(default=False, db_index=True)
 
     REQUIRED_FIELDS = ['email']
 

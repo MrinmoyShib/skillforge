@@ -146,3 +146,62 @@ class TestPortfolioAPI:
         assert res.status_code == 404
         data = res.json()
         assert "detail" in data
+
+    def test_staff_xp_adjustments_and_private_logs_never_leak_to_public_feeds(self, api_client, portfolio_user):
+        from apps.progress.selectors.progress_selectors import get_user_activity_feed
+
+        admin = User.objects.create_superuser(
+            username="audit_admin",
+            email="audit_admin@example.com",
+            password="AdminPassword123!",
+        )
+        api_client.force_authenticate(user=admin)
+
+        # Level-changing positive XP adjustment AND deduction with confidential reasons
+        secret_bonus_reason = "CONFIDENTIAL: Escalation ticket #991 manual restoration"
+        secret_deduct_reason = "CONFIDENTIAL: Moderator reversal for flagged test spam"
+
+        r1 = api_client.post(
+            f"/api/v1/admin/users/{portfolio_user.id}/adjust-xp/",
+            {"xp_delta": 300, "reason": secret_bonus_reason},
+            format="json",
+        )
+        assert r1.status_code == 200
+        r2 = api_client.post(
+            f"/api/v1/admin/users/{portfolio_user.id}/adjust-xp/",
+            {"xp_delta": -50, "reason": secret_deduct_reason},
+            format="json",
+        )
+        assert r2.status_code == 200
+
+        # Also create 8+ extra private/historical logs to confirm filtering runs BEFORE [:8] slicing
+        for i in range(9):
+            ActivityLog.objects.create(
+                user=portfolio_user,
+                activity_type=ActivityLog.ActivityType.SUBMISSION,
+                description=f"Admin XP Adjustment (+10 XP): legacy hidden #{i}",
+                is_public=False,
+            )
+
+        # Staff audit view retains both confidential reasons
+        detail_res = api_client.get(f"/api/v1/admin/users/{portfolio_user.id}/")
+        assert detail_res.status_code == 200
+        audit_reasons = [entry["reason"] for entry in detail_res.data["xp_audit_logs"]]
+        assert secret_bonus_reason in audit_reasons
+        assert secret_deduct_reason in audit_reasons
+
+        # Anonymous public portfolio request must expose neither staff reason while keeping solves
+        api_client.force_authenticate(user=None)
+        public_res = api_client.get(f"/api/v1/portfolio/{portfolio_user.username}/")
+        assert public_res.status_code == 200
+        raw_json = public_res.content.decode("utf-8")
+        assert secret_bonus_reason not in raw_json
+        assert secret_deduct_reason not in raw_json
+        assert "Admin XP Adjustment" not in raw_json
+        descriptions = [item["description"] for item in public_res.data["recent_activity"]]
+        assert "Solved Sample Problem" in descriptions
+
+        # Non-staff student progress activity feed must exclude staff/private entries too
+        feed_descriptions = [item.description for item in get_user_activity_feed(portfolio_user, limit=8)]
+        assert "Solved Sample Problem" in feed_descriptions
+        assert all("Admin XP Adjustment" not in d for d in feed_descriptions)

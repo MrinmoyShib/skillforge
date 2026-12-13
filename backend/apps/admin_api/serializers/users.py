@@ -4,7 +4,7 @@ Serializers for Admin User Directory & Student Intelligence.
 from rest_framework import serializers
 
 from apps.accounts.models import User
-from apps.progress.models import ActivityLog, UserProgress
+from apps.progress.models import ActivityLog, StaffXPAuditLog, UserProgress
 from apps.projects.models import UserProjectProgress
 from apps.submissions.models import Submission
 
@@ -60,6 +60,7 @@ class AdminUserDetailSerializer(serializers.ModelSerializer):
     enrolled_projects = serializers.SerializerMethodField()
     recent_submissions = serializers.SerializerMethodField()
     recent_activity = serializers.SerializerMethodField()
+    xp_audit_logs = serializers.SerializerMethodField()
 
     class Meta:
         model = User
@@ -88,6 +89,7 @@ class AdminUserDetailSerializer(serializers.ModelSerializer):
             'enrolled_projects',
             'recent_submissions',
             'recent_activity',
+            'xp_audit_logs',
         ]
 
     def get_level_title(self, obj):
@@ -150,16 +152,48 @@ class AdminUserDetailSerializer(serializers.ModelSerializer):
         ]
 
     def get_recent_activity(self, obj):
-        logs = ActivityLog.objects.filter(user=obj).order_by('-created_at')[:10]
-        return [
+        logs = [
             {
-                "id": log.id,
+                "id": f"activity-{log.id}",
                 "activity_type": log.activity_type,
                 "description": log.description,
                 "xp_gained": log.metadata.get('xp_delta', log.metadata.get('xp_gained', 0)),
                 "created_at": log.created_at,
             }
-            for log in logs
+            for log in ActivityLog.objects.filter(user=obj).order_by('-created_at')[:10]
+        ]
+        audit_logs = [
+            {
+                "id": f"xp-audit-{audit.id}",
+                "activity_type": "XP_ADJUSTMENT",
+                "description": (
+                    f"Admin XP Adjustment ({'+' if audit.applied_delta >= 0 else ''}"
+                    f"{audit.applied_delta} XP): {audit.reason}"
+                ),
+                "xp_gained": audit.applied_delta,
+                "created_at": audit.created_at,
+            }
+            for audit in StaffXPAuditLog.objects.filter(user=obj).order_by('-created_at', '-id')[:10]
+        ]
+        combined = sorted(logs + audit_logs, key=lambda item: item['created_at'], reverse=True)
+        return combined[:10]
+
+    def get_xp_audit_logs(self, obj):
+        audits = StaffXPAuditLog.objects.filter(user=obj).select_related('adjusted_by').order_by('-created_at', '-id')[:20]
+        return [
+            {
+                "id": audit.id,
+                "xp_delta": audit.xp_delta,
+                "applied_delta": audit.applied_delta,
+                "previous_xp": audit.previous_xp,
+                "new_xp": audit.new_xp,
+                "previous_level": audit.previous_level,
+                "new_level": audit.new_level,
+                "reason": audit.reason,
+                "adjusted_by": audit.adjusted_by.username if audit.adjusted_by else None,
+                "created_at": audit.created_at,
+            }
+            for audit in audits
         ]
 
 

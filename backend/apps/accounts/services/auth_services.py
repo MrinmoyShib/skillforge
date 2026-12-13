@@ -79,6 +79,7 @@ def user_register(
             password=password,
             is_active=is_active,
             email_verified_at=timezone.now() if is_active else None,
+            pending_email_verification=not is_active,
         )
 
         effective_display_name = display_name.strip() if display_name else username.strip()
@@ -94,10 +95,41 @@ def user_register(
         return user
 
 
+def _consume_otp_record(otp_queryset, code_to_check: str, on_success):
+    """
+    Validates an OTP record under a row lock inside transaction.atomic().
+    Returns (result, error_detail) without raising inside the transaction so
+    failed attempt increments commit rather than rolling back.
+    """
+    with transaction.atomic():
+        otp_record = otp_queryset.select_for_update().order_by('-created_at').first()
+
+        if not otp_record or not otp_record.is_valid():
+            return None, {
+                'detail': 'Verification code has expired or maximum attempts exceeded. Please request a new code.'
+            }
+
+        if not otp_record.check_otp(code_to_check):
+            otp_record.attempts += 1
+            otp_record.save(update_fields=['attempts'])
+            remaining = 5 - otp_record.attempts
+            if remaining <= 0:
+                return None, {
+                    'detail': 'Maximum verification attempts exceeded. Please request a new code.'
+                }
+            return None, {
+                'detail': f'Invalid verification code. {remaining} attempt(s) remaining.'
+            }
+
+        otp_record.is_used = True
+        otp_record.save(update_fields=['is_used'])
+        return on_success(), None
+
+
 def user_verify_otp(*, email: str, otp: str = "", otp_code: str = "") -> User:
     """
-    Verifies a user's 6-digit OTP, marks the OTP as used,
-    and activates the user account.
+    Verifies a user's 6-digit registration OTP, marks the OTP as used,
+    and activates the pending signup account.
     """
     code_to_check = (otp or otp_code).strip()
     normalized_email = email.lower().strip()
@@ -110,58 +142,44 @@ def user_verify_otp(*, email: str, otp: str = "", otp_code: str = "") -> User:
     if user.is_active:
         raise ValidationError({'detail': 'Account is already verified. Please log in with your password.'})
 
-    with transaction.atomic():
-        otp_record = (
-            EmailVerificationOTP.objects
-            .select_for_update()
-            .filter(user=user, is_used=False)
-            .order_by('-created_at')
-            .first()
-        )
+    if not user.pending_email_verification:
+        raise ValidationError({
+            'detail': 'Invalid or expired verification code. Please request a new code.'
+        })
 
-        if not otp_record or not otp_record.is_valid():
-            raise ValidationError({
-                'detail': 'Verification code has expired or maximum attempts exceeded. Please request a new code.'
-            })
-
-        if not otp_record.check_otp(code_to_check):
-            otp_record.attempts += 1
-            otp_record.save(update_fields=['attempts'])
-            remaining = 5 - otp_record.attempts
-            if remaining <= 0:
-                raise ValidationError({
-                    'detail': 'Maximum verification attempts exceeded. Please request a new code.'
-                })
-            raise ValidationError({
-                'detail': f'Invalid verification code. {remaining} attempt(s) remaining.'
-            })
-
-        # OTP is valid — activate account, stamp verification timestamp, and mark code as used
-        otp_record.is_used = True
-        otp_record.save(update_fields=['is_used'])
-
+    def _activate_user() -> User:
         user.is_active = True
         user.email_verified_at = timezone.now()
-        user.save(update_fields=['is_active', 'email_verified_at'])
+        user.pending_email_verification = False
+        user.save(update_fields=['is_active', 'email_verified_at', 'pending_email_verification'])
+        return user
 
-    return user
+    otp_qs = EmailVerificationOTP.objects.filter(
+        user=user,
+        purpose='registration',
+        is_used=False,
+    )
+    activated_user, error_detail = _consume_otp_record(otp_qs, code_to_check, _activate_user)
+    if error_detail:
+        raise ValidationError(error_detail)
+    return activated_user
 
 
 def user_resend_otp(*, email: str) -> None:
     """
-    Generates and sends a new OTP for an inactive user,
+    Generates and sends a new registration OTP for a pending signup user,
     enforcing a 60-second cooldown period.
     """
     normalized_email = email.lower().strip()
     user = User.objects.filter(email__iexact=normalized_email).first()
-    if not user or user.is_active or user.email_verified_at is not None:
+    if not user or user.is_active or user.email_verified_at is not None or not user.pending_email_verification:
         # Return silently to prevent account enumeration
         return
 
     # Enforce 60-second cooldown
     last_otp = (
         EmailVerificationOTP.objects
-        .filter(user=user)
+        .filter(user=user, purpose='registration')
         .order_by('-created_at')
         .first()
     )
@@ -174,8 +192,12 @@ def user_resend_otp(*, email: str) -> None:
             })
 
     with transaction.atomic():
-        # Invalidate previous unused codes and generate new one
-        EmailVerificationOTP.objects.filter(user=user, is_used=False).update(is_used=True)
+        # Invalidate previous unused registration codes and generate new one
+        EmailVerificationOTP.objects.filter(
+            user=user,
+            purpose='registration',
+            is_used=False,
+        ).update(is_used=True)
         user_generate_otp(user)
 
 
@@ -367,41 +389,11 @@ def user_confirm_email_change(
     if User.objects.filter(email__iexact=normalized_new_email).exclude(id=user.id).exists():
         raise ValidationError({'new_email': 'A user with that email already exists.'})
 
-    with transaction.atomic():
-        otp_record = (
-            EmailVerificationOTP.objects
-            .select_for_update()
-            .filter(user=user, new_email__iexact=normalized_new_email, purpose='email_change', is_used=False)
-            .order_by('-created_at')
-            .first()
-        )
-
-        if not otp_record or not otp_record.is_valid():
-            raise ValidationError({
-                'detail': 'Verification code has expired or maximum attempts exceeded. Please request a new code.'
-            })
-
-        if not otp_record.check_otp(code_to_check):
-            otp_record.attempts += 1
-            otp_record.save(update_fields=['attempts'])
-            remaining = 5 - otp_record.attempts
-            if remaining <= 0:
-                raise ValidationError({
-                    'detail': 'Maximum verification attempts exceeded. Please request a new code.'
-                })
-            raise ValidationError({
-                'detail': f'Invalid verification code. {remaining} attempt(s) remaining.'
-            })
-
+    def _apply_email_change() -> Tuple[User, str]:
         old_email = user.email
-
-        otp_record.is_used = True
-        otp_record.save(update_fields=['is_used'])
-
         user.email = normalized_new_email
         user.save(update_fields=['email'])
 
-        # Send security alert to old email after transaction commits successfully
         def _dispatch_security_alert():
             try:
                 send_email_changed_security_alert_task.delay(
@@ -417,8 +409,18 @@ def user_confirm_email_change(
                 })
 
         transaction.on_commit(_dispatch_security_alert)
+        return user, old_email
 
-    return user, old_email
+    otp_qs = EmailVerificationOTP.objects.filter(
+        user=user,
+        new_email__iexact=normalized_new_email,
+        purpose='email_change',
+        is_used=False,
+    )
+    result, error_detail = _consume_otp_record(otp_qs, code_to_check, _apply_email_change)
+    if error_detail:
+        raise ValidationError(error_detail)
+    return result
 
 
 def user_change_password(*, user: User, new_password: str) -> None:

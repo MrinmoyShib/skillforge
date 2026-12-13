@@ -94,6 +94,7 @@ class ActivityLog(models.Model):
     )
     description = models.CharField(max_length=255)
     metadata = models.JSONField(default=dict, blank=True)
+    is_public = models.BooleanField(default=True, db_index=True)
     created_at = models.DateTimeField(default=timezone.now)
 
     class Meta:
@@ -106,4 +107,43 @@ class ActivityLog(models.Model):
 
     def __str__(self):
         return f"{self.user.username}: {self.description} ({self.created_at.strftime('%Y-%m-%d %H:%M')})"
+
+
+class StaffXPAuditLog(models.Model):
+    """
+    Restricted staff-only audit log for manual XP adjustments and administrative notes.
+    Never exposed on public portfolio or student activity feeds.
+    """
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='xp_audit_logs',
+    )
+    adjusted_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name='issued_xp_adjustments',
+    )
+    xp_delta = models.IntegerField()
+    applied_delta = models.IntegerField()
+    previous_xp = models.IntegerField()
+    new_xp = models.IntegerField()
+    previous_level = models.IntegerField()
+    new_level = models.IntegerField()
+    reason = models.TextField()
+    created_at = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        ordering = ['-created_at', '-id']
+        indexes = [
+            models.Index(fields=['user', '-created_at']),
+        ]
+        verbose_name = "Staff XP Audit Log"
+        verbose_name_plural = "Staff XP Audit Logs"
+
+    def __str__(self):
+        sign = '+' if self.applied_delta >= 0 else ''
+        return f"{self.user.username}: {sign}{self.applied_delta} XP by {self.adjusted_by_id or 'system'}"
 
